@@ -1,7 +1,7 @@
 Turn the requirements and design into an ordered implementation plan that lets a
 developer work without inventing product behavior or design decisions. Do not
 reopen settled decisions; if the documents contradict each other or miss a
-decision the plan needs, revise them first.
+decision the plan needs, return the specific question to the coordinator.
 
 Read enough of the repository to find affected code, patterns, dependencies, and
 usable checks.

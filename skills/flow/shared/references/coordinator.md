@@ -35,15 +35,14 @@ from the conversation. Say which choices you are leaving to the agent.
 Before sending, ask yourself, “What am I assuming because I remember the
 conversation?” Include anything in the answer that changes the assignment.
 
-Do analysis and planning yourself in this conversation. Implementation and
-independent review go to new agents, native ones unless the user assigned the
-role to Codex (see below): give each developer or fixer
-[developer.md](developer.md), each reviewer [reviewer.md](reviewer.md), and
-both the detailed prompt from [phases.md](phases.md#detailed-prompts), the
+Lead analysis and user decisions in this conversation. For planning, use the
+executor and handoff in [the phase guide](phases.md#planning). Give each
+developer or fixer [developer.md](developer.md), each reviewer [reviewer.md](reviewer.md), and
+each agent its detailed prompt from [phases.md](phases.md#detailed-prompts), the
 checkout, the task, the contract, and the confirmed model and effort. Assign one
 planned task per developer, even when tasks share `plan.md`, and use a new
 developer after a plan revision. If native agents are unavailable, stop before
-implementation or review and say so instead of doing that work yourself.
+the affected assignment and explain which agent is unavailable.
 
 Before accepting work or acting on a finding, determine from the task, its
 requirements, and its agreed design what would justify that decision. Use the
@@ -93,7 +92,8 @@ Do not recommend or reason about models; offer the presets from
   apply; they run as native subagents.
 
 Put the choice already made for this role in this flow first. Accept any other
-answer the user gives. Choose for developers at the start of implementation,
+answer the user gives. Choose for the planner when first assigning the plan,
+for developers at the start of implementation,
 for document reviewers when the first one starts, and for code reviewers with
 the review plan. Record the choices in the [state file](execution.md#state).
 
@@ -106,8 +106,8 @@ controlled by its current session, not by a subagent selection.
 
 This applies only when you run in Claude. A role whose chosen preset is `codex`
 is launched by following the `delegate-to-codex` skill instead of the Agent
-tool: `--task review` for reviewers and `--task develop` for developers and
-fixers, with the preset's model and effort. Send the same brief a native agent
+tool: `--task review` for reviewers and `--task develop` for planners,
+developers and fixers, with the preset's model and effort. Send the same brief a native agent
 would get. Its reply arrives as a message prefixed `[codex]`; treat it as that
 agent's final response and verify it the same way. Run `CLOSE` once you have
 accepted the result. If Codex cannot start, tell the user and offer the `claude`

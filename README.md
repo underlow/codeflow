@@ -107,7 +107,11 @@ The profiles are `full`, `medium`, `small`, and `bugfix`. See the
 [prompt library](skills/flow/shared/prompts/) holds the analysis,
 planning, implementation, and review criteria.
 
+For `medium` and `full`, a fresh planner reads the agreed documents and prepares
+the implementation plan. The coordinator leads user discussions and assigns
+accepted review corrections back to the planner.
+
 After agreeing on a plan, `flow` asks whether to continue in this session or a
-new one. Developer and reviewer models are picked from fixed presets in
+new one. Planner, developer, and reviewer models are picked from fixed presets in
 [models.md](skills/flow/shared/references/models.md) when those agents are first
 needed.

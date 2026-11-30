@@ -35,9 +35,10 @@ result and any decision or help needed; you decide what happens next.
 | | `review-requirements`, `review-design` | reviewer |
 | Medium analysis | `specification` | coordinator |
 | | `review-specification` | reviewer |
-| Full planning | `plan-full`; `discuss-plan` when walking the user through it | coordinator |
+| Full planning | `plan-full` | planner |
+| | `discuss-plan` when walking the user through it | coordinator |
 | | `review-plan-full` | reviewer |
-| Medium planning | `plan-medium` | coordinator |
+| Medium planning | `plan-medium` | planner |
 | Small planning | `plan-small` | coordinator |
 | Medium or small planning, when uncertainty, size, or integration risk warrants review | `review-plan-compact` | reviewer |
 | Implementation | `implement` | developer |
@@ -95,6 +96,22 @@ When a later document needs a change that belongs to an earlier one, explain the
 conflict to the user and revise the earlier document first.
 
 ## Planning
+
+For `medium` and `full`, once the specification or design is agreed, start a
+planner with a fresh context. Give it the absolute checkout and plan directory,
+the paths to the agreed problem and specification or requirements and design,
+this planning section, and the profile’s planning prompt. It reads the code
+and documents directly. Omit the conversation history and your own retelling
+of the design.
+
+Ask the planner to return the proposed plan for discussion. If it needs a
+decision, resolve the question with the user as appropriate, update the
+upstream document, and have the planner continue from it. Follow the document
+agreement rules above. Have the planner write the confirmed plan and any task
+files. You own the state and commits. Use a separate reviewer when review is
+due, assess the findings yourself, and return accepted corrections to the same
+planner. On resume, if that agent is unavailable, give a fresh planner the
+current documents and remaining corrections.
 
 Tasks may be numbered sections of `plan.md` or files under `tasks/`. Draw task
 boundaries by independently verifiable results and dependencies, not by files;

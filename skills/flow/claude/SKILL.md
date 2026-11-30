@@ -7,7 +7,7 @@ Run the flow with `$ARGUMENTS`. An empty argument means offer unfinished plans o
 start a new flow. A new flow starts with the problem step; choose the profile
 only after it.
 
-Use Claude's native Agent tool for fresh implementation and independent review
+Use Claude's native Agent tool for fresh planning, implementation, and independent review
 agents, or Codex through `delegate-to-codex` when the chosen model preset is
 `codex`. Give each agent the exact checkout, relevant contract, task, and file
 boundaries.

@@ -1,7 +1,7 @@
 Plan the medium feature from its confirmed `specification.md`, which holds the
 requirements, binding design, and acceptance examples. Do not invent a
 consequential product or design choice; if one is missing or contradictory,
-revise the specification first.
+return the specific question to the coordinator.
 
 Inspect affected code, dependencies, project instructions, and usable checks.
 Write `plan.md` with the result, technical approach, shared contracts,
