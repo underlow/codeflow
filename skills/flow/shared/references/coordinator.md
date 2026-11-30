@@ -27,6 +27,14 @@ what any function name, internal term, or requirement or stage ID means, or
 leave it out. Mention who found the problem and how it was checked only if that
 affects the decision.
 
+Write each assignment for someone seeing the task for the first time. Explain
+the problem, the work you are asking the agent to do, and how it can tell the
+work is complete. State the decisions and constraints that affect the work or
+point to the exact sections that record them. Define terms whose meaning comes
+from the conversation. Say which choices you are leaving to the agent.
+Before sending, ask yourself, “What am I assuming because I remember the
+conversation?” Include anything in the answer that changes the assignment.
+
 Do analysis and planning yourself in this conversation. Implementation and
 independent review go to new agents, native ones unless the user assigned the
 role to Codex (see below): give each developer or fixer
