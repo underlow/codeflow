@@ -43,6 +43,10 @@ agent’s report to locate evidence in the document, code, or checks. Inspect th
 work yourself and verify any conditions the evidence leaves open before
 dependent work proceeds.
 
+Before assigning a fix, explain why the evidence warrants a change given the
+requirements and the consequences for users. If a change is unwarranted,
+briefly explain why and close the round once the other findings are resolved.
+
 Planning is finished when plan reviews are resolved and the contract and plan
 are committed. Then ask whether to continue implementation in this session or
 stop so the user can resume in a new session with clean context; a fresh
