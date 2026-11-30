@@ -50,3 +50,6 @@ and every check can run and would catch its mistake. On revision, update every
 affected task and agreement, not just the place a reviewer named. When
 implementation shows the plan is wrong, keep valid finished work and plan only
 what remains.
+
+Return the proposed plan to the coordinator for discussion. Write the plan and
+any task files after the coordinator confirms the agreed version.

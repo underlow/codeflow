@@ -39,7 +39,8 @@ Lead analysis and user decisions in this conversation. For planning, use the
 executor and handoff in [the phase guide](phases.md#planning). Give each
 developer or fixer [developer.md](developer.md), each reviewer [reviewer.md](reviewer.md), and
 each agent its detailed prompt from [phases.md](phases.md#detailed-prompts), the
-checkout, the task, the contract, and the confirmed model and effort. Assign one
+checkout, the specific assignment, and the exact files or sections that define
+its scope, expected behavior, and binding decisions. Assign one
 planned task per developer, even when tasks share `plan.md`, and use a new
 developer after a plan revision. If native agents are unavailable, stop before
 the affected assignment and explain which agent is unavailable.

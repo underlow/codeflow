@@ -1,4 +1,4 @@
-Plan the medium feature from its confirmed `specification.md`, which holds the
+Prepare an implementation plan from the agreed `specification.md`, which holds the
 requirements, binding design, and acceptance examples. Do not invent a
 consequential product or design choice; if one is missing or contradictory,
 return the specific question to the coordinator.
@@ -27,3 +27,6 @@ reported. Follow [tests.md](../references/tests.md).
 
 When implementation shows the plan is wrong, keep valid finished work and plan
 only what remains.
+
+Return the proposed plan to the coordinator for discussion. Write the plan and
+any task files after the coordinator confirms the agreed version.

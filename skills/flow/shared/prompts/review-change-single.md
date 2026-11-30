@@ -1,7 +1,5 @@
 Review the complete change alone, covering the risks named in your assignment
-with the supplied aspect files. The contract is what your assignment names: `problem.md`
-with a specification and plan, with a plan that carries requirements and the
-technical approach, or alone for a bug fix.
+with the supplied aspect files. Use the contract named in your assignment.
 
 Check whether the implementation reveals a problem with the approach itself,
 including local fixes that leave a shared architectural cause intact. Conformance

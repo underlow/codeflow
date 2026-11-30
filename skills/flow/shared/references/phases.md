@@ -100,7 +100,7 @@ conflict to the user and revise the earlier document first.
 For `medium` and `full`, once the specification or design is agreed, start a
 planner with a fresh context. Give it the absolute checkout and plan directory,
 the paths to the agreed problem and specification or requirements and design,
-this planning section, and the profile’s planning prompt. It reads the code
+and the planning prompt for the selected profile. It reads the code
 and documents directly. Omit the conversation history and your own retelling
 of the design.
 
