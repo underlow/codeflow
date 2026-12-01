@@ -7,7 +7,9 @@ argument may name a plan directory in any worktree, a description file, or a
 project document with a stage ID, such as `docs/projects/app.md S12`; ask about
 an argument that matches none. Without an argument, look for unfinished plans in
 `docs/plans/` of every worktree and show each one's feature, profile, phase,
-branch, and absolute path. A plan is recognized by its `state.txt`, or
+branch, and absolute path. Skip `docs/plans/completed/` in this unfinished
+list. For a requested plan or stage history, check both its original location
+and the archive. A plan is recognized by its `state.txt`, or
 `state.json` in older plans. Completed and cancelled plans are terminal. A
 backlog item file as the request is the flow's source document.
 
@@ -39,7 +41,7 @@ documents.
 
 ## Plan directory
 
-Each plan lives in `docs/plans/<date>-<slug>/` and holds only the contract
+Each active plan lives in `docs/plans/<date>-<slug>/` and holds only the contract
 documents, `plan.md` with optional `tasks/`, `state.txt`, `backlog-item.md`
 when taken from the backlog, and `findings.md` when needed. Routine progress
 lives in the conversation and Git history.
@@ -70,7 +72,7 @@ backlog: docs/backlog/2026-10-24-item.md on master
 
 Use `status` only for `paused`, `blocked`, `complete`, or `cancelled`. Derive
 worktree and branch from Git. The base of the change is the parent of the first
-commit that added the plan directory:
+commit that added the plan directory at its original path, including for archived plans:
 `git rev-parse "$(git rev-list --reverse HEAD -- docs/plans/<plan> | head -1)^"`.
 Model choices never go into the contract or plan. Older plans have `state.json`
 instead; read it the same way and write `state.txt` when updating them.
@@ -84,7 +86,13 @@ remove findings once resolved.
 Before marking a flow complete, add a concise outcome to `plan.md` or
 `problem.md`: what was delivered or why no change was warranted, links to
 the relevant commits, actual verification, material limits, and any implication
-for dependent work. Then write the completion state and commit both.
+for dependent work. Write `status: complete` and move the entire plan directory
+from `docs/plans/<plan>/` to `docs/plans/completed/<plan>/` in this checkout
+as part of closing the flow, before merge. If the destination already exists,
+report the conflict and preserve both directories. Repair relative links in the
+moved documents and references to the plan in this checkout. Verify that the
+updated links resolve. Commit the move, outcome, state and reference updates
+together, including the stage update for a project flow.
 
 ### Clean up after merge
 

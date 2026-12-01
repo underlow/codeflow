@@ -97,7 +97,8 @@ its checkout as part of completion, without waiting for a separate project
 invocation. Project reconciles the overview on return, including flows from
 other branches and older flows that did not update it. Read the project document
 and inspect linked flow plans. Also look
-in `docs/plans/` in the selected checkout and registered worktrees for native plans
+under both `docs/plans/` and `docs/plans/completed/` in the selected checkout
+and registered worktrees for native plans
 whose `state.txt` (`state.json` in older plans) has the matching project path
 and stage ID. Match both the active and archived
 paths of the same project so moving it does not hide earlier flows, including
@@ -108,6 +109,16 @@ finished; do not audit application code or rerun checks just to open the project
 A stale pointer alone is not a reason to repeat valid work. If a plan or worktree
 is missing, report the uncertainty. Resolve competing plans for one stage rather
 than choosing one by date.
+
+On every return, including before archiving the project, verify that each
+completed flow belonging to this project is under `docs/plans/completed/` and
+that its stage link reaches the archived result. For a completed plan still at
+`docs/plans/<plan>/` in this checkout, move the whole directory to
+`docs/plans/completed/<plan>/`. Repair relative links inside it and references
+to its old path in this checkout. Verify the links and commit the repairs with
+the reconciliation. If a destination is occupied or a move is still needed in
+another worktree, report the specific plan and checkout. Preserve both copies
+on a conflict and leave other worktrees intact.
 
 Update the stage overview from these results. A stage can be complete because a
 reported defect was not confirmed or an agreed investigation concluded no change

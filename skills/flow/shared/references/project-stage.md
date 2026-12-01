@@ -14,7 +14,8 @@ treating it as lost. Viewing archived results does not reopen a project; reopeni
 goes through the project skill first.
 
 Before starting, look for flows for the same stage in every worktree, including
-completed and cancelled ones, and compare their contracts or outcomes with the
+archived plans under `docs/plans/completed/`, older completions at their original
+paths, and cancelled flows, and compare their contracts or outcomes with the
 current stage goal, not just the IDs. Resume unfinished work instead of
 duplicating it. If the stage is already complete, show its outcome and ask
 whether the user wants to inspect it or reopen the work. Reopened work is a new
@@ -47,7 +48,7 @@ can find the work. Keep it in every later state update.
 ## Complete the stage
 
 Completing the flow also updates that stage in the project document in the
-flow's checkout: its status, a concise outcome, and a link to this plan, keeping
+flow's checkout: its status, a concise outcome, and a link to the archived plan, keeping
 earlier flow links and other stages intact. Compare the stage's current goal
 with the flow's contract and outcome first; record an agreed no-change
 conclusion as such, and do not mark unresolved or changed scope complete. Commit
@@ -57,4 +58,4 @@ project update as blocked.
 
 Do not modify another worktree or merge to publish the update, change other
 stages, or start the next stage. The project skill reconciles branches and
-handles archival.
+archives the project overview.
