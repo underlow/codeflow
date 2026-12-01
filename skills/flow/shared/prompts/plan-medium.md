@@ -15,11 +15,27 @@ after the implementation they need. Leave private choices to the developer.
 
 Adapt the task structure where useful: merge or omit unneeded sections, add
 missing ones, and vary order and detail. Do not write filler to satisfy the
-template or omit important context because it has no section. State shared
-context once in the plan. Once the work is split, read the tasks by component.
-Check the responsibilities each component will have after all tasks against the
-agreed approach and its constraints. Leave local implementation details to the
-developer.
+template or omit important context because it has no section. Keep shared
+detail in one place. Check the responsibilities each component will have after
+all tasks against the agreed design.
+
+Write each task for a developer new to the project who missed the planning
+discussion. In project terms, explain what happens in the affected scenario
+today, what should change by the end of this task, and which agreed design
+decisions shape that change. Explain unfamiliar terms where the task first uses
+them. Describe the action in words and use requirement IDs for the details.
+
+Where existing behavior covers part of the task, say what the developer can
+use or extend and what remains to build. Point to the code when known, or name
+the existing scenario where the developer can trace that behavior. If an earlier
+task supplies an input, describe the result this task can rely on. For a
+mechanism chosen in the design, give the constraint behind that choice. Where
+only behavior was agreed, leave the mechanism to the developer.
+
+Read adjacent tasks that change the same behavior. If both developers would
+have to derive the same rule, assign the rule to one task and say how the other
+uses its result. Reconsider the split if the first task has no meaningful
+result of its own.
 
 Name the automated tests each task adds: the behavior, the boundary it is
 observed at, and the mistake it catches. Other checks are run once and

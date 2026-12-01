@@ -19,6 +19,16 @@ For the work that remains, consider both questions independently:
 
 Report concrete opportunities you find. Either question may yield none.
 
+Read each task as its assigned developer. Can you tell from the task and its
+named sources what already works, what change is yours, and how you will know
+it is done? Flag terms or numbered references that leave the action unclear,
+and any proposed mechanism presented as binding without support in the design.
+
+Read adjacent tasks that change the same behavior. Check what result one hands
+to the next. If both developers must derive the same rule, identify who should
+provide it and who should use it. Question the split if the intermediate result
+has no clear use.
+
 Judge behavioral coverage and design conformance independently. Read the tasks
 together and compare the resulting system with the agreed design decisions,
 including component boundaries and responsibilities. Report a departure even
