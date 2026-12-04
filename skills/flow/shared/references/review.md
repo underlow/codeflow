@@ -1,14 +1,14 @@
 # Independent review
 
-Inspect the diff before proposing the review plan to the user. For `feature`, assign independent reviewers for behavior and integration
+Inspect the diff before proposing the review plan to the user. For `feature`,
+assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
 `small` and `bugfix`, one reviewer may cover both when the scope is manageable.
 
 Assign `aspects/test-quality` to the behavior reviewer for a few focused checks.
 Use a separate test reviewer when assessing coverage is substantial, for example
 with complex fixtures, extensive expectation changes, or claims that existing
-tests protect several new paths. Judge the verification effort even when the
-test diff is small. If code quality review spans more than one reviewer can
+tests protect several new paths. If code quality review spans more than one reviewer can
 inspect in context, divide it by subsystem and give each reviewer the full
 code-quality checklist and the relevant callers across its boundaries.
 
@@ -46,37 +46,32 @@ Use the same revision for both passes in every profile:
    could lose? Ask what evidence would settle any consequential uncertainty.
 
 Check the recommendation against the evidence and decide which corrections to
-assign. Keep the review proportionate to the change.
+assign.
 
 ## Findings
 
-Before revising a document or assigning a fix, establish the consequence of
-leaving the finding unresolved. Which requirement or agreed design decision
-supports the finding? If the finding depends on a new guarantee,
-name it explicitly. The user decides whether to add it to the requirements.
-If you cannot justify a change, dismiss the finding or identify the missing fact.
-For a confirmed problem, assess the reviewer's proposed remedy separately.
-Could a simpler change achieve the required outcome within the agreed design?
-If the remedy requires revising that design, resolve the decision before
-incorporating it into a plan or assigning it to a developer.
+The same rules apply to findings on documents and on code.
 
-Merge duplicates. When a review finds several problems, pause before revising
-the document or assigning fixes. Consider whether one mistake in the requirements,
-plan, or implementation could explain them. For a plan, ask whether you would still
-propose the revised plan for the original goal. For code, ask whether local
-fixes would leave the cause in place. If the findings share a cause, compare
-fixing them individually with revising the underlying decision. Handle
-independent findings individually.
-
-Bring findings to the user when their correction or acceptance requires a
-product or risk decision. When a reviewer rates a problem high but the user accepts its
-demonstrated consequence, show the exact scenario and both assessments, and
-record the decision. Do not reopen an accepted risk without new evidence. An
-unresolved requirement conflict needs correction or explicit acceptance
-regardless of its label. Resolve proposed requirement changes before assigning the affected fix.
-For each correction you assign, describe the confirmed problem and required
-outcome in your own words. You may attach the original finding for context.
-Prescribe a specific remedy only if you can explain why it is required.
+1. First look for a reason the finding is wrong. Name the requirement or agreed
+   decision it rests on and what happens if it stays unresolved. If nothing
+   supports it, dismiss it or name the missing fact. If it rests on a new
+   guarantee, name that guarantee; the user decides whether to add it.
+2. Merge duplicates. When there are several findings, check whether one mistake
+   in the requirements, plan, or implementation explains them, and whether
+   local fixes would leave that cause in place; if so, compare fixing them one
+   by one with revising the underlying decision. For a plan, ask whether you
+   would still propose the revised plan for the original goal.
+3. Judge the reviewer's proposed remedy separately from the problem: could a
+   simpler change reach the required outcome within the agreed design? A remedy
+   that changes the design or requirements needs that decision first.
+4. Bring the user findings whose correction or acceptance needs a product or
+   risk decision. When the user accepts a consequence a reviewer rated high,
+   show the exact scenario and both assessments, and record the decision. Do
+   not reopen an accepted risk without new evidence. A requirement conflict
+   needs correction or explicit acceptance whatever its label.
+5. Describe each assigned correction as the confirmed problem and the required
+   outcome, in your own words; you may attach the original finding. Prescribe
+   a specific remedy only if you can explain why it is required.
 
 After a fix, a fresh reviewer checks the corrections and affected behavior
 using `review-change` with `aspects/behavior` and, when tests changed,
