@@ -59,5 +59,15 @@
         }
       ]
     }
+  ],
+  "MessageDisplay": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sh -c 'command -v termaid >/dev/null 2>&1 && exec termaid --claude-hook; exit 0'"
+        }
+      ]
+    }
   ]
 }

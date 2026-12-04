@@ -1,6 +1,6 @@
-# Наши настройки и скрипты agterm
+# Наши настройки и скрипты agterm и Rex
 
-Снимок рабочего комплекта от 4 ноября 2026 года. Здесь находятся исходники,
+Снимок рабочего комплекта от 4 ноября 2026 года; с 4 декабря те же команды работают и в Rex. Здесь находятся исходники,
 переносимые фрагменты конфигурации и установщик для восстановления на другом Mac.
 Это отдельный комплект: основной установщик CodeFlow его автоматически не запускает.
 
@@ -12,14 +12,17 @@
 | Annotate: выделение или последние 50 строк терминала → revdiff → заметки | `files/.local/bin/annotate-pane.py` | тот же путь относительно `$HOME` |
 | Annotate replies: ответы Claude после последнего запроса → revdiff → заметки | `files/.local/bin/agterm-annotate/` | тот же путь относительно `$HOME` |
 | Claude Recap: краткая сводка разговора | `files/.config/agterm/scripts/claude-recap.zsh` | тот же путь относительно `$HOME` |
-| Yazi в overlay и вставка выбранного пути | `files/.config/agterm/scripts/yazi-*.zsh`, `files/.config/yazi/plugins/` | те же пути относительно `$HOME` |
+| Yazi в overlay и вставка выбранного пути | `files/.config/agterm/scripts/yazi-overlay.zsh`, `files/.config/yazi/plugins/`, `files/.config/yazi-overlay/` | те же пути относительно `$HOME` |
+| Общий слой терминала: определяет agterm или Rex | `files/.local/bin/term-bridge.py` | тот же путь относительно `$HOME` |
+| Картинка в терминале (Mermaid в Rex) | `files/.local/bin/term-image.py` | тот же путь относительно `$HOME` |
 | Горячие клавиши и команды agterm | `files/.config/agterm/keymap.conf` | `~/.config/agterm/keymap.conf` |
+| Те же команды и клавиши в Rex | `files/.config/rex/codeflow.lua` | тот же путь + блок `codeflow` в `~/.config/rex/init.lua` |
 | Esc закрывает основной просмотр revdiff | `files/.config/agterm/annotate-pane.keys` | тот же путь относительно `$HOME` |
 | Статусы агентов и shell-интеграция | `files/.config/agterm/agent-status/` | тот же путь относительно `$HOME` |
 | Заголовки Ghostty / Codex только внутри agterm | `config/zsh-title.zsh` | блок в конце `~/.zshrc`, после Oh My Zsh |
 | Подключение shell-интеграции | `config/zsh-status.zsh` | отмеченный блок в `~/.zshrc` |
 | Claude status line и привязка transcript к панели для Recap | `files/.claude/statusline-command.sh` | тот же путь + `statusLine` в Claude settings |
-| Хуки Claude для статусов и Annotate replies | `config/claude-hooks.json` | слияние с `~/.claude/settings.json` |
+| Хуки Claude для статусов, Annotate replies и Mermaid в ответах (termaid) | `config/claude-hooks.json` | слияние с `~/.claude/settings.json` |
 | Хуки Codex, `hooks = true`, `daemon_auto_start = false` | `restore.py`, `activity/install.py` | слияние с `~/.codex/config.toml` |
 | Shift+Enter в Yazi: вставить путь в исходную панель и закрыть Yazi | `config/yazi-keymap.toml`, Lua-плагин | `~/.config/yazi/keymap.toml` и `plugins/` |
 | agterm-scoped Ghostty config и restore denylist | `files/.config/agterm/` | те же пути относительно `$HOME` |
@@ -58,7 +61,7 @@ Codex и другие команды keymap сохраняются. Перед �
 
 После установки:
 
-1. В agterm перезагрузи keymap и config через меню File.
+1. В agterm перезагрузи keymap и config через меню File. В Rex: `rex config reload`.
 2. Открой новые shell-сессии для изменений `.zshrc`.
 3. В Codex открой `/hooks` и доверь новые хуки `agterm-activity` и штатные agterm,
    если это новая машина. Trusted hashes намеренно не переносятся между машинами.
@@ -95,6 +98,26 @@ python3.14 -m unittest test_restore -v
 | Claude Recap | через command palette, отдельной клавиши нет |
 | Mermaid: выделенный код → диаграмма | Ctrl+Option+Shift+Cmd+A, затем M |
 
+Клавиши одинаковые в agterm и Rex; в Rex команды также есть в палитре (раздел CodeFlow).
+Скрипты сами определяют терминал через `term-bridge.py`: в agterm по `$AGT_*` из keymap,
+в Rex по `$REX_ORIGIN_BLOCK`, который ставит `codeflow.lua`. Вывод в Rex пишется в
+`/tmp/codeflow-rex.log`.
+
+Отличия в Rex:
+
+- Оверлей закрывается, когда завершилась программа в нём. Поэтому Esc выходит из revdiff
+  (`annotate-pane.keys`), из Yazi (свой конфиг `~/.config/yazi-overlay`) и из картинки.
+- Выделение Rex хранит в приложении. Команда копирует его в clipboard и затем
+  возвращает прежнее содержимое clipboard.
+- Блоки Mermaid в ответах Claude рисует хук `MessageDisplay` через `termaid`, в любом
+  терминале; в истории разговора остаётся исходный код. Без termaid хук ничего не делает.
+- Mermaid рисуется текстом через `termaid` (`brew install termaid`), сразу. Большая
+  диаграмма открывается в `less`, закрытие — q. Если termaid не умеет этот тип диаграммы,
+  её рисует `mmdc` картинкой через Chrome, это несколько секунд. Нужен `mmdc` в PATH,
+  в `MMDC` или в `~/.config/herdr-app/tools/mermaid/`. Масштабирования и исходника,
+  как в HTML-оверлее agterm, нет.
+- Annotate и Annotate replies вставляют замечания в любую панель, без clipboard.
+
 Annotate использует выделение, а без него — последние 50 строк панели. Заметки
 попадают в основной prompt через clipboard / bracketed paste без отправки;
 для split-right и scratch остаются в clipboard для ручной вставки.
@@ -128,8 +151,10 @@ Recap получает точный transcript панели через Claude st
 Recap делает отдельный запрос Claude: модель задаётся `RECAP_MODEL`, текущий
 снимок использует `claude-haiku-4-5-20251001`, `--safe-mode`, без инструментов.
 
-Yazi открывается в overlay 95%. Shift+Enter экранирует выбранный путь, вставляет
-его в исходную панель по стабильному pane ID и закрывает Yazi. Команда не отправляется.
+Yazi открывается в overlay 95% с конфигом `~/.config/yazi-overlay`: свой keymap
+(Esc закрывает, Shift+Enter выбирает), остальное — ссылки на `~/.config/yazi`.
+Shift+Enter закрывает Yazi, экранирует выбранный путь и вставляет его в исходную панель.
+Команда не отправляется.
 
 Заголовки zsh действуют только при `AGTERM_ENABLED=1`: у свободного shell —
 `Ghostty`, у запущенного Codex — `Codex`. Остальные заголовки остаются динамическими.

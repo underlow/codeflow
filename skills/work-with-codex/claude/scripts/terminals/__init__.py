@@ -11,10 +11,13 @@ def run(*command):
 from .agterm import Agterm
 from .cmux import Cmux
 from .ghostty import Ghostty
+from .rex import Rex
 
 
 def detect():
     env = os.environ
+    if env.get('REX_BLOCK') and env.get('TERM_PROGRAM') == 'rex':
+        return Rex(env)
     if env.get('AGTERM_ENABLED') == '1' or env.get('TERM_PROGRAM') == 'agterm':
         return Agterm(env)
     if env.get('CMUX_SURFACE_ID') or env.get('TERM_PROGRAM') == 'cmux':

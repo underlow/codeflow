@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Claude Code Stop hook: record where an agterm pane's Claude transcript lives.
+"""Claude Code Stop hook: record where an agterm or Rex pane's Claude transcript lives.
 
 The transcript path is the valuable part. A hook only runs when a turn ends, so a copy of the message
 is stale the moment one is missed, while the transcript keeps whatever Claude actually wrote —
 `annotate-extract.py` reads it fresh when the chord fires. The message is stored too, as the
 fallback for a transcript that was rotated by a resume or never recorded.
 
-The file is keyed by session AND pane because a split session shares one session id while running an
-agent in each pane.
+The file is keyed by the pane: agterm's session AND pane, because a split session shares one session
+id while running an agent in each pane, or Rex's block id. term-bridge.py `key` builds the same name.
 
 A hook that raises shows an error in the session, so every failure here is swallowed.
 """
@@ -24,11 +24,20 @@ def cache_dir() -> Path:
     return Path(override) if override else Path.home() / ".cache" / "agterm-annotate"
 
 
+def pane_key(env) -> str:
+    block = env.get("REX_BLOCK")
+    if block and env.get("TERM_PROGRAM") == "rex":
+        return "rex-" + block.split(":", 1)[-1]
+    session = env.get("AGTERM_SESSION_ID")
+    if session:
+        return f"{session}.{env.get('AGTERM_PANE') or 'left'}"
+    return "rex-" + block.split(":", 1)[-1] if block else ""
+
+
 def main() -> int:
-    session = os.environ.get("AGTERM_SESSION_ID")
-    if not session:
+    key = pane_key(os.environ)
+    if not key:
         return 0
-    pane = os.environ.get("AGTERM_PANE") or "left"
 
     try:
         payload = json.load(sys.stdin)
@@ -56,7 +65,7 @@ def main() -> int:
     try:
         target = cache_dir()
         target.mkdir(parents=True, exist_ok=True)
-        (target / f"{session}.{pane}.json").write_text(
+        (target / f"{key}.json").write_text(
             json.dumps(record, indent=2), encoding="utf-8"
         )
     except OSError:

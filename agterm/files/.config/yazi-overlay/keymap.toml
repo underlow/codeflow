@@ -1,0 +1,12 @@
+# Keymap of the Yazi overlay (YAZI_CONFIG_HOME=~/.config/yazi-overlay). The rest of this directory
+# links to ~/.config/yazi, so the overlay keeps your settings, theme and plugins.
+
+[[mgr.prepend_keymap]]
+on = "<Esc>"
+run = "quit"
+desc = "Close the overlay"
+
+[[mgr.prepend_keymap]]
+on = "<S-Enter>"
+run = "plugin agterm-insert-path"
+desc = "Close and insert hovered path into the original pane"

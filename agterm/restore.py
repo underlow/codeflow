@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restore this personal agterm setup; requires Python 3.11+, no dependencies."""
+"""Restore this personal agterm and Rex setup; requires Python 3.11+, no dependencies."""
 import argparse
 from datetime import datetime
 import json
@@ -40,6 +40,27 @@ def set_feature(text, name, value):
     return text.rstrip() + '\n\n[features]\n' + line + '\n'
 
 
+REX_BLOCK = ('-- >>> codeflow >>>\n'
+             'dofile(os.getenv("HOME") .. "/.config/rex/codeflow.lua")\n'
+             '-- <<< codeflow <<<')
+OBSOLETE = ['.config/agterm/scripts/yazi-insert-path.zsh']
+
+
+def link_yazi_overlay(home):
+    """The overlay's Yazi config: our keymap.toml, everything else linked to ~/.config/yazi."""
+    source, overlay = home / '.config/yazi', home / '.config/yazi-overlay'
+    overlay.mkdir(parents=True, exist_ok=True)
+    if not source.is_dir():
+        return
+    for item in source.iterdir():
+        target = overlay / item.name
+        if item.name == 'keymap.toml' or target.exists() and not target.is_symlink():
+            continue
+        if target.is_symlink():
+            target.unlink()
+        target.symlink_to(item)
+
+
 def restore(home, ui_settings=False):
     home = home.resolve()
     # Validate readable configs before any writes. Do not collect account/auth files.
@@ -48,9 +69,10 @@ def restore(home, ui_settings=False):
     codex_text = codex.read_text() if codex.exists() else ''
     tomllib.loads(codex_text)
     settings = json.loads(claude.read_text()) if claude.exists() else {}
-    sources = [p for p in (ROOT / 'files').rglob('*') if p.is_file()]
+    sources = [p for p in (ROOT / 'files').rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     destinations = [home / p.relative_to(ROOT / 'files') for p in sources]
-    destinations += [codex, claude, home / '.zshrc', home / '.config/yazi/keymap.toml', home / '.local/bin/agterm-activity.py']
+    destinations += [codex, claude, home / '.zshrc', home / '.config/yazi/keymap.toml', home / '.local/bin/agterm-activity.py',
+                     home / '.config/rex/init.lua', *[home / p for p in OBSOLETE]]
     if ui_settings:
         destinations.append(home / 'Library/Application Support/agterm/settings.json')
     backup = home / '.config/agterm/codeflow-backups' / datetime.now().strftime('%Y%m%d-%H%M%S-%f')
@@ -114,12 +136,23 @@ def restore(home, ui_settings=False):
     yazi_text = yazi.read_text() if yazi.exists() else ''
     if 'plugin agterm-insert-path' not in yazi_text:
         write(yazi, (ROOT / 'config/yazi-keymap.toml').read_text() + '\n' + yazi_text)
+    link_yazi_overlay(home)
+    for path in OBSOLETE:
+        (home / path).unlink(missing_ok=True)
+    init = home / '.config/rex/init.lua'
+    init_text = init.read_text() if init.exists() else ''
+    if '-- >>> codeflow >>>' in init_text:
+        init_text = re.sub(r'-- >>> codeflow >>>.*?-- <<< codeflow <<<', lambda m: REX_BLOCK, init_text, flags=re.S)
+    else:
+        init_text = (init_text.rstrip() + '\n\n' if init_text.strip() else '') + REX_BLOCK + '\n'
+    write(init, init_text, 0o600)
     if ui_settings:
         write(home / 'Library/Application Support/agterm/settings.json', (ROOT / 'config/agterm-settings.json').read_text(), 0o600)
     subprocess.run([sys.executable, str(ROOT / 'activity/install.py'), '--home', str(home)], check=True)
     print('Restored agterm setup to:', home)
     print('Backup:', backup)
-    print('Review new agent hooks through /hooks. Reload agterm keymap/config; restart shells for zsh changes.')
+    print('Review new agent hooks through /hooks. Reload agterm keymap/config and Rex (rex config reload);')
+    print('restart shells for zsh changes.')
     print('No running agent, daemon or terminal was stopped.')
 
 

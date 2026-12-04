@@ -37,6 +37,32 @@ class RestoreTests(unittest.TestCase):
             self.assertEqual(len(backups), 1)
             self.assertIn('command = "policy"', backups[0].read_text())
 
+    def test_rex_init_and_yazi_overlay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            init = home / '.config/rex/init.lua'
+            init.parent.mkdir(parents=True)
+            init.write_text('rex.bind("cmd+k", "pane.zoom")\n')
+            yazi = home / '.config/yazi'
+            (yazi / 'plugins').mkdir(parents=True)
+            (yazi / 'yazi.toml').write_text('[mgr]\n')
+            old = home / '.config/agterm/scripts/yazi-insert-path.zsh'
+            old.parent.mkdir(parents=True)
+            old.write_text('old')
+            for _ in range(2):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    restore.restore(home)
+            text = init.read_text()
+            self.assertIn('rex.bind("cmd+k", "pane.zoom")', text)
+            self.assertEqual(text.count('-- >>> codeflow >>>'), 1)
+            self.assertTrue((home / '.config/rex/codeflow.lua').exists())
+            overlay = home / '.config/yazi-overlay'
+            self.assertIn('<Esc>', (overlay / 'keymap.toml').read_text())
+            self.assertFalse((overlay / 'keymap.toml').is_symlink())
+            self.assertEqual((overlay / 'yazi.toml').resolve(), (yazi / 'yazi.toml').resolve())
+            self.assertTrue((overlay / 'plugins').is_symlink())
+            self.assertFalse(old.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

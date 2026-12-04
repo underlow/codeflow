@@ -1,17 +1,16 @@
 #!/usr/bin/env zsh
-# claude-recap.zsh — recap what the Claude Code session in an agterm session was working on.
+# claude-recap.zsh — recap what the Claude Code session in a pane was working on.
 #
-# resolves the target session's cwd, finds the newest Claude Code transcript for that directory,
+# takes the pane's transcript, or finds the newest Claude Code transcript for its directory,
 # condenses it to user prompts plus trimmed assistant replies, and asks a small model for a short
 # newest-first list of what was done.
 #
-# usage: claude-recap.zsh [agterm-session-id] [pane]
-# meant to run inside an agterm overlay: the arguments are needed because a fresh overlay pty does
-# not inherit $AGT_*.
+# usage: claude-recap.zsh [cwd] [transcript]
+# runs inside the overlay that claude-recap-open.zsh opens over the pane, in agterm or Rex; that
+# launcher looks up both arguments, because the overlay knows nothing about the pane behind it.
 
 set -u
 
-AGTERMCTL="${AGTERMCTL:-agtermctl}"
 CLAUDE_BIN="${CLAUDE_BIN:-claude}"
 # full id, not the "haiku" alias — that is not a recognized alias and silently falls back to the
 # session's default model, which is far slower and dearer for what is six one-line items
@@ -19,8 +18,6 @@ RECAP_MODEL="${RECAP_MODEL:-claude-haiku-4-5-20251001}"
 # Claude Code config dirs to search for transcripts, space separated. add a second one here if you
 # run more than one config dir
 CLAUDE_DIRS="${CLAUDE_DIRS:-$HOME/.claude}"
-# where a status-line hook records the transcript path per pane; see Limits in the README
-PANE_MAP_DIR="${PANE_MAP_DIR:-/tmp/claude/panes}"
 MAX_DIGEST_BYTES=120000   # ~30k tokens of transcript fed to the model
 ASSISTANT_TRIM=400        # per-reply cut, enough to show the outcome without the reasoning
 
@@ -72,22 +69,13 @@ printf '\033[?25l'
 printf '\n  %sclaude recap%s\n\n' "$bold" "$rst"
 phase "resolving session"
 
-# session cwd: ask agterm for the focused pane's directory, fall back to the overlay's own cwd
-sid="${1:-}"
-pane="${2:-left}"
-cwd=""
-if [ -n "$sid" ] && command -v "$AGTERMCTL" >/dev/null 2>&1; then
-    cwd=$("$AGTERMCTL" tree --json 2>/dev/null | \
-        jq -r --arg id "$sid" '.result.tree.workspaces[].sessions[] | select(.id==$id) | .cwd' 2>/dev/null | head -1)
-fi
-[ -n "$cwd" ] || cwd="$PWD"
+cwd="${1:-}"
+[ -n "$cwd" ] && [ -d "$cwd" ] || cwd="$PWD"
 
-# the exact transcript, recorded per pane by a status-line hook. this is the only source that
-# survives a worktree: claude moves its transcript to the worktree's project dir while the pane's
-# shell stays put, and two panes on the same repo have identical cwds
-transcript=""
-pane_map="$PANE_MAP_DIR/${sid}.${pane}"
-[ -n "$sid" ] && [ -r "$pane_map" ] && transcript=$(head -1 "$pane_map")
+# the exact transcript, recorded per pane by the status line. this is the only source that survives
+# a worktree: claude moves its transcript to the worktree's project dir while the pane's shell stays
+# put, and two panes on the same repo have identical cwds
+transcript="${2:-}"
 [ -n "$transcript" ] && [ -f "$transcript" ] || transcript=""
 
 # fallback with no pane map: newest transcript filed under the cwd, which Claude Code slugs by
@@ -190,11 +178,14 @@ summary=$(printf '%s%s' "$prompt" "$digest" | \
     MAX_THINKING_TOKENS=0 "$CLAUDE_BIN" -p --model "$RECAP_MODEL" --safe-mode \
         --no-session-persistence --tools "" \
         --system-prompt "You summarize development session transcripts. Be terse and concrete. Write in lowercase prose. Never exceed a stated length limit." \
-        --json-schema "$schema" 2>&1)
+        --json-schema "$schema" 2>"$phase_file.err")
+# claude prints warnings (such as an expiring sign-in) on stderr; keep them out of the JSON and show
+# them only when the answer is unusable
+errors=$(cat "$phase_file.err" 2>/dev/null); rm -f "$phase_file.err"
 
 phase_stop
-[ -n "$summary" ] || die "summary failed (empty response from claude)"
-printf '%s' "$summary" | jq -e '.items' >/dev/null 2>&1 || die "unexpected response: $summary"
+[ -n "$summary" ] || die "summary failed (empty response from claude) $errors"
+printf '%s' "$summary" | jq -e '.items' >/dev/null 2>&1 || die "unexpected response: $summary $errors"
 
 # render by hand rather than through a markdown pager: the two-line item shape (bold age + title,
 # indented wrapped detail) is not something a markdown renderer keeps

@@ -1,12 +1,21 @@
 #!/bin/sh
 input=$(cat)
 
-# Record the transcript for claude-recap without changing the displayed status line.
-if [ -n "${AGTERM_SESSION_ID:-}" ]; then
+# Record the transcript for claude-recap without changing the displayed status line. The file is
+# named like term-bridge.py `key`: rex-<block uuid> in Rex, <session>.<pane> in agterm.
+pane_key=""
+if [ -n "${REX_BLOCK:-}" ] && [ "${TERM_PROGRAM:-}" = rex ]; then
+    pane_key="rex-${REX_BLOCK#block:}"
+elif [ -n "${AGTERM_SESSION_ID:-}" ]; then
+    pane_key="${AGTERM_SESSION_ID}.${AGTERM_PANE:-left}"
+elif [ -n "${REX_BLOCK:-}" ]; then
+    pane_key="rex-${REX_BLOCK#block:}"
+fi
+if [ -n "$pane_key" ]; then
     transcript_path=$(printf '%s' "$input" | jq -r '.transcript_path // empty' 2>/dev/null)
     if [ -n "$transcript_path" ]; then
         mkdir -p /tmp/claude/panes 2>/dev/null
-        printf '%s\n' "$transcript_path" > "/tmp/claude/panes/${AGTERM_SESSION_ID}.${AGTERM_PANE:-left}"
+        printf '%s\n' "$transcript_path" > "/tmp/claude/panes/$pane_key"
     fi
 fi
 cwd=$(echo "$input" | jq -r '.cwd')

@@ -8,7 +8,7 @@ Discuss a task with Codex as a peer. For implementation or review, use
 ```
 
 Requires Python 3, Codex, and Ghostty (AppleScript with `tty` support), cmux
-with its CLI, or agterm with `agtermctl`.
+with its CLI, agterm with `agtermctl`, or Rex with `rex`.
 
 Invoke `/work-with-codex [topic]`. An explicit model/effort is passed to Codex;
 otherwise discussion uses its configured defaults. Model aliases live in
@@ -26,6 +26,9 @@ No session registry, prompt files, logs, send wrappers, or relay processes are u
   the originating session without changing focus. If the origin is itself a
   companion, agterm uses its parent. Requires `agtermctl` with `--parent` support.
   Messages use `session type` with paste framing and Enter.
+- Rex: `window new` opens the companion as a tab without focus and moves it right
+  after the origin's tab; Rex has no session tree. Messages use `rex send` with
+  paste framing and Enter; `rex block close` closes it.
 - cmux: `new-surface --focus false`; `paste --submit` for Codex and `agent message`
   for Claude. Native Claude messaging requires `cmux hooks setup claude`.
   Native messages cannot wake an already-idle Codex.
