@@ -19,7 +19,8 @@ between approaches with different tradeoffs. If you are unsure whether a choice
 is yours, it is not. When you present a result, name the choices you made
 yourself so the user can object.
 
-Ask one decision per message, in an ordinary message. Use the question tool
+Ask one decision per message, in an ordinary message, with the options, what
+each changes, and your recommendation. Use the question tool
 only for choices that need no explanation, such as a model preset or
 continue/stop.
 
