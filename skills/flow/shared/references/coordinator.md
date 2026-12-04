@@ -89,7 +89,7 @@ Do not recommend or reason about models. Offer the presets from
 [models.md](models.md) that this platform can run:
 
 - In Claude, use the question tool with one option per preset. `claude` presets
-  run as native agents; `codex` presets run through `delegate-to-codex` and are
+  run as native agents; `codex` presets run through `work-with-codex` and are
   offered only when that skill is installed.
 - In Codex, show a numbered list and accept the number. Only `codex` presets
   apply; they run as native subagents.
@@ -106,7 +106,7 @@ substitute.
 ## Codex agents
 
 Only when you run in Claude: launch a role whose preset is `codex` through the
-`delegate-to-codex` skill instead of the Agent tool, with the preset's model and
+`work-with-codex` skill instead of the Agent tool, with the preset's model and
 effort. Use `--task review` for reviewers and `--task develop` for planners,
 developers, and fixers. Send the same brief a native agent would get. The reply
 arrives as a message prefixed `[codex]`; treat it as the agent's final response

@@ -67,9 +67,8 @@ any change.
 The installer only copies skill files; it does not modify `AGENTS.md` or
 `CLAUDE.md`.
 
-The separate `work-with-codex` and `delegate-to-codex` skills launch Codex in
-Ghostty, cmux, or agterm and use native terminal commands for messages.
-Install them explicitly:
+The separate `work-with-codex` skill launches Codex in Ghostty, cmux, agterm, or
+Rex and uses native terminal commands for messages. Install it explicitly:
 
 ```sh
 ./install.sh --with-collab --force
@@ -80,12 +79,11 @@ already installed `flow` while adding `work-with-codex`. `--target DIR` installs
 another home directory, which is useful for trying the installer without
 changing your own setup. See [work-with-codex details](docs/work-with-codex.md).
 
-Use `/delegate-to-codex [task]` in Claude Code to assign implementation or review
-to Codex in a new tab. Claude briefs Codex, verifies the result, and sends
-corrections until the task is complete. If you have not explicitly named a model,
-Claude asks before launching. Development permits workspace edits; review runs
-read-only. Both skills are included with `--with-collab`. See
-[delegation details](docs/delegate-to-codex.md).
+Use `/work-with-codex [topic or task]` in Claude Code to discuss a task with
+Codex or assign it implementation or review in a new tab. For delegation, Claude
+briefs Codex, verifies the result, and sends corrections until the task is
+complete; if you have not named a model, Claude asks before launching.
+Development permits workspace edits; review runs read-only.
 
 The source layout is `skills/flow/`, `skills/project/`, `skills/backlog/`, and
 `skills/architecture-review/`, each with

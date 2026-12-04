@@ -1,7 +1,9 @@
 # work-with-codex
 
-Discuss a task with Codex as a peer. For implementation or review, use
-[delegate-to-codex](delegate-to-codex.md).
+Discuss a task with Codex as a peer, or delegate implementation or review to it.
+For delegation, Claude verifies the result and sends corrections until it
+accepts it, then closes the session unless asked to keep it. Changing review
+to development requires user authorization and a new launch.
 
 ```sh
 ./install.sh --with-collab --force
@@ -10,8 +12,10 @@ Discuss a task with Codex as a peer. For implementation or review, use
 Requires Python 3, Codex, and Ghostty (AppleScript with `tty` support), cmux
 with its CLI, agterm with `agtermctl`, or Rex with `rex`.
 
-Invoke `/work-with-codex [topic]`. An explicit model/effort is passed to Codex;
-otherwise discussion uses its configured defaults. Model aliases live in
+Invoke `/work-with-codex [topic or task]`. An explicit model/effort is passed to
+Codex; otherwise discussion uses its configured defaults. `develop` and `review`
+require a model: Claude asks if none was named. `develop` permits workspace
+edits; `review` is read-only. Model aliases live in
 `~/.codex/collab/model-aliases.json`. Installing with `--with-collab --force`
 replaces this file, including local edits, with the repository defaults.
 An invalid model returns choices before opening a terminal.

@@ -23,7 +23,7 @@ target=$(cd "$target" && pwd)
 source_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 skills="flow project backlog architecture-review"
-[ "$with_collab" = false ] || skills="$skills work-with-codex delegate-to-codex"
+[ "$with_collab" = false ] || skills="$skills work-with-codex"
 
 destination_for() { # platform skill
   if [ "$1" = claude ]; then echo "$target/.claude/skills/$2"; else echo "$target/.agents/skills/$2"; fi
