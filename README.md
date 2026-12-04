@@ -58,10 +58,11 @@ creates an offline HTML report in a temporary directory and opens it when possib
 task as one file per item in `docs/backlog/` (or the repository's configured
 backlog). Features retain their purpose, agreed behavior, boundaries, and
 completion checks; bugs retain reproduction evidence, impact, findings, and
-unknowns. It runs only when invoked: `/backlog [item-ID or request]` in Claude
-Code or `$backlog [item-ID or request]` in Codex; no argument offers open items.
-Items are treated as unverified: choosing one offers a `flow` that checks it
-before any change.
+unknowns. A bug found outside the current task is recorded after you choose not
+to fix it now. Use `/backlog [item-ID or request]` in Claude Code or
+`$backlog [item-ID or request]` in Codex; no argument offers open items. Items
+are treated as unverified: choosing one offers a `flow` that checks it before
+any change.
 
 The installer only copies skill files; it does not modify `AGENTS.md` or
 `CLAUDE.md`.

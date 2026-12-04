@@ -5,23 +5,17 @@ Use the user's language. Backlog capture does not authorize implementation.
 
 ## Locate and review
 
-Honor a configured or user-specified backlog path. Otherwise use
-`docs/backlog/` at the current Git worktree root; outside Git, use the working
-directory. If the repository already names another backlog, use it instead.
-Resolve an ambiguous destination before writing. Do not read other
-repositories' backlogs.
+The backlog is `docs/backlog/` at the current Git worktree root, unless the
+repository's instructions name another location. Each item is
+`<YYYY-MM-DD>-<slug>.md`, dated by creation; the file name without `.md` is the
+item ID. Closed items move to `closed/` inside the backlog directory; items
+taken into a flow move to its plan directory.
 
-Always create new items as `<YYYY-MM-DD>-<slug>.md` in the backlog directory,
-dated by creation; the file name without `.md` is the item ID. Use this format
-even if existing items use sequential IDs such as `B-022`; do not assign a
-separate numeric ID. Keep existing items' IDs unless the user requests migration.
-Closed items move to
-`closed/` inside the backlog directory; items taken into a flow move to its plan directory. If a single-file `backlog.md` exists, read it as part of
-the backlog and offer once to split it into item files.
-
-Without arguments, list open item files with their title and status lines and
-offer up to three with their impact or reason to resume. Read a full item only
-when it is relevant. Do not create empty files or directories.
+List open items only on explicit invocation without arguments or when the user
+asks what to do next, never on your own at session start: show their title and
+status lines and offer up to three with their impact or reason to resume. Read
+a full item only when it is relevant. Do not create empty files or
+directories.
 
 An item records what someone believed when it was written and is usually
 unverified: the bug may not exist, the cause may be wrong, the code may have
@@ -34,9 +28,12 @@ the item stays open and is closed in the commit that completes it.
 
 ## Decide what to capture
 
+When you find a bug outside the active task, tell the user briefly what it is
+and ask whether to fix it now or record it; fixing it changes the scope.
+
 Save immediately, without asking again, when:
 - The user explicitly defers concrete work: later, separately, not in this change.
-- A confirmed bug is outside the active task and is intentionally left unfixed.
+- The user chose to record a confirmed bug outside the active task.
 - An agreed requirement is removed from current scope but remains wanted.
 
 Give one short notification with the item ID and title after saving.
@@ -53,9 +50,8 @@ work that was missed. Do not invent missing details from a compacted history.
 ## Write for a reader without the conversation
 
 Check existing titles before creating an item. Update a matching item instead
-of duplicating it; match behavior and scope, not just title. Preserve existing
-content conventions, but always use the dated ID format for new items. Use a
-short English kebab-case slug and today's date. Check for the same ID among open,
+of duplicating it; match behavior and scope, not just title. Use a short
+English kebab-case slug and today's date. Check for the same ID among open,
 closed, and flow-held items; if taken, choose another slug rather than overwriting
 or reusing the ID. Keep the creation date and ID when updating or moving an item.
 
