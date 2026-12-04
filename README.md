@@ -86,7 +86,7 @@ Claude asks before launching. Development permits workspace edits; review runs
 read-only. Both skills are included with `--with-collab`. See
 [delegation details](docs/delegate-to-codex.md).
 
-The source layout is `skills/flow/`, `skills/underlow/project/`, `skills/underlow/backlog/`, and
+The source layout is `skills/flow/`, `skills/project/`, `skills/backlog/`, and
 `skills/architecture-review/`, each with
 shared instructions and platform entrypoints. When a platform needs hooks or
 other files, add them to its platform directory and the installer will copy

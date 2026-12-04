@@ -23,7 +23,7 @@ by the coordinator model, so code cannot show a step list from it.
 ## Starting points and open questions
 - Flow state rules: `skills/flow/shared/references/execution.md` (section State)
   and `skills/flow/shared/references/project-stage.md`.
-- Project skill: `skills/underlow/project/shared/references/project.md`; it finds
+- Project skill: `skills/project/shared/references/project.md`; it finds
   flows by reading `state.json` in `docs/plans/` of every worktree.
 - Proposal discussed (not agreed): `init <plan-dir> --feature --profile --base`,
   `add <plan-dir> <step> <title>` for plan tasks, `start|done|skip <plan-dir>

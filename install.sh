@@ -20,91 +20,45 @@ done
 
 [ -d "$target" ] || { echo "Target does not exist: $target" >&2; exit 1; }
 target=$(cd "$target" && pwd)
-case "$target" in /*) ;; *) usage ;; esac
 source_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
-claude_backlog=$target/.claude/skills/backlog
-codex_backlog=$target/.agents/skills/backlog
-for path in "$claude_backlog" "$codex_backlog"; do
-  if { [ -e "$path" ] || [ -L "$path" ]; } && [ "$force" = false ]; then
-    echo "Already exists: $path (use --force to replace)" >&2
-    exit 1
-  fi
-done
+skills="flow project backlog architecture-review"
+[ "$with_collab" = false ] || skills="$skills work-with-codex delegate-to-codex"
 
-claude_flow=$target/.claude/skills/flow
-codex_flow=$target/.agents/skills/flow
-claude_project=$target/.claude/skills/project
-codex_project=$target/.agents/skills/project
-claude_architecture_review=$target/.claude/skills/architecture-review
-codex_architecture_review=$target/.agents/skills/architecture-review
-claude_collab=$target/.claude/skills/work-with-codex
-claude_delegate=$target/.claude/skills/delegate-to-codex
+destination_for() { # platform skill
+  if [ "$1" = claude ]; then echo "$target/.claude/skills/$2"; else echo "$target/.agents/skills/$2"; fi
+}
 
-for path in "$claude_flow" "$codex_flow" "$claude_project" "$codex_project" \
-  "$claude_architecture_review" "$codex_architecture_review"; do
-  if { [ -e "$path" ] || [ -L "$path" ]; } && [ "$force" = false ]; then
-    echo "Already exists: $path (use --force to replace)" >&2
-    exit 1
-  fi
-done
-if [ "$with_collab" = true ]; then
-  for path in "$claude_collab" "$claude_delegate"; do
+# Refuse before changing anything if an installed skill would be replaced.
+for skill in $skills; do
+  for platform in claude codex; do
+    [ -d "$source_dir/skills/$skill/$platform" ] || continue
+    path=$(destination_for "$platform" "$skill")
     if { [ -e "$path" ] || [ -L "$path" ]; } && [ "$force" = false ]; then
       echo "Already exists: $path (use --force to replace)" >&2
       exit 1
     fi
   done
-fi
-
-mkdir -p "$target/.claude/skills" "$target/.agents/skills"
-for platform in claude codex; do
-  if [ "$platform" = claude ]; then destination=$claude_flow; else destination=$codex_flow; fi
-  [ "$force" = false ] || rm -rf -- "$destination"
-  mkdir -p "$destination"
-  cp -R "$source_dir/skills/flow/shared/." "$destination/"
-  cp -R "$source_dir/skills/flow/$platform/." "$destination/"
-  echo "Installed $destination"
 done
 
-for platform in claude codex; do
-  if [ "$platform" = claude ]; then destination=$claude_project; else destination=$codex_project; fi
-  [ "$force" = false ] || rm -rf -- "$destination"
-  mkdir -p "$destination"
-  cp -R "$source_dir/skills/underlow/project/shared/." "$destination/"
-  cp -R "$source_dir/skills/underlow/project/$platform/." "$destination/"
-  echo "Installed $destination"
-done
-
-for platform in claude codex; do
-  if [ "$platform" = claude ]; then destination=$claude_architecture_review; else destination=$codex_architecture_review; fi
-  [ "$force" = false ] || rm -rf -- "$destination"
-  mkdir -p "$destination"
-  cp -R "$source_dir/skills/architecture-review/shared/." "$destination/"
-  cp -R "$source_dir/skills/architecture-review/$platform/." "$destination/"
-  echo "Installed $destination"
+for skill in $skills; do
+  for platform in claude codex; do
+    [ -d "$source_dir/skills/$skill/$platform" ] || continue
+    destination=$(destination_for "$platform" "$skill")
+    rm -rf -- "$destination"
+    mkdir -p "$destination"
+    [ ! -d "$source_dir/skills/$skill/shared" ] || cp -R "$source_dir/skills/$skill/shared/." "$destination/"
+    cp -R "$source_dir/skills/$skill/$platform/." "$destination/"
+    find "$destination" -name __pycache__ -type d -prune -exec rm -rf {} +
+    echo "Installed $destination"
+  done
 done
 
 if [ "$with_collab" = true ]; then
-  [ "$force" = false ] || rm -rf -- "$claude_collab"
-  mkdir -p "$claude_collab" "$target/.codex/collab"
-  cp -R "$source_dir/skills/work-with-codex/claude/." "$claude_collab/"
-  [ "$force" = false ] || rm -rf -- "$claude_delegate"
-  mkdir -p "$claude_delegate"
-  cp -R "$source_dir/skills/delegate-to-codex/claude/." "$claude_delegate/"
-  if [ "$force" = true ] || [ ! -e "$target/.codex/collab/model-aliases.json" ]; then
-    cp "$source_dir/skills/work-with-codex/model-aliases.json" "$target/.codex/collab/model-aliases.json"
+  chmod +x "$target/.claude/skills/work-with-codex/scripts/collab.py"
+  aliases=$target/.codex/collab/model-aliases.json
+  if [ "$force" = true ] || [ ! -e "$aliases" ]; then
+    mkdir -p "$(dirname -- "$aliases")"
+    cp "$source_dir/skills/work-with-codex/model-aliases.json" "$aliases"
   fi
-  chmod +x "$claude_collab/scripts/collab.py"
-  echo "Installed $claude_collab"
-  echo "Installed $claude_delegate"
 fi
-
-for platform in claude codex; do
-  if [ "$platform" = claude ]; then destination=$claude_backlog; else destination=$codex_backlog; fi
-  [ "$force" = false ] || rm -rf -- "$destination"
-  mkdir -p "$destination"
-  cp -R "$source_dir/skills/underlow/backlog/shared/." "$destination/"
-  cp -R "$source_dir/skills/underlow/backlog/$platform/." "$destination/"
-  echo "Installed $destination"
-done
