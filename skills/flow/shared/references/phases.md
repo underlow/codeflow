@@ -9,7 +9,7 @@ evidence, or capability; say what remains possible.
 Terms: the *contract* is the agreed requirements and technical decisions in
 the profile's documents, including the technical approach in a small plan; a
 *shared contract* is what several components or tasks must agree on. *Acceptance examples* have A IDs. A *task* is
-one planned assignment for one developer. A *stage* is only a project stage.
+described in [tasks.md](tasks.md). A *stage* is only a project stage.
 
 | Profile | Analysis and planning | Implementation and review |
 | --- | --- | --- |
@@ -35,17 +35,15 @@ result and any decision or help needed; you decide what happens next.
 | | `review-requirements`, `review-design` | reviewer |
 | Medium analysis | `specification` | coordinator |
 | | `review-specification` | reviewer |
-| Full planning | `plan-full` | planner |
-| | `discuss-plan` when walking the user through it | coordinator |
-| | `review-plan-full` | reviewer |
-| Medium planning | `plan-medium` | planner |
-| Small planning | `plan-small` | coordinator |
-| Medium or small planning, when uncertainty, size, or integration risk warrants review | `review-plan-compact` | reviewer |
+| Full or medium planning | `plan` | planner |
+| Small planning | `plan` | coordinator |
+| | `discuss-plan` when walking the user through a planner's plan | coordinator |
+| | `review-plan` for `full`; for other profiles when uncertainty, size, or integration risk warrants it | reviewer |
 | Implementation | `implement` | developer |
 | | `review-task` for a full-profile task later tasks depend on, with `aspects/test-quality` when tests changed | reviewer |
 | Bug correction | `fix-bug` | developer |
 | Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed; `small` and `bugfix` may use `review-change-single` | reviewer |
-| Whole-change review and follow-up in the same session, every profile | `review-simplification` | reviewer |
+| Whole-change review, every profile, by a separate reviewer who later receives the other findings (see [review.md](review.md)) | `review-simplification` | reviewer |
 | Correct findings | `fix` | fixer |
 
 Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change` or
@@ -100,7 +98,7 @@ conflict to the user and revise the earlier document first.
 For `medium` and `full`, once the specification or design is agreed, start a
 planner with a fresh context. Give it the absolute checkout and plan directory,
 the paths to the agreed problem and specification or requirements and design,
-and the planning prompt for the selected profile. It reads the code
+and the `plan` prompt with the selected profile. It reads the code
 and documents directly. Omit the conversation history and your own retelling
 of the design.
 
@@ -113,22 +111,13 @@ due, assess the findings yourself, and return accepted corrections to the same
 planner. On resume, if that agent is unavailable, give a fresh planner the
 current documents and remaining corrections.
 
-Tasks may be numbered sections of `plan.md` or files under `tasks/`. Draw task
-boundaries by independently verifiable results and dependencies, not by files;
-one plan file does not make one task. A task is at most two days of work for a
-developer who knows the code; split a bigger one into steps that can each be
-checked.
-
-When several tasks must enforce the same rule, reuse the mechanism that already
-enforces it. If they need a new one, assign it to the first task that uses it
-in a working scenario. State what behavior the other tasks can rely on and
-mark their dependency. Leave the implementation to that first developer.
+Tasks follow [tasks.md](tasks.md). When the planner returns a question about
+a task that cannot be made small enough, ask the user whether to split it
+differently or keep it.
 
 If the plan adds up to more than two weeks, offer to split the work
-into `project` stages or separate flows. Each task must be understandable
-without the planning conversation. For `full`, get an independent plan review;
-for other profiles, get one when uncertainty, size, or integration risk warrants
-it. When the plan is final,
+into `project` stages or separate flows. Get plan reviews as listed in the
+table above. When the plan is final,
 commit the remaining contract documents and the plan together, then follow the
 start of implementation in [coordinator.md](coordinator.md).
 

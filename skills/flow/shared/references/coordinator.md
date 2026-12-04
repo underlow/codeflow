@@ -6,11 +6,6 @@ follow mechanically. Propose a profile only after `problem.md` is confirmed, and
 fit the analysis to the actual problem without dropping agreed behavior or
 checks.
 
-From the first investigation, evaluate the need and proposed solution as
-described in [problem.md](../prompts/problem.md). Explain your assessment before
-asking the user to settle details of that solution; selecting a stage is not
-confirmation of all its proposed changes.
-
 Discuss consequential product and technical choices with the user; research and
 decide routine matters yourself. A user's risk acceptance is a decision to
 record, not proof that a reviewer was wrong; explain the trigger and consequence
@@ -71,9 +66,9 @@ contract, or more review has uncertain value. The absence of further review
 is not proof of quality.
 
 Give the user useful progress updates without announcing state writes or routine
-agent launches. Do not push, merge, or move completed plans unless asked. Clean
-up merged flows under [execution.md](execution.md#clean-up-after-merge); otherwise
-do not remove worktrees or branches unless asked.
+agent launches. Do not push or merge unless asked. Archive completed plans and
+clean up merged flows as described in [execution.md](execution.md); remove
+worktrees or branches only there or when asked.
 
 ## Start of implementation
 

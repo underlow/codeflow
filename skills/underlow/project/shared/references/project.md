@@ -110,15 +110,11 @@ A stale pointer alone is not a reason to repeat valid work. If a plan or worktre
 is missing, report the uncertainty. Resolve competing plans for one stage rather
 than choosing one by date.
 
-On every return, including before archiving the project, verify that each
-completed flow belonging to this project is under `docs/plans/completed/` and
-that its stage link reaches the archived result. For a completed plan still at
-`docs/plans/<plan>/` in this checkout, move the whole directory to
-`docs/plans/completed/<plan>/`. Repair relative links inside it and references
-to its old path in this checkout. Verify the links and commit the repairs with
-the reconciliation. If a destination is occupied or a move is still needed in
-another worktree, report the specific plan and checkout. Preserve both copies
-on a conflict and leave other worktrees intact.
+On every return, including before archiving the project, archive each
+completed flow of this project still at `docs/plans/<plan>/` in this checkout
+by the installed `flow` skill's "Archive a completed plan" procedure
+(`references/execution.md`), and check that its stage link reaches the
+archived result.
 
 Update the stage overview from these results. A stage can be complete because a
 reported defect was not confirmed or an agreed investigation concluded no change

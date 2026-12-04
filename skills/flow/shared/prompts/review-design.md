@@ -10,8 +10,7 @@ entry points, changes from the current system, state ownership and lifetime,
 shared contracts, and flows through success, failure, cancellation, recovery,
 and later use. Verify claims about existing code. Report missing mechanisms,
 incompatible contracts, ownership gaps, and any narrowing or change of required
-behavior. When a shared mechanism is faulty, check the behaviors that depend on
-it. An unresolved product choice is a question for the user, not a design fix.
+behavior. An unresolved product choice is a question for the user, not a design fix.
 
 Choose a main operation that spans components. At its most important boundary,
 explain what the caller passes and which decisions it must make before the call.

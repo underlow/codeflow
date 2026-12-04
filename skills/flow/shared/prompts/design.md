@@ -6,10 +6,9 @@ Prefer the simplest design that meets current requirements. New layers,
 configuration, recovery, compatibility, and migrations need a current requirement
 or evidence from existing code or data, not a hypothetical future use.
 
-Explicitly discuss changes to APIs and component contracts, database schemas,
-stored data and file formats, compatibility and migration needs, state ownership
-and lifetime, external integrations, permissions, and dependencies. Cover only
-what the change affects.
+Explicitly discuss the effect on component contracts, state ownership and
+lifetime, and external integrations, and every change listed in
+[approval.md](../references/approval.md). Cover only what the change affects.
 
 Inspect the repository to find the actual entry points, components, state
 owners, and integration boundaries the change reaches. For each consequential

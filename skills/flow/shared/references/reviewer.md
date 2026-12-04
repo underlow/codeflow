@@ -7,6 +7,8 @@ evidence shows it is unsuitable for the original problem. Report the grounds
 for reconsideration. If a remedy would change an agreed design decision,
 report that choice separately from the defect. Identify the decision and the
 evidence for revisiting it so the coordinator can resolve it before correction.
+Conformance to the agreed design does not rule out such a finding, including
+local fixes that leave a shared cause in place.
 
 If an alternative serves the original goal with less work but changes a
 requirement, report the choice to the coordinator. Explain what the user could

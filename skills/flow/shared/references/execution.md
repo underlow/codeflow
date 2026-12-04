@@ -8,15 +8,14 @@ project document with a stage ID, such as `docs/projects/app.md S12`; ask about
 an argument that matches none. Without an argument, look for unfinished plans in
 `docs/plans/` of every worktree and show each one's feature, profile, phase,
 branch, and absolute path. Skip `docs/plans/completed/` in this unfinished
-list. For a requested plan or stage history, check both its original location
-and the archive. A plan is recognized by its `state.txt`, or
+list, but archive any plan there whose state is `complete` as described in
+[Archive a completed plan](#archive-a-completed-plan). For a requested plan or
+stage history, check both its original location and the archive. A plan is recognized by its `state.txt`, or
 `state.json` in older plans. Completed and cancelled plans are terminal. A
 backlog item file as the request is the flow's source document.
 
 A new request starts with the problem step from [phases.md](phases.md); do not
-ask for a profile before `problem.md` is confirmed. If the work is more than two
-weeks for a developer who knows the code, offer to split it into `project`
-stages or separate flows. Until the user confirms `problem.md` and either
+ask for a profile before `problem.md` is confirmed. Until the user confirms `problem.md` and either
 chooses the profile or agrees that no change is warranted, create no branch,
 plan directory, state, or commit; keep experiments outside the repository or
 remove them. Then start the work:
@@ -50,7 +49,8 @@ Besides the backlog item move, commit only at these points, always with explicit
 paths: the first contract document with the initial state; the remaining
 contract documents and the plan together once planning is finished; each
 developer's completed task; agreed contract or plan revisions before dependent
-work continues; and the outcome with the completion state.
+work continues; the outcome with the completion state; and archiving a
+completed plan.
 
 ## State
 
@@ -86,13 +86,19 @@ remove findings once resolved.
 Before marking a flow complete, add a concise outcome to `plan.md` or
 `problem.md`: what was delivered or why no change was warranted, links to
 the relevant commits, actual verification, material limits, and any implication
-for dependent work. Write `status: complete` and move the entire plan directory
-from `docs/plans/<plan>/` to `docs/plans/completed/<plan>/` in this checkout
-as part of closing the flow, before merge. If the destination already exists,
-report the conflict and preserve both directories. Repair relative links in the
-moved documents and references to the plan in this checkout. Verify that the
-updated links resolve. Commit the move, outcome, state and reference updates
-together, including the stage update for a project flow.
+for dependent work. Write `status: complete` and archive the plan as below,
+before merge, committing the outcome, state, and the stage update for a project
+flow together with the move.
+
+### Archive a completed plan
+
+Move the entire plan directory from `docs/plans/<plan>/` to
+`docs/plans/completed/<plan>/` in this checkout. If the destination already
+exists, report the conflict and preserve both directories. Repair relative
+links in the moved documents and references to the plan in this checkout, and
+verify that they resolve. Commit the move and reference updates with explicit
+paths. A completed plan left in place in another worktree is reported, not
+moved from here.
 
 ### Clean up after merge
 
@@ -127,6 +133,4 @@ running, account for it first. Ask only what cannot be inferred.
 When resuming at implementation, use the recorded developer choice, or choose
 as described in [coordinator.md](coordinator.md#choosing-a-model) if it is
 absent or unavailable on this platform. If code changed after a clean
-review, reassess the affected scope before delivery. Do not push, merge, or move
-plan directories as routine cleanup. Remove branches and worktrees only under
-the [post-merge cleanup rules](#clean-up-after-merge) or an explicit user request.
+review, reassess the affected scope before delivery.

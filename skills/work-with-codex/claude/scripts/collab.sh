@@ -14,7 +14,7 @@ skill = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('action', choices=['start'])
 tasks = {
-    'develop': "Implement Claude's assignment below.",
+    'develop': "Carry out Claude's assignment below.",
     'review': "Review as Claude's assignment below asks; report findings without editing.",
 } if skill.name == 'delegate-to-codex' else {'discuss': ''}
 parser.add_argument('--task', choices=tasks, default=next(iter(tasks)))

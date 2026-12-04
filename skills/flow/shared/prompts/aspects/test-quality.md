@@ -5,9 +5,8 @@ Review tests for necessity as well as missing coverage:
 - Tests must observe behavior at a stated system or component boundary. Trace
   expectations to requirements or established compatibility obligations, not to
   the current implementation or expected values computed by the code under test.
-- For changed or deleted expectations, verify the recorded approval under
-  [approval.md](../../references/approval.md) and check the change against the
-  behavioral contract. Flag unclear requirements or compatibility.
+- Check changed or deleted expectations against the behavioral contract. Flag
+  unclear requirements or compatibility.
 - Follow the actual scenario. A test must not perform the action the tested code
   is responsible for, then claim that action works. Claimed requirement coverage
   must not exceed what the test observes through its chosen boundary.

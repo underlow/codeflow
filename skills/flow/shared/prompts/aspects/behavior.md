@@ -12,8 +12,7 @@ Look for incorrect conditions, calculations, ordering, validation, error
 handling, and recovery. Check what happens on cancellation, a later attempt, or
 a different mode such as preview versus action. Follow values into their next
 use when that use determines the result. Across components, check registration,
-wiring, compatible values and errors, ownership, and state lifetime. If a defect
-involves shared logic or input, inspect its other reachable uses.
+wiring, compatible values and errors, ownership, and state lifetime.
 
 Report missing, incorrect, or unintended behavior with a concrete trigger and
 consequence. Do not demand a safeguard without a reachable failure or report an

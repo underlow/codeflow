@@ -1,17 +1,7 @@
 Review the complete change alone, covering the risks named in your assignment
 with the supplied aspect files. Use the contract named in your assignment.
 
-Check whether the implementation reveals a problem with the approach itself,
-including local fixes that leave a shared architectural cause intact. Conformance
-to the design does not rule out a finding about the approach.
-
 Follow entry points, surrounding callers and consumers, failures, and later
 actions. For a bug fix, check that the cause is corrected and nearby behavior
 still works; a vanished symptom is not enough. Rerun the original reproduction
 when it is safe, or say why not.
-
-For changed tests, check that expectations come from the contract or established
-compatibility and would catch a plausible wrong implementation. Check changed or deleted expectations against
-[approval.md](../references/approval.md). Report tests that [tests.md](../references/tests.md) excludes, and
-other unnecessary or misleading tests only when they have a concrete cost or let
-a defect through.

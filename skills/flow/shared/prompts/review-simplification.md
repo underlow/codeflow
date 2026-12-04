@@ -1,6 +1,6 @@
 Review the complete implementation for unnecessary complexity in code and tests.
 Preserve the agreed behavior and justified compatibility, security, and data
-protection. Do not edit files.
+protection.
 
 Independently derive a simple solution from the task and requirements, then
 compare it with the implementation. Check existing code, libraries, and platform
@@ -13,9 +13,8 @@ Look for abstractions built for hypothetical needs, pass-through layers,
 duplicated rules or state, chains of special cases, unnecessary configuration,
 fallbacks that hide failures, and compatibility or migration code without data
 or callers that need it. Inspect actual uses before calling code unnecessary.
-Check tests against [tests.md](../references/tests.md): incidental text or
-structure checks, duplicated cases, self-confirming tests, and oversized fixtures
-or test scaffolding. Leave out cosmetic findings about comments, names, or
+Check tests against [tests.md](../references/tests.md), including oversized
+test scaffolding. Leave out cosmetic findings about comments, names, or
 formatting.
 
 For each contract-preserving correction, explain what is unnecessary, why, and a simpler approach that
