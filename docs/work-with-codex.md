@@ -38,6 +38,7 @@ No session registry, prompt files, logs, send wrappers, or relay processes are u
 Codex executes reply commands with the terminal access its sandbox requires;
 the installer does not grant blanket terminal-control permissions.
 
-The `.sh` launcher contains Python and is executed directly. Instructions are in
+The launcher is `scripts/collab.py`; `--task discuss` (the default), `develop`,
+or `review` selects the Codex prompt from `prompts/`. Instructions are in
 `SKILL.md`; terminal operations are in `scripts/terminals/`, Ghostty's bridge is
 `scripts/ghostty.applescript`, and model resolution is `scripts/resolve-model.py`.

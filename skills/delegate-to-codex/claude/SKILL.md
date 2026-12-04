@@ -11,7 +11,7 @@ Give Codex a self-contained assignment: desired result, files/diff to inspect,
 user decisions, scope, existing work to preserve, and completion checks.
 
 ```sh
-<skill-dir>/scripts/collab.sh start --task <develop|review> --model <model> [--effort <effort>] <project-root> <<'EOF'
+<skill-dir>/../work-with-codex/scripts/collab.py start --task <develop|review> --model <model> [--effort <effort>] <project-root> <<'EOF'
 <assignment>
 EOF
 ```

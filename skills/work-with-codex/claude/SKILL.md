@@ -9,7 +9,7 @@ problem, relevant files, user decisions, and open questions; include your
 conclusion only when asking for a critique of it.
 
 ```sh
-<skill-dir>/scripts/collab.sh start [--model <model>] [--effort <effort>] <project-root> <<'EOF'
+<skill-dir>/scripts/collab.py start [--model <model>] [--effort <effort>] <project-root> <<'EOF'
 <brief>
 EOF
 ```

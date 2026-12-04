@@ -20,7 +20,7 @@ def catalog(binary):
             if not isinstance(models, list) or not models:
                 continue
             if bundled:
-                print('collab.sh: catalog refresh unavailable; checking against bundled catalog.', file=sys.stderr)
+                print('collab.py: catalog refresh unavailable; checking against bundled catalog.', file=sys.stderr)
             return models
         except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
             continue
@@ -78,7 +78,7 @@ def main():
             raise ValueError('Alias config contains names differing only in case.')
         selected = resolve(args.model, normalized, models, args.effort)
     except (OSError, ValueError) as error:
-        print('collab.sh: {}\n{}\nAlias config: {}'.format(error, choices(models), args.aliases), file=sys.stderr)
+        print('collab.py: {}\n{}\nAlias config: {}'.format(error, choices(models), args.aliases), file=sys.stderr)
         return 2
     print(selected)
     return 0
@@ -88,5 +88,5 @@ if __name__ == '__main__':
     try:
         sys.exit(main())
     except ValueError as error:
-        print('collab.sh: ' + str(error), file=sys.stderr)
+        print('collab.py: ' + str(error), file=sys.stderr)
         sys.exit(2)

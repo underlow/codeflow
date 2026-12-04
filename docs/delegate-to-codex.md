@@ -12,5 +12,5 @@ Claude verifies changes or review evidence, sends corrections when needed, and
 closes the worker after accepting the result unless asked to keep it open.
 Blockers leave the task open.
 
-Both skills share the [terminal launcher](work-with-codex.md). Their instructions
-and worker prompts differ; edit the shared scripts only in `work-with-codex`.
+Both skills use the single [terminal launcher](work-with-codex.md) installed in
+`work-with-codex`; delegation calls it with `--task develop` or `--task review`.
