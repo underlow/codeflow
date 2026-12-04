@@ -14,7 +14,7 @@ A *stage* is only a project stage.
 
 | Profile | Analysis and planning | Implementation and review |
 | --- | --- | --- |
-| `feature` | After the problem, agree behavior, then design, in one specification; review it independently, with a separate simplification reviewer, then a fresh planner plans tasks. | Implement tasks; review a task result when later tasks depend on it; use at least two whole-change reviewers with a separate simplification reviewer. |
+| `feature` | After the problem, agree behavior, then design, in one specification; review it independently, with a separate simplification reviewer, then a fresh planner plans tasks. | Implement tasks; after the last task, use at least two whole-change reviewers with a separate simplification reviewer. |
 | `small` | One task, no new boundary between components, and no change listed in [approval.md](approval.md). After the problem, agree a short plan with requirements, acceptance examples, the technical approach, and the task. Anything larger is a `feature`. | Implement and review the change independently with a separate simplification reviewer. |
 | `bugfix` | The problem holds the reproduction, cause, expected behavior, and correction scope; nothing more is needed. | Fix, verify the original failure and nearby behavior, review independently with a separate simplification reviewer. |
 
@@ -38,7 +38,6 @@ executors are new agents, native or Codex as described in
 | Small planning | `plan` | coordinator |
 | Planning | `review-plan` when uncertainty, size, or integration risk warrants it | reviewer |
 | Implementation | `implement` | developer |
-| | `review-task` for a feature task later tasks depend on, with `aspects/test-quality` when tests changed | reviewer |
 | Bug correction | `fix-bug` | developer |
 | Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed | reviewer |
 | Whole-change review, every profile, by a separate reviewer | `review-simplification` | reviewer |
