@@ -85,19 +85,20 @@ branches only there or when asked.
 
 ## Choosing a model
 
-Do not recommend or reason about models. Offer the presets from
+Do not recommend or reason about models. Ask for three roles: planner,
+developer (also fixers), and reviewer. Offer the presets from
 [models.md](models.md) that this platform can run:
 
-- In Claude, use the question tool with one option per preset. `claude` presets
-  run as native agents; `codex` presets run through `work-with-codex` and are
-  offered only when that skill is installed.
-- In Codex, show a numbered list and accept the number. Only `codex` presets
-  apply; they run as native subagents.
+- In Claude, use one question tool call with one question per role and one
+  option per preset. `claude` presets run as native agents; `codex` presets run
+  through `work-with-codex` and are offered only when that skill is installed.
+- In Codex, show one numbered list and accept one number per role, in order:
+  planner, developer, reviewer. Only `codex` presets apply; they run as native
+  subagents.
 
-Ask once, when the flow first needs an agent; the answer covers every agent in
-the flow. Accept any answer, including different presets per role. Record it in
-the [state file](execution.md#state). Ask again only when the user wants a
-change or the recorded preset cannot run on this platform.
+Ask once, when the flow first needs an agent. Record the choices in the
+[state file](execution.md#state). Ask again only when the user wants a change
+or a recorded preset cannot run on this platform.
 
 Set the model and effort in the agent invocation itself, not just in the
 prompt. If that combination is unavailable, tell the user and ask again; do not

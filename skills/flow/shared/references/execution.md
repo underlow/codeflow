@@ -64,7 +64,9 @@ profile: feature
 phase: implementation
 status: paused
 task: T2
-model: codex sol low
+planner: claude opus medium
+developer: claude opus low
+reviewer: codex sol medium
 reviewed: 537f44de53
 project: docs/projects/mvp.md S4
 backlog: docs/backlog/2026-10-24-item.md on master
@@ -130,7 +132,7 @@ relevant commits, and determine what actually finished; the state file may be
 stale. Rerun any check whose result is not retained. If an agent may still be
 running, account for it first. Ask only what cannot be inferred.
 
-Use the recorded model choice, or choose as described in
-[coordinator.md](coordinator.md#choosing-a-model) if it is absent or
+Use the recorded model choices, or choose as described in
+[coordinator.md](coordinator.md#choosing-a-model) if they are absent or
 unavailable on this platform. If code changed after a clean review, reassess
 the affected scope before delivery.

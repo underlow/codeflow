@@ -102,6 +102,6 @@ the implementation plan. The coordinator leads user discussions and assigns
 accepted review corrections back to the planner.
 
 After agreeing on a plan, `flow` asks whether to continue in this session or a
-new one. Agent models are picked once per flow from fixed presets in
-[models.md](skills/flow/shared/references/models.md), when the first agent is
-needed.
+new one. When the first agent is needed, `flow` asks once for a preset per role
+(planner, developer, reviewer) from
+[models.md](skills/flow/shared/references/models.md).
