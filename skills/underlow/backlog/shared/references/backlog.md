@@ -16,23 +16,21 @@ dated by creation; the file name without `.md` is the item ID. Use this format
 even if existing items use sequential IDs such as `B-022`; do not assign a
 separate numeric ID. Keep existing items' IDs unless the user requests migration.
 Closed items move to
-`docs/backlog/closed/`; items taken into a flow move to its plan directory. If a single-file `backlog.md` exists, read it as part of
+`closed/` inside the backlog directory; items taken into a flow move to its plan directory. If a single-file `backlog.md` exists, read it as part of
 the backlog and offer once to split it into item files.
 
-At session start, list open item files and read their title and status lines
-once; read a full item only when it is relevant. Do not create empty files or
-directories.
-If the user has given a concrete task, continue it; mention only directly
-relevant entries. If no task is chosen, offer up to three open items with their
-impact or reason to resume. Do not repeatedly offer the same items during a
-session. Explicit invocation without arguments also reviews the backlog.
+Without arguments, list open item files with their title and status lines and
+offer up to three with their impact or reason to resume. Read a full item only
+when it is relevant. Do not create empty files or directories.
 
-Before implementing an item, check whether the behavior and referenced code
-still exist. Treat an old record as evidence from its date, not current truth.
-The user's choice of an item supplies the task; use the normal development
-workflow rather than implementing as part of capture. A flow takes over the
-item file. Without a flow, the item stays open during the work and is closed in
-the commit that completes it.
+An item records what someone believed when it was written and is usually
+unverified: the bug may not exist, the cause may be wrong, the code may have
+changed, the work may no longer be wanted. Choosing an item gives a task to
+investigate, not a fact to act on. Do not start changing code from the item.
+Offer `flow` with the item file, whose problem step checks it first; a flow
+takes over the item file. If the user declines a flow, check the item's claims
+against current code and agree the change with the user before implementing;
+the item stays open and is closed in the commit that completes it.
 
 ## Decide what to capture
 
@@ -45,7 +43,7 @@ Give one short notification with the item ID and title after saving.
 Do not capture rejected alternatives, idle brainstorming, unsolicited cleanup,
 or work still being completed in the current task. Never label your own idea
 as an agreed requirement. If it is unclear whether work remains wanted, ask a
-short question before recording it. A suspected bug may be saved as an
+short question before recording it. A suspected bug may be saved as a
 research task only when the user wants it tracked; do not promote it to fact.
 If saving is blocked, report that it was not saved.
 

@@ -29,8 +29,7 @@ ordinary words what any internal term or stage ID means, or leave it out.
 Find the current Git repository and registered worktrees with
 `git worktree list --porcelain`. A path argument selects an existing
 `docs/projects/<slug>.md` or an archived project under `docs/projects/completed/`;
-an optional stage ID selects a stage. Also accept existing projects at
-`docs/projects/<slug>/project.md`. Without an argument, find active project
+an optional stage ID selects a stage. Without an argument, find active project
 documents in the current checkout and registered worktrees; let the user choose
 if several could match. Exclude `completed/` from the active list, but inspect
 it when the user asks for a finished project or no active project matches.
@@ -99,7 +98,7 @@ other branches and older flows that did not update it. Read the project document
 and inspect linked flow plans. Also look
 under both `docs/plans/` and `docs/plans/completed/` in the selected checkout
 and registered worktrees for native plans
-whose `state.txt` (`state.json` in older plans) has the matching project path
+whose `state.txt` has the matching project path
 and stage ID. Match both the active and archived
 paths of the same project so moving it does not hide earlier flows, including
 those in other worktrees. Existing links may omit a just-started
@@ -144,9 +143,7 @@ automatically chain stages after one finishes. A new session is optional.
 
 When refreshing the overview establishes that every stage is complete or has
 been explicitly superseded, mark the project complete and move
-`docs/projects/<slug>.md` to `docs/projects/completed/<slug>.md`. For an existing
-project at `docs/projects/<slug>/project.md`, move the whole project directory
-to `docs/projects/completed/<slug>/`, preserving any contents. Do not archive
+`docs/projects/<slug>.md` to `docs/projects/completed/<slug>.md`. Do not archive
 a project with unresolved, paused, blocked, cancelled, or reopened work merely
 because no flow is running. Archive as part of the completion update without an
 additional permission step. Flow updates its own stage at completion; project

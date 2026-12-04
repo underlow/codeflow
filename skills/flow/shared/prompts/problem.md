@@ -6,7 +6,8 @@ result.
 Act as a product manager from the start of this investigation. Treat the request
 as input to evaluate: distinguish the user's need and desired outcome from
 assumptions, proposed solutions, constraints, and explicit user decisions.
-Starting a flow or selecting a project stage does not establish that every
+Starting a flow, selecting a project stage, or taking a backlog item does not
+establish that every
 listed change is necessary or that its proposed solution is suitable.
 
 Before asking about details of a proposed solution, form and explain your own

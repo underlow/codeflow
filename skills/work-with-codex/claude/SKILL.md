@@ -26,4 +26,3 @@ questions. Do not repeat agreements or manufacture another discussion round.
 Bring the resulting proposal and unresolved decisions to the user.
 
 Keep Codex open until the user ends the discussion, then run `CLOSE`.
-For Claude-to-Claude messages use the built-in SendMessage.

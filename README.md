@@ -36,19 +36,18 @@ from `.agents/skills`; `.codex` holds its configuration and rules.
 
 To start or resume a larger project, use `/project [project-file]` in Claude
 Code or `$project [project-file]` in Codex. The project skill saves the goal and
-stages in `docs/projects/<slug>.md`, without a separate project directory;
+stages in `docs/projects/<date>-<slug>.md`;
 reported bugs and technical assumptions remain
 unverified. Investigation and implementation belong inside each stage's flow.
 After committing the agreed project plan, it offers to start a stage in the
 current conversation or gives a command for a new session, for example
-`$flow docs/projects/app.md S1` (use `/flow` in Claude Code). No separate
+`$flow docs/projects/2026-10-28-app.md S1` (use `/flow` in Claude Code). No separate
 handoff file is needed. Returning to `project` offers to continue an unfinished
 flow or start the next eligible stage here. Each flow chooses its own profile
 with you and records its outcome, including an agreed conclusion that no change
 is warranted. When project confirms all stages are complete, it moves the
 project document into `docs/projects/completed/` and updates its links.
-Explicitly reopening work moves it back. Existing projects stored in directories
-remain supported and are archived with their whole directory.
+Explicitly reopening work moves it back.
 You can reconsider the overall project plan at any time.
 
 For an architecture audit outside `flow`, run `/architecture-review [path-or-subsystem]`
@@ -56,15 +55,16 @@ in Claude Code or `$architecture-review [path-or-subsystem]` in Codex. The comma
 creates an offline HTML report in a temporary directory and opens it when possible.
 
 `backlog` records explicitly deferred work and confirmed bugs outside the active
-task in the repository's `backlog.md` (or its configured backlog). Features retain
-their purpose, agreed behavior, boundaries, and completion checks; bugs retain
-reproduction evidence, impact, findings, and unknowns. Recording does not start
-implementation. Use `/backlog [item-ID or request]` in Claude Code or
-`$backlog [item-ID or request]` in Codex; no argument offers open items.
+task as one file per item in `docs/backlog/` (or the repository's configured
+backlog). Features retain their purpose, agreed behavior, boundaries, and
+completion checks; bugs retain reproduction evidence, impact, findings, and
+unknowns. It runs only when invoked: `/backlog [item-ID or request]` in Claude
+Code or `$backlog [item-ID or request]` in Codex; no argument offers open items.
+Items are treated as unverified: choosing one offers a `flow` that checks it
+before any change.
 
-The skill uses ordinary skill discovery and selection. The installer only copies
-skill files; it does not modify `AGENTS.md` or `CLAUDE.md`. Automatic selection
-depends on the agent and is not a guaranteed session-start hook.
+The installer only copies skill files; it does not modify `AGENTS.md` or
+`CLAUDE.md`.
 
 Use `/talk-to-designer [request]` in Claude Code or `$talk-to-designer [request]`
 in Codex to consult a separate Claude designer session. It offers relevant open
@@ -112,6 +112,6 @@ the implementation plan. The coordinator leads user discussions and assigns
 accepted review corrections back to the planner.
 
 After agreeing on a plan, `flow` asks whether to continue in this session or a
-new one. Planner, developer, and reviewer models are picked from fixed presets in
-[models.md](skills/flow/shared/references/models.md) when those agents are first
+new one. Agent models are picked once per flow from fixed presets in
+[models.md](skills/flow/shared/references/models.md), when the first agent is
 needed.

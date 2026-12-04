@@ -131,8 +131,8 @@ work, trace each new entry point that relies on the rule to the code that
 enforces it.
 
 If the work requires changing the contract or plan, keep valid
-work, agree the changes with the user, commit the revision, and recheck the
-development model before more implementation.
+work, agree the changes with the user, and commit the revision before more
+implementation.
 
 ## Review
 

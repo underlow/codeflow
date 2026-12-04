@@ -30,4 +30,3 @@ A blocker leaves the task open. Changing review to development needs the user's
 authorization and a new launch.
 
 After accepting the result, run `CLOSE` unless the user asked to keep the session.
-For Claude-to-Claude messages use the built-in SendMessage.

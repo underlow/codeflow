@@ -54,8 +54,7 @@ Planning is finished when plan reviews are resolved and the contract and plan
 are committed. Then ask whether to continue implementation in this session or
 stop so the user can resume in a new session with clean context; a fresh
 developer agent does not clear your context. If they stop, report the plan path,
-branch, and how to resume from the main repository. Do not discuss models at
-this point.
+branch, and how to resume from the main repository.
 
 Before a second attempt to fix the same problem, give the developer the previous
 attempt and how it failed, and have it reconsider the cause and approach. If the
@@ -70,12 +69,6 @@ agent launches. Do not push or merge unless asked. Archive completed plans and
 clean up merged flows as described in [execution.md](execution.md); remove
 worktrees or branches only there or when asked.
 
-## Start of implementation
-
-Implementation starts in this session or on resume. Before the first developer,
-choose the developers' model as described below. Use the same choice for fixers
-and later development assignments unless the user changes it.
-
 ## Choosing a model
 
 Do not recommend or reason about models; offer the presets from
@@ -87,11 +80,11 @@ Do not recommend or reason about models; offer the presets from
 - In Codex, show a numbered list and accept the number. Only `codex` presets
   apply; they run as native subagents.
 
-Put the choice already made for this role in this flow first. Accept any other
-answer the user gives. Choose for the planner when first assigning the plan,
-for developers at the start of implementation,
-for document reviewers when the first one starts, and for code reviewers with
-the review plan. Record the choices in the [state file](execution.md#state).
+Ask once, when the flow first needs an agent; the choice covers every agent of
+the flow. Accept any other answer, including different presets for planner,
+developers, and reviewers. Record the choice in the
+[state file](execution.md#state) and ask again only when the user wants a change
+or the recorded preset cannot run on this platform.
 
 Apply the chosen model and effort through the agent invocation, not only as
 words in its prompt. If the combination is unavailable, tell the user and ask

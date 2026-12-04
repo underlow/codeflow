@@ -37,7 +37,6 @@ No session registry, prompt files, logs, send wrappers, or relay processes are u
 
 Codex executes reply commands with the terminal access its sandbox requires;
 the installer does not grant blanket terminal-control permissions.
-For Claude-to-Claude communication, use its built-in messaging.
 
 The `.sh` launcher contains Python and is executed directly. Instructions are in
 `SKILL.md`; terminal operations are in `scripts/terminals/`, Ghostty's bridge is

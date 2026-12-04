@@ -10,9 +10,9 @@ an argument that matches none. Without an argument, look for unfinished plans in
 branch, and absolute path. Skip `docs/plans/completed/` in this unfinished
 list, but archive any plan there whose state is `complete` as described in
 [Archive a completed plan](#archive-a-completed-plan). For a requested plan or
-stage history, check both its original location and the archive. A plan is recognized by its `state.txt`, or
-`state.json` in older plans. Completed and cancelled plans are terminal. A
-backlog item file as the request is the flow's source document.
+stage history, check both its original location and the archive. A plan is recognized by its `state.txt`. Completed and cancelled plans are terminal. A
+backlog item file as the request is the flow's source document and input to the
+problem step, not a verified claim.
 
 A new request starts with the problem step from [phases.md](phases.md); do not
 ask for a profile before `problem.md` is confirmed. Until the user confirms `problem.md` and either
@@ -63,8 +63,7 @@ profile: medium
 phase: implementation
 status: paused
 task: T2
-developer: codex sol low
-code reviewers: claude opus medium
+model: codex sol low
 reviewed: 537f44de53
 project: docs/projects/mvp.md S4
 backlog: docs/backlog/2026-10-24-item.md on master
@@ -74,8 +73,7 @@ Use `status` only for `paused`, `blocked`, `complete`, or `cancelled`. Derive
 worktree and branch from Git. The base of the change is the parent of the first
 commit that added the plan directory at its original path, including for archived plans:
 `git rev-parse "$(git rev-list --reverse HEAD -- docs/plans/<plan> | head -1)^"`.
-Model choices never go into the contract or plan. Older plans have `state.json`
-instead; read it the same way and write `state.txt` when updating them.
+Model choices never go into the contract or plan.
 
 `findings.md` holds unresolved findings, their evidence, and user-accepted
 dispositions only when they must survive a session. Keep one current file and
@@ -130,7 +128,7 @@ relevant commits, and determine what actually finished; the state file may be
 stale. Rerun any check whose result is not retained. If an agent may still be
 running, account for it first. Ask only what cannot be inferred.
 
-When resuming at implementation, use the recorded developer choice, or choose
-as described in [coordinator.md](coordinator.md#choosing-a-model) if it is
-absent or unavailable on this platform. If code changed after a clean
+Use the recorded model choice, or choose as described in
+[coordinator.md](coordinator.md#choosing-a-model) if it is absent or
+unavailable on this platform. If code changed after a clean
 review, reassess the affected scope before delivery.

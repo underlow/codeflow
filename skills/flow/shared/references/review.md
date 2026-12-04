@@ -17,10 +17,7 @@ Add specialists for concrete risks such as security and permissions, irreversibl
 data changes, concurrency, or performance at the expected scale. Explain which
 risks need separate review and which the main reviewers can cover.
 
-With the plan, ask for the reviewers' model as in
-[coordinator.md](coordinator.md#choosing-a-model); one choice covers all
-reviewers of the round unless the user wants otherwise. Wait for agreement on
-both before launching them.
+Wait for agreement on the plan before launching reviewers.
 
 ## Assignment
 
@@ -89,5 +86,3 @@ corrections materially changed the design.
 Broaden review when a fix changes shared behavior. When another broad round has
 uncertain value or the same findings keep returning, ask the user instead of
 looping.
-
-Reuse the reviewers' chosen preset in later rounds unless the user changes it.
