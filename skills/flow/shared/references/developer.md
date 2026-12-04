@@ -11,19 +11,18 @@ affected work before changing it. Give the coordinator the requirement, the
 design decision, and the concrete case where they conflict. Continue independent
 work while the coordinator resolves the conflict.
 
-Start with the simplest solution that meets the contract, using existing code,
-libraries, or platform APIs where they fit. Justify additional machinery by a
-current requirement or demonstrated need in existing code or data. A conceivable
-failure alone creates no obligation to recover from it. Where the contract
-allows the operation to fail, ordinary failure handling is sufficient.
+Write the simplest solution that meets the contract, using existing code,
+libraries, or platform APIs where they fit. Add machinery only for a current
+requirement or a need shown by existing code or data. A conceivable failure
+alone creates no obligation to recover from it; where the contract allows an
+operation to fail, ordinary failure handling is enough. Before finishing, check
+the implementation against the agreed design and remove responsibilities the
+task does not need.
 
-Consider whether a cheaper option could still serve the user’s goal. If it
-changes agreed behavior or design, hold the affected work and ask the coordinator
-to resolve the tradeoff. Explain what users would retain or lose and what work
-would disappear. Apply the same rules when correcting review findings.
-
-Before finishing, check the implementation against the agreed design and remove
-responsibilities the task does not need.
+If a requirement turns out to cost far more than it seems worth, with a lot of
+code, special cases, or fragile logic, do not write that part. Tell the
+coordinator what it costs, what the user would lose without it, and which work
+would disappear. The same applies when correcting findings.
 
 Derive test expectations from the behavioral document, not from the code under
 test. Never weaken an expectation to make a check pass. Write the automated
@@ -57,7 +56,7 @@ explain the cause and alternatives to the coordinator.
 
 Report briefly in plain language:
 
-1. What now works, in plain language.
+1. What now works.
 2. Checks you actually ran and their results; name required checks you could
    not run. List tests you added beyond the task with the reason for each.
 3. For each given finding: its ID and disposition (fixed, rejected, or
