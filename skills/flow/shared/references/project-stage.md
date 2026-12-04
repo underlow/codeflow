@@ -12,7 +12,8 @@ archived. If a saved project path is missing, check the other location before
 treating it as lost. Viewing archived results does not reopen a project; reopening
 goes through the project skill first.
 
-Before starting, look for flows for the same stage in every worktree, including
+Before starting, look for flows for the same stage in every worktree and on
+local `flow/*` branches, including
 archived plans under `docs/plans/completed/` and cancelled flows, and compare their contracts or outcomes with the
 current stage goal, not just the IDs. Resume unfinished work instead of
 duplicating it. If the stage is already complete, show its outcome and ask
@@ -49,5 +50,6 @@ project document or stage cannot be resolved, keep the flow result and report th
 project update as blocked.
 
 Do not modify another worktree or merge to publish the update, change other
-stages, or start the next stage. The project skill reconciles branches and
-archives the project overview.
+stages, or start the next stage. The update reaches other checkouts when this
+branch is merged; the project skill shows unmerged flows without recording
+them.
