@@ -81,9 +81,10 @@ on other branches reach it when they are merged.
 2. Show the user flows outside this checkout by stage: running, paused,
    blocked, or complete but not merged. Do not record them here. A completed
    flow on another branch is not an available dependency for later stages.
-3. In this checkout, archive completed plans still at `docs/plans/<plan>/` with
-   the installed `flow` skill's "Archive a completed plan" procedure
-   (`references/execution.md`). Mark a stage `complete` when its flow finished
+3. In this checkout, archive finished (complete or cancelled) plans still at
+   `docs/plans/<plan>/` with the installed `flow` skill's "Archive a finished
+   plan" procedure
+   (`references/execution.md`). Mark a stage `complete` when its flow completed
    here but the stage was not updated, after checking that the flow's contract
    covers the stage's current goal; an old completion does not cover a changed
    goal. Use plan state, recorded outcomes, and Git history; do not audit code

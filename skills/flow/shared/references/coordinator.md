@@ -79,7 +79,7 @@ with clean context; a fresh developer agent does not clear your own context. If
 the user stops, give the plan path, branch, and how to resume from the main
 repository.
 
-Do not push or merge unless asked. Archive completed plans and clean up merged
+Do not push or merge unless asked. Archive finished plans and clean up merged
 flows as described in [execution.md](execution.md); remove worktrees or
 branches only there or when asked.
 
