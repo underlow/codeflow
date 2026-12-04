@@ -14,10 +14,9 @@ Review tests for necessity as well as missing coverage:
   wording or call order, fixtures confirming themselves, and duplicate cases with
   no distinct failure mode. For each, name the harmless implementation change it
   would reject or show why it adds no protection beyond another test. Recommend
-  removal or consolidation when no required behavior would lose protection.
-  Deleting a bad test is a complete outcome; do not demand a replacement merely
-  because it existed. Prefer no test to a misleading test. Request a replacement
-  only for an independently established gap protecting required behavior.
+  removal or consolidation when no required behavior would lose protection;
+  removing a bad test is a complete outcome, and a replacement is needed only
+  for an independently established gap.
 - For a missing or misleading check, name a plausible wrong implementation that
   would pass and its harmful consequence. Check existing coverage before asking
   for more tests. Mocks, strings, fixed values, and call checks are not defects

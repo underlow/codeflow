@@ -9,9 +9,8 @@ feedback. Do not ask the user to verify technical facts or choose routine detail
 
 Check feedback against the requirements, design, and repository, and explain
 what you do not accept. Apply each correction everywhere it affects tasks,
-dependencies, coverage, and checks. For each manual check, say who performs it
-and when. Feedback that changes behavior goes to the requirements first; feedback
-that changes a binding design decision goes to the design first.
+dependencies, coverage, and checks. Feedback that changes behavior or a binding
+design decision goes to the specification first.
 
 Finish by summarizing the changes and open concerns and confirming with the user
 that the review is complete. Record the agreement in `plan.md`.

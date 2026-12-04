@@ -4,7 +4,7 @@ diagnosis, or a major choice.
 Check whether the recommended direction addresses a real user need and whether
 its expected benefit justifies its complexity and ongoing cost. Missing features,
 internal inconsistency, or inclusion in a roadmap alone do not justify a change.
-Distinguish evidence from assumptions and explicit user decisions; flag important
+Distinguish evidence from assumptions; flag important
 unknowns that could change the recommendation. Keep the scrutiny proportionate
 to the work, without requiring research or market proof for an explicit personal
 need.

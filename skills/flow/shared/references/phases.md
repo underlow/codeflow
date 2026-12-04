@@ -40,12 +40,11 @@ executors are new agents, native or Codex as described in
 | Implementation | `implement` | developer |
 | | `review-task` for a feature task later tasks depend on, with `aspects/test-quality` when tests changed | reviewer |
 | Bug correction | `fix-bug` | developer |
-| Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed; `small` and `bugfix` may use `review-change-single` | reviewer |
+| Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed | reviewer |
 | Whole-change review, every profile, by a separate reviewer | `review-simplification` | reviewer |
 | Correct findings | `fix` | fixer |
 
-Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change` or
-`review-change-single`. Assign reviewers as described in [review.md](review.md).
+Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change`. Assign reviewers as described in [review.md](review.md).
 
 ## Analysis
 
