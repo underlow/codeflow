@@ -1,7 +1,6 @@
 # Independent review
 
-Inspect the diff before proposing the review plan to the user. For `medium`
-and `full`, assign independent reviewers for behavior and integration
+Inspect the diff before proposing the review plan to the user. For `feature`, assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
 `small` and `bugfix`, one reviewer may cover both when the scope is manageable.
 

@@ -59,7 +59,7 @@ You alone write `state.txt`, after the work it records exists: a few plain
 show, for example:
 
 ```text
-profile: medium
+profile: feature
 phase: implementation
 status: paused
 task: T2

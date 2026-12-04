@@ -1,7 +1,7 @@
 Review whether the plan can deliver the agreed behavior without a developer
 inventing a product or design decision. The contract is `problem.md` with
-`requirements.md` and `design.md`, with `specification.md`, or, for a small
-plan, with the requirements and technical approach inside the plan. Judge the
+`specification.md`, or, for a small plan, with the requirements and technical
+approach inside the plan. Judge the
 tasks against [tasks.md](../references/tasks.md); each will go to a separate
 developer who has only the documents.
 
@@ -34,7 +34,8 @@ real entry points, including failures, recovery, and compatibility. Each named
 check must be executable, state an expected observation from the requirements,
 and catch a plausible harmful mistake. Verify claims about the existing code.
 For a small plan, check that consequential technical decisions record user
-agreement or explicit delegation.
+agreement or explicit delegation and that the work still fits `small` as
+defined in [phases.md](../references/phases.md).
 
 Report contradictions and missing decisions, not private details the developer
 can choose. Do not ask for pseudocode, helper structure, copied requirements,

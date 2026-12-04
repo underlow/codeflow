@@ -13,9 +13,8 @@ described in [tasks.md](tasks.md). A *stage* is only a project stage.
 
 | Profile | Analysis and planning | Implementation and review |
 | --- | --- | --- |
-| `full` | After the problem, agree requirements with acceptance examples and design, then an ordered plan. Review requirements, design, and plan independently. | Implement tasks; review a task result when later tasks depend on it; use at least two whole-change reviewers with a separate simplification reviewer. |
-| `medium` | After the problem, discuss behavior, then design, in one specification; challenge it independently, then plan tasks. | Implement tasks; use at least two whole-change reviewers with a separate simplification reviewer. |
-| `small` | After the problem, agree a short plan with requirements, acceptance examples, and the technical approach. | Implement and review the change independently with a separate simplification reviewer. |
+| `feature` | After the problem, agree behavior, then design, in one specification; review it independently, then a fresh planner plans tasks. | Implement tasks; review a task result when later tasks depend on it; use at least two whole-change reviewers with a separate simplification reviewer. |
+| `small` | One task, no new boundary between components, and no change listed in [approval.md](approval.md). After the problem, agree a short plan with requirements, acceptance examples, the technical approach, and the task. Anything larger is a `feature`. | Implement and review the change independently with a separate simplification reviewer. |
 | `bugfix` | The problem holds the reproduction, cause, expected behavior, and correction scope; nothing more is needed. | Fix, verify the original failure and nearby behavior, review independently with a separate simplification reviewer. |
 
 ## Detailed prompts
@@ -31,16 +30,14 @@ result and any decision or help needed; you decide what happens next.
 | --- | --- | --- |
 | Every flow | `problem` | coordinator |
 | | `review-problem` when uncertainty or risk warrants it | reviewer |
-| Full analysis | `requirements`, `design` | coordinator |
-| | `review-requirements`, `review-design` | reviewer |
-| Medium analysis | `specification` | coordinator |
-| | `review-specification` | reviewer |
-| Full or medium planning | `plan` | planner |
+| Feature analysis | `specification` | coordinator |
+| | `review-specification`: its behavior part before design when uncertainty or risk warrants it, the whole document always | reviewer |
+| Feature planning | `plan` | planner |
+| | `discuss-plan` when walking the user through the planner's plan | coordinator |
 | Small planning | `plan` | coordinator |
-| | `discuss-plan` when walking the user through a planner's plan | coordinator |
-| | `review-plan` for `full`; for other profiles when uncertainty, size, or integration risk warrants it | reviewer |
+| Planning | `review-plan` when uncertainty, size, or integration risk warrants it | reviewer |
 | Implementation | `implement` | developer |
-| | `review-task` for a full-profile task later tasks depend on, with `aspects/test-quality` when tests changed | reviewer |
+| | `review-task` for a feature task later tasks depend on, with `aspects/test-quality` when tests changed | reviewer |
 | Bug correction | `fix-bug` | developer |
 | Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed; `small` and `bugfix` may use `review-change-single` | reviewer |
 | Whole-change review, every profile, by a separate reviewer who later receives the other findings (see [review.md](review.md)) | `review-simplification` | reviewer |
@@ -52,8 +49,8 @@ Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change` or
 ## Analysis
 
 The user owns consequential behavior, scope, compatibility, and tradeoffs.
-Record the agreement in `problem.md` for every flow, then `requirements.md`
-and `design.md` for `full` and `specification.md` for `medium`; `small` keeps
+Record the agreement in `problem.md` for every flow, then `specification.md`
+for `feature`; `small` keeps
 its requirements in `plan.md`, and `bugfix` needs nothing more. The next phase
 must work from these documents without the conversation. Put accepted acceptance examples from reviews into the
 contract itself.
@@ -95,10 +92,9 @@ conflict to the user and revise the earlier document first.
 
 ## Planning
 
-For `medium` and `full`, once the specification or design is agreed, start a
-planner with a fresh context. Give it the absolute checkout and plan directory,
-the paths to the agreed problem and specification or requirements and design,
-and the `plan` prompt with the selected profile. It reads the code
+For `feature`, once the specification is agreed and reviewed, start a planner
+with a fresh context. Give it the absolute checkout and plan directory, the
+paths to the agreed problem and specification, and the `plan` prompt. It reads the code
 and documents directly. Omit the conversation history and your own retelling
 of the design.
 

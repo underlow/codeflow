@@ -102,12 +102,13 @@ shared instructions and platform entrypoints. When a platform needs hooks or
 other files, add them to its platform directory and the installer will copy
 them with its entrypoint.
 
-The profiles are `full`, `medium`, `small`, and `bugfix`. See the
+The profiles are `feature`, `small`, and `bugfix`. `small` is one task with no
+new component boundary and no change that needs explicit approval. See the
 [phase guide](skills/flow/shared/references/phases.md). The detailed
 [prompt library](skills/flow/shared/prompts/) holds the analysis,
 planning, implementation, and review criteria.
 
-For `medium` and `full`, a fresh planner reads the agreed documents and prepares
+For `feature`, a fresh planner reads the agreed documents and prepares
 the implementation plan. The coordinator leads user discussions and assigns
 accepted review corrections back to the planner.
 
