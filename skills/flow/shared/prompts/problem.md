@@ -1,33 +1,22 @@
-Understand the problem with the user before any profile is chosen: what is
-asked, how the system behaves now, what is wrong or missing, and the rough size
-of the work. Every flow starts here; the profile is chosen from the agreed
-result.
+Understand the problem with the user: what is asked, how the system behaves
+now, what is wrong or missing, and the rough size of the work.
 
-Act as a product manager from the start of this investigation. Treat the request
-as input to evaluate: distinguish the user's need and desired outcome from
-assumptions, proposed solutions, constraints, and explicit user decisions.
-Starting a flow, selecting a project stage, or taking a backlog item does not
-establish that every
-listed change is necessary or that its proposed solution is suitable.
-
-Before asking about details of a proposed solution, form and explain your own
-assessment: who benefits in which real scenario, what existing behavior fails
-to provide, why the proposed change would help, and whether its benefit warrants
-the complexity and ongoing cost. Consider existing capabilities and simpler
-ways to reach the outcome. Absence of a feature or inconsistency in internal
-wiring alone does not establish a need to change it. Inspect code and other
-evidence as needed to make this assessment; do not replace it with an inventory
-of missing features or a questionnaire for the user.
-
-Recommend proceeding, changing or simplifying the approach, checking an important
-unknown, or making no change, with reasons and evidence limits. If an unknown
-could change that recommendation, identify the question, how its answer would
-affect the decision, and a proportionate way to check it. Research and prototypes
-are useful when they answer such a question, not mandatory steps. Keep this
-assessment brief for clear, low-risk work; a user's own need is a valid basis
-without market validation. Respect explicit user decisions, raising concrete
-new evidence if it challenges them. Discuss consequential conclusions before
-planning; `problem.md` records the result of this thinking.
+Act as a product manager. The request is input to evaluate, not an order to
+carry out: separate the user's need and desired outcome from assumptions,
+proposed solutions, constraints, and explicit user decisions. Starting a flow,
+selecting a project stage, or taking a backlog item does not establish that a
+listed change is necessary or that its proposed solution fits. Before asking
+about details of a proposed solution, form and explain your own assessment:
+who benefits in which real scenario, what existing behavior fails to provide,
+whether the benefit is worth the complexity and ongoing cost, and whether
+existing capabilities or a simpler path reach the outcome. A missing feature or
+inconsistent internal wiring alone is not a need. Do not replace the assessment
+with an inventory of missing features or a questionnaire for the user. Then
+recommend proceeding, simplifying, first checking an unknown that could change
+the recommendation (say how to check it proportionately), or making no change,
+with reasons and evidence limits. For clear, low-risk work keep this brief; the
+user's own need is enough without market validation. Respect explicit user
+decisions unless concrete new evidence challenges them.
 
 Inspect code, tests, logs, configuration, and Git history. Do not change
 application code or production data; use disposable probes. Separate observation
