@@ -31,22 +31,12 @@ Give each reviewer [reviewer.md](reviewer.md), its detailed prompt from
 
 Do not send the planning conversation.
 
-## Whole-change review order
+## Simplification review
 
-Use the same revision for both passes in every profile:
-
-1. Give a separate reviewer `review-simplification`, the original goal, the
-   contract and the complete change. Keep the current round's other reports
-   and suggested fixes out of this assignment. The reviews may run in parallel.
-2. Once all independent reports are in, send the other findings and evidence
-   to the same simplification reviewer as a follow-up. Keep their session
-   available until they reply. Ask for a brief recommendation: which problems
-   warrant local fixes, which call for reconsidering the approach, and which
-   proposed fixes depend on unverified assumptions about what users see or
-   could lose? Ask what evidence would settle any consequential uncertainty.
-
-Check the recommendation against the evidence and decide which corrections to
-assign.
+In every whole-change review, and for `feature` on the specification before
+planning, a separate reviewer runs `review-simplification` in parallel with the
+other reviewers of the same revision. Give it the original goal, the contract,
+and the complete change or specification, but not the other reports.
 
 ## Findings
 
@@ -60,7 +50,9 @@ The same rules apply to findings on documents and on code.
    in the requirements, plan, or implementation explains them, and whether
    local fixes would leave that cause in place; if so, compare fixing them one
    by one with revising the underlying decision. For a plan, ask whether you
-   would still propose the revised plan for the original goal.
+   would still propose the revised plan for the original goal. When the
+   simplification review proposes removing a mechanism or requirement, settle
+   that with the user before assigning fixes in the code it would remove.
 3. Judge the reviewer's proposed remedy separately from the problem: could a
    simpler change reach the required outcome within the agreed design? A remedy
    that changes the design or requirements needs that decision first.
