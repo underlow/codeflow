@@ -1,4 +1,4 @@
-# Flow rules stated in several places
+# Older flow rules: repeats and missing inputs
 Type: research | Status: open
 
 ## Observed signal
@@ -44,15 +44,33 @@ branch (commits 549b312, c59cb0a):
   the commit point list reads as separate outcome and archive commits while
   "Finish a flow" combines them.
 
+A walk through all profiles on the same branch (commit 041999b) found inputs
+an agent may lack:
+
+- `shared/references/execution.md`, "Plan directory", lists the moments to commit;
+  it names "each developer's completed task" but not a correction after a
+  review, while `shared/references/developer.md` tells the developer to commit its
+  completed work and the correction review needs the correction's commits.
+- `shared/references/developer.md` puts reasons for keeping extra tests in the
+  developer's report, and `shared/prompts/aspects/test-quality.md` asks the reviewer
+  to check them; when the flow resumes in a new session between
+  implementation and review, nothing keeps those reasons.
+- For `feature`, the behavior part of the specification may be reviewed before
+  design, but `shared/prompts/specification.md` writes the file only after design and
+  `shared/prompts/review-specification.md` names `specification.md` as its input.
+
 ## Hypothesis
 Each repeat can drift from the other copies when one is edited, as happened
-with the agent brief, where four copies came to say different things.
+with the agent brief, where four copies came to say different things. Each
+missing input can leave a coordinator or agent without what it needs; none was
+seen failing in a real flow.
 
 ## Missing evidence
 Whether each repeat is a real risk or a harmless reminder; none was checked
 beyond the reviewers' reading.
 
 ## Check
-For each place, decide whether the copies can disagree in a way that changes
+For each missing input, follow the case in a real or simulated flow and see
+whether the coordinator or agent lacks what it needs. For each repeat, decide whether the copies can disagree in a way that changes
 what a coordinator or agent does; keep one statement and link to it where they
 can.

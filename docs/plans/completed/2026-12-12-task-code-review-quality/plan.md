@@ -353,6 +353,5 @@ would not know to ask. No live flow has run on the new rules yet.
 Not reached: problem.md §4. The review still misses about 40% of the reference
 items; the research continues in `docs/backlog/2026-12-12-task-code-review-misses.md`.
 The user decided to skip the whole-change review of this change. Older
-findings: `docs/backlog/2026-12-12-flow-repeated-rules.md`,
-`docs/backlog/2026-12-12-flow-walkthrough-gaps.md`; the planning lesson:
+findings: `docs/backlog/2026-12-12-flow-repeated-rules.md`; the planning lesson:
 `docs/backlog/2026-12-12-flow-plan-task-as-result.md`.
