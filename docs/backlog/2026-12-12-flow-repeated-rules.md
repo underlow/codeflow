@@ -26,6 +26,24 @@ written more than once. Paths are under `skills/flow/`.
   per task) next to inputs specific to the step. The user decided on
   2026-12-12 that inputs specific to a step stay where the step is described.
 
+Found by the task code reviews of the change "the review process" on the same
+branch (commits 549b312, c59cb0a):
+
+- Where the separate simplification reviewer runs is stated in
+  `shared/references/phases.md` (profile table, lines 17–19, and the "Detailed
+  prompts" table) and in `shared/references/review.md`, "Simplification
+  review"; only the last says it runs in parallel on the same revision.
+- Who decides about a task that cannot be made small enough is in both
+  `shared/references/phases.md`, "Planning", and `shared/references/tasks.md`.
+- Asking separately for each change that needs approval is in both
+  `shared/references/phases.md`, "Agreeing a document with the user", and
+  `shared/references/approval.md`.
+- The final commits are described in pieces in
+  `shared/references/execution.md` ("Plan directory" commit points, "Finish a
+  flow", "Archive a finished plan") and `shared/references/project-stage.md`;
+  the commit point list reads as separate outcome and archive commits while
+  "Finish a flow" combines them.
+
 ## Hypothesis
 Each repeat can drift from the other copies when one is edited, as happened
 with the agent brief, where four copies came to say different things.
