@@ -38,15 +38,21 @@ When the user chose a task code reviewer, a fresh reviewer runs
 `review-task-code` on each completed task before you accept it. Give it the
 checkout, the task's base and current commits, and the task, without your own
 list of places to check or suspected problems; the reviewer decides where to
-look. Decide its `Consider` items yourself on the merits of this code; a
-general rule alone is no reason to fix or to keep one. Bring the ones that need
-a judgment about direction to the user. Send accepted items to the same developer when it is
-still available, otherwise to a fresh one with the task and the items. A fresh
-reviewer checks only the diff of the correction. If a second round still leaves
-problems, ask the user.
+look.
 
-To keep an accepted item unfixed, you need a reason about this code, not only a
-general rule such as a file size limit or code that existed before the task.
+The reviewer reports everything; you weigh each finding on the merits of this
+code. Fix it when the code becomes simpler to read or change. Copies that would
+diverge, or that could only be merged with a mode flag or across different
+owners, are often better left alone. A general rule alone is no reason to fix
+or to keep a finding, including a file size limit or code that existed before
+the task. Bring the findings that need a judgment about direction to the user.
+
+Send accepted findings to the same developer when it is still available,
+otherwise to a fresh one with the task and the findings. A fresh reviewer then
+runs `review-task-code` on the correction's commits: the files it touched in
+full, and whether anything became worse than before. It is not a check against
+the list of requested changes. If a second round still leaves problems, ask the
+user.
 
 ## Simplification review
 
