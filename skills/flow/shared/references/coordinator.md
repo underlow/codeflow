@@ -38,9 +38,7 @@ To the user: start with what they do, what they see, and what goes wrong.
 Describe each option by what changes for them and what it costs. Say who found
 a problem and how it was checked only if that matters for the decision.
 
-To an agent: state the problem, the work, how to tell it is done, the decisions
-and constraints that apply (or the exact sections that record them), and which
-choices are left to the agent.
+To an agent: brief it as [Assigning work](#assigning-work) says.
 
 Give useful progress updates, but do not announce state writes or routine agent
 launches.

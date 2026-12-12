@@ -9,8 +9,7 @@ only after it.
 
 Use Claude's native Agent tool for fresh planning, implementation, and independent review
 agents, or Codex through `work-with-codex` when the chosen model preset is
-`codex`. Give each agent the exact checkout, relevant contract, task, and file
-boundaries.
+`codex`.
 
 Start with [the coordinator instructions](references/coordinator.md) and
 [the phase guide](references/phases.md). Consult the relevant section of
