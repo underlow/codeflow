@@ -29,8 +29,9 @@ a review that did not read touched files sent back, a brief without the
 coordinator's conclusions. This plan replaces the last two with the brief rule
 in `coordinator.md` below and widens the condition for opening the code.
 
-From problem.md §5, "The review process around it". One task: the files below
-describe one process and cannot be checked separately.
+The rest of problem.md §5 is two tasks: 2.1, one brief rule for every agent;
+2.2, the review process around the task code review. 2.1 comes first. The
+writing rules below apply to both.
 
 ### Writing the prompt and rule texts
 
@@ -59,7 +60,45 @@ discussion. Therefore:
   must do?" A word that makes sense only from this discussion is a defect; fix
   it before committing.
 
-### review-task-code.md
+### Task 2.1: one brief rule for every agent
+
+Result: the coordinator briefs every agent by one rule, problem.md §5, first
+list; each prompt links the role file its agent needs. Independent of 2.2.
+
+`references/coordinator.md`:
+
+- "Assigning work": the list of what each agent gets is replaced with: "Give
+  each agent its prompt from [phases.md](phases.md#detailed-prompts) and a
+  brief: the checkout, what to work on (the task, the commits or document
+  under review, the findings sent for correction), facts about the checkout it
+  cannot see (unrelated user changes, whether running checks is safe), and
+  links to the agreed documents and project rules. Add nothing of your own: no
+  conclusions, places to check, or suspected problems."
+- "Accepting work and findings": "when a finding contradicts what you know"
+  becomes "when what you are told contradicts what you know".
+
+`references/review.md`, "Assignment": whole section replaced: "Brief each
+reviewer as [coordinator.md](coordinator.md#assigning-work) says, with any
+selected aspect file."
+
+Prompts, a first line linking the role file and nothing else changed:
+
+- `implement.md`, `fix.md`, `fix-bug.md`: "Follow
+  [developer.md](../references/developer.md)."
+- `review-change.md`, `review-plan.md`, `review-problem.md`,
+  `review-specification.md`, `review-simplification.md`: "Follow
+  [reviewer.md](../references/reviewer.md)."
+
+Checks with `grep`: `coordinator.md` and `review.md` no longer list role files
+to give; each of the eight prompts links its role file; `review-task-code`
+does not link `reviewer.md`.
+
+### Task 2.2: the review process
+
+Result: the review process in problem.md §5, "The review process around it":
+the prompts below and the rule changes under "Task 2.2 changes by file".
+
+#### review-task-code.md
 
 ````markdown
 Review the code of one completed task for anything that will make it hard to
@@ -95,7 +134,7 @@ End with the files you read in full, what you searched for, and what you did
 not get to.
 ````
 
-### review-correction.md (new)
+#### review-correction.md (new)
 
 ````markdown
 Review a correction made after a review of one task's code. Check that the
@@ -123,7 +162,7 @@ Verify each claim against the code. End with the files you read in full and
 what you did not get to.
 ````
 
-### review-change-code.md (new)
+#### review-change-code.md (new)
 
 ````markdown
 Review the code of a complete change, or the part of it named in your
@@ -161,7 +200,7 @@ End with the files you read in full, what you searched for, and what you did
 not get to.
 ````
 
-### Changes by file
+#### Task 2.2 changes by file
 
 `references/review.md`:
 
@@ -170,9 +209,6 @@ not get to.
   task code review ran on the change, a separate reviewer runs
   `review-change-code` once, in the first round; divide it by subsystem when
   the change is too large for one reviewer."
-- "Assignment", whole section replaced: "Brief each reviewer as
-  [coordinator.md](coordinator.md#assigning-work) says, with any selected
-  aspect file."
 - "Task code review", replaced:
 
   "The goal: what makes a task's code hard to read, verify, or change is found
@@ -197,18 +233,6 @@ not get to.
 - "Findings", last paragraph: "After a fix" becomes "After a fix of
   whole-change review findings".
 
-`references/coordinator.md`:
-
-- "Assigning work": the list of what each agent gets is replaced with: "Give
-  each agent its prompt from [phases.md](phases.md#detailed-prompts) and a
-  brief: the checkout, what to work on (the task, the commits or document
-  under review, the findings sent for correction), facts about the checkout it
-  cannot see (unrelated user changes, whether running checks is safe), and
-  links to the agreed documents and project rules. Add nothing of your own: no
-  conclusions, places to check, suspected problems, or history."
-- "Accepting work and findings": "when a finding contradicts what you know"
-  becomes "when what you are told contradicts what you know".
-
 `references/phases.md`, "Detailed prompts" table:
 
 - `review-task-code` row: "after each task, and after the bug fix in a
@@ -223,17 +247,9 @@ not get to.
 `references/execution.md`, "Plan directory" commit points: add "a backlog item
 for older review findings, with the task or review it came from".
 
-Prompts, a first line linking the role file and nothing else changed:
-
-- `implement.md`, `fix.md`, `fix-bug.md`: "Follow
-  [developer.md](../references/developer.md)."
-- `review-change.md`, `review-plan.md`, `review-problem.md`,
-  `review-specification.md`, `review-simplification.md`: "Follow
-  [reviewer.md](../references/reviewer.md)."
-
 Unchanged: `developer.md`, `reviewer.md`, `aspects/*`.
 
-### Verification
+### Verification after both tasks
 
 A fresh reviewer with only the flow files walks `feature`, `small`, and
 `bugfix`, each with and without a task code reviewer chosen. For each step it
@@ -244,10 +260,7 @@ would not know to ask the user.
 Checks with `grep`:
 
 - `review-task-code` is no longer given to the code-quality reviewer;
-- `coordinator.md` and `review.md` no longer list role files to give;
-- each of the eight prompts above links its role file, and
-  `review-task-code`, `review-correction`, and `review-change-code` do not
-  link `reviewer.md`;
+- `review-correction` and `review-change-code` do not link `reviewer.md`;
 - every prompt named in `review.md` has a row in the `phases.md` table;
 - no rule ties `fix` to task code review findings;
 - no prompt or rule text refers to this plan, the experiment, prompt variants,
