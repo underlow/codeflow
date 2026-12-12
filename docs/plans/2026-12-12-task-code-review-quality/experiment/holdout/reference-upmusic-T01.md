@@ -47,6 +47,7 @@ Paths: S = `Packages/UpMusicData/Sources/UpMusicData/`, T = `Packages/UpMusicDat
 - **R35.** T/CollectionsSmartTests.swift:156-170. One parameterized test mixes two causes; `answerWrites(.gone)` matters only for `Setup.smart`. Harm: low. Source: A1. Test itself prescribed by task.
 - **R36.** T/ModeSwitchStorageTests.swift:14 (pattern at :17, :25, :114, :121, :131, :210-232). Mode asserted as raw integers. Harm: low. Source: both. Pre-existing pattern.
 - **R37.** T/RatingsTests.swift:180-203. One test checks failure of three commands, no wakes and recovery. Harm: low. Source: A1. Partly pre-existing.
+- **R38.** T/ErrorStreamTestSupport.swift:19-32 with S/DatabaseErrors.swift:42-45. `expectCommandFailure` works only once per `DatabaseErrors`: `subscribe()` replays `latest`, which after one call is the previous marker, so a second call's `errorsBefore` returns `[]` and fails. The precondition is not stated; it is why T/CommandFailureTests.swift:45-49 builds a second `PlaylistModelSetup` and T/RatingsTests.swift:184-195 writes the helper out by hand with one stream. Harm: medium. Source: run F.
 
 ## Rejected
 

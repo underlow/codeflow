@@ -60,46 +60,51 @@ The coordinator:
 - skipped the fresh review of a correction (upmusic T01).
 
 Experiment on T03, T04, T05, Opus, clean brief (checkout, commits, task,
-project rules), no `reviewer.md`, two runs each. Items of the audit found:
+project rules), no `reviewer.md`. Items of the audit found, one number per run:
 
-| Task | Flow review | C, low | D, low | D, medium |
-| --- | --- | --- | --- | --- |
-| T03 (21) | 5 | 8, 8 | 13, 10 | 15, 14 |
-| T04 (24) | 1 | 7, 7 | 10, 8 | 14, 12 |
-| T05 (25) | 4 | 5, 10 | 9, 10 | 14, 12 |
+| Task | Flow review | C, low | D, low | E, low | D, medium | E, medium | F, medium |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T03 (21) | 5 | 8, 8 | 13, 10 | 8 | 15, 14 | 13 | 16 |
+| T04 (24) | 1 | 7, 7 | 10, 8 | 6 | 14, 12 | 10 | 16 |
+| T05 (25) | 4 | 5, 10 | 9, 10 | 5 | 14, 12 | 7 | 12 |
+| Share | | 32% | 43% | 27% | 58% | 43% | 63% |
 
-C is the rewritten prompt; D is C plus a short general list, in plan.md. Over
-all 140 items D finds 43% at low and 58% at medium. Low runs took 4–9 tool
-calls and under a minute, the same as the flow reviews, so the gain from C and D
-comes from the prompt. Medium runs took 17–39 tool calls, 2–3.5 minutes and
-86–134 thousand tokens each; the gain over low comes from more searching and
-reading.
+The prompts are in [experiment/](experiment/): C is a rewrite with a section on
+repeats; D is C plus a short list of problem kinds; E is goal, scope and report
+only; F is E plus a search for code doing the same job, applied to all code in
+the touched files, and a short list.
 
-At low, every run missed:
+Low runs took 4–9 tool calls and under a minute, the same as the flow reviews.
+Medium runs took 15–45 tool calls and 2–4 minutes. Effort does not replace the
+prompt: without the search and the list (E) the review loses about 15 points at
+both levels.
 
-- files whose change looks like access levels only (T04: whole types made
-  public for one constant); every report said it had not read them;
-- a third copy of the built-in schema block (T05);
-- project rules; one run proposed restoring comments that the linter forbids.
+Still missed by every run: about 15 identical text edits in tests (T05). F was
+the first to find the field classification repeated in five switches (T05).
 
-At medium, both runs found the first two and the T05 runs read the linter
-rules. Still missed by every run, low and medium:
+Held-out tasks, one run each at medium, hits against the reference (§7a):
 
-- about 15 identical text edits in tests (T05);
-- one field classification repeated in five switches in one file (T05);
-- repeats that predate the task in touched files (T04: three identical undo
-  structs, two field-reference enums, two stop flags).
+| Task (reference items) | D | F |
+| --- | --- | --- |
+| upmusic T01 (38) | 16 | 21 |
+| upmusic T02 (24) | 11 | 16 |
+| libra T9 (13) | 8 | 7 |
+| libra T10 (20) | 13 | 10 |
+| Total (95) | 48 (51%) | 54 (57%) |
+| False findings | 5 | 3 |
 
-Limits: I matched findings to the audit lists myself and counted some partial
-matches; the audit lists are unverified (T05 item 26, on visibility, was
+F missed in libra T10 the long setup helper and its mode flag, the kind F's
+list dropped from D's.
+
+Limits: on T03–T05 I matched findings to the audit lists myself and counted
+some partial matches; the audit lists are unverified (T05 item 26, on visibility, was
 disproved and is excluded); the prompt was written on the same tasks; findings
 outside the audit lists were not counted.
 
 Sources: upmusic T03 `c1e03255..d815b0f3`, T04 `60681956..ddd1357c`, T05
 `8f720bcb..4976f8c4`; libra T9 `89620baa..d57d889b`, T10 `fb183cb3..c2ad0ce8`.
-The audit lists and prompts B and C are in [experiment/](experiment/); B is the
-current prompt plus a search by behavior and a coverage report. Reports: audits
-and medium runs in the codeflow session `1963989e-3435-4421-b4e2-a8f42edf45a1`,
+B ([experiment/](experiment/)) is the current prompt plus a search by behavior
+and a coverage report. Reports: audits and medium runs in the codeflow session `1963989e-3435-4421-b4e2-a8f42edf45a1`,
 C and D low runs in `9ece2b6a-fb55-4538-9e2e-2078f0094598`, under `subagents/`.
 
 ## 4. Desired result
@@ -108,9 +113,8 @@ The task code review finds a meaningful share of real problems in
 agent-written code, and the coordinator judges its result instead of redoing
 or narrowing it.
 
-Not reached. Variant D raises the share from about 10% to about 40% of the
-audit items at low effort and about 60% at medium; the rest is still missed,
-and how to find it is unknown.
+Not reached. The best variants find about 60% of the reference items at medium
+effort, against about 10% for the flow reviews.
 
 ## 5. Scope
 
