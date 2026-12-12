@@ -227,7 +227,7 @@ Fix a new finding when the code becomes simpler to read or change. Bring the
 user the findings that need a decision about direction.
 
 The task's developer corrects the accepted findings with the task's own prompt;
-if it is no longer available, a fresh developer does. Give each finding an ID,
+if that developer is no longer available, a fresh one does. Give each finding an ID,
 its places, and the required outcome. A fresh reviewer then runs
 `review-correction`. One correction runs without the user; bring what its
 review leaves to the user.
@@ -302,8 +302,12 @@ task code review."
     ran on the change, reviewer.
   - Row "Correct findings | `fix`": the first cell becomes "Correct whole-change
     review findings".
-- "Implementation": the link for the task code reviewer goes to
-  [task-code-review.md](task-code-review.md).
+- "Implementation": "When the user chose a task code reviewer, run it on each
+  completed task before accepting the task, as described in [...]." becomes
+  "When the user chose a task code reviewer, follow
+  [task-code-review.md](task-code-review.md) before accepting the task."
+- The sentence after the table, "Assign reviewers as described in
+  [review.md](review.md).", removed.
 
 `references/execution.md`, "Plan directory" commit points: add "a backlog item
 for older review findings, with the task or review it came from".
