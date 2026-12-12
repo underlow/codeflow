@@ -36,9 +36,11 @@ Do not send the planning conversation.
 
 When the user chose a task code reviewer, a fresh reviewer runs
 `review-task-code` on each completed task before you accept it. Give it the
-checkout, the task's base and current commits, and the task. Decide its
-`Consider` items yourself and bring the ones that need a judgment about
-direction to the user. Send accepted items to the same developer when it is
+checkout, the task's base and current commits, and the task, without your own
+list of places to check or suspected problems; the reviewer decides where to
+look. Decide its `Consider` items yourself on the merits of this code; a
+general rule alone is no reason to fix or to keep one. Bring the ones that need
+a judgment about direction to the user. Send accepted items to the same developer when it is
 still available, otherwise to a fresh one with the task and the items. A fresh
 reviewer checks only the diff of the correction. If a second round still leaves
 problems, ask the user.
