@@ -3,7 +3,8 @@
 Inspect the diff before proposing the review plan to the user. For `feature`,
 assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
-`small` and `bugfix`, one reviewer may cover both when the scope is manageable.
+`small` and `bugfix`, one reviewer may cover both when the scope is manageable. When no task code
+reviewer ran, also give the code-quality reviewer `review-task-code`.
 
 Assign `aspects/test-quality` to the behavior reviewer for a few focused checks.
 Use a separate test reviewer when assessing coverage is substantial, for example
@@ -30,6 +31,20 @@ Give each reviewer [reviewer.md](reviewer.md), its detailed prompt from
 - for a document: the document, its upstream contract, and earlier findings.
 
 Do not send the planning conversation.
+
+## Task code review
+
+When the user chose a task code reviewer, a fresh reviewer runs
+`review-task-code` on each completed task before you accept it. Give it the
+checkout, the task's base and current commits, and the task. Decide its
+`Consider` items yourself and bring the ones that need a judgment about
+direction to the user. Send accepted items to the same developer when it is
+still available, otherwise to a fresh one with the task and the items. A fresh
+reviewer checks only the diff of the correction. If a second round still leaves
+problems, ask the user.
+
+To keep an accepted item unfixed, you need a reason about this code, not only a
+general rule such as a file size limit or code that existed before the task.
 
 ## Simplification review
 

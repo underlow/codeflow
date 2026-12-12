@@ -103,5 +103,5 @@ accepted review corrections back to the planner.
 
 After agreeing on a plan, `flow` asks whether to continue in this session or a
 new one. When the first agent is needed, `flow` asks once for a preset per role
-(planner, developer, reviewer) from
+(planner, developer, reviewer, and an optional task code reviewer) from
 [models.md](skills/flow/shared/references/models.md).

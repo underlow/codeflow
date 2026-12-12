@@ -2,7 +2,8 @@
 
 A task is one planned assignment for one developer: the smallest piece of work
 that can be done and checked independently. It usually takes at most one day
-for a developer who knows the code, two at most. If a task cannot be made that
+for a developer who knows the code, two at most. This estimate only helps split
+the work; do not report it to the user or write it into documents. If a task cannot be made that
 small, the user decides whether to split it differently or keep it. A piece
 without a verifiable result of its own is not independent; merge it into the
 task that gives it one.

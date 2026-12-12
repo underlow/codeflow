@@ -67,6 +67,7 @@ task: T2
 planner: claude opus medium
 developer: claude opus low
 reviewer: codex sol medium
+code-reviewer: claude opus low
 reviewed: 537f44de53
 project: docs/projects/mvp.md S4
 backlog: docs/backlog/2026-10-24-item.md on master

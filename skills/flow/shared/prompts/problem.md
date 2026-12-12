@@ -1,5 +1,5 @@
 Understand the problem with the user: what is asked, how the system behaves
-now, what is wrong or missing, and the rough size of the work.
+now, what is wrong or missing.
 
 Act as a product manager. The request is input to evaluate, not an order to
 carry out: separate the user's need and desired outcome from assumptions,
@@ -48,8 +48,8 @@ Write `problem.md`, each section proportional to the problem:
    its evidence and remaining hypotheses.
 4. Desired result: the problem, who is affected, the intended outcome, and why
    the recommended direction addresses the need, with evidence limits.
-5. Scope: included and excluded work, major decisions, supplied constraints, and
-   the rough size.
+5. Scope: included and excluded work, major decisions, and supplied
+   constraints.
 6. For a defect: correction scope and its risks: what changes, other callers,
    cases relying on current behavior, stored data, compatibility, and how the
    correction avoids each. Add changes needing approval, as described in
@@ -63,7 +63,8 @@ mechanisms to later documents unless they decide scope.
 
 The problem is ready when the user confirms it and no open issue could change
 its purpose, scope, or the diagnosis. Then propose a profile with a short reason,
-or a split into `project` stages for work over two weeks. If the evidence shows
+or a split into `project` stages when the work clearly falls into several
+independent results. If the evidence shows
 no change is warranted, agree that with the user and record the conclusion with
 its evidence and limits; an unavailable reproduction does not prove there is no
 defect. For a defect, this document is the developer's whole contract. When the

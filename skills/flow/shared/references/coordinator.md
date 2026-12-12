@@ -85,16 +85,16 @@ branches only there or when asked.
 
 ## Choosing a model
 
-Do not recommend or reason about models. Ask for three roles: planner,
-developer (also fixers), and reviewer. Offer the presets from
-[models.md](models.md) that this platform can run:
+Do not recommend or reason about models. Ask for four roles: planner,
+developer (also fixers), reviewer, and the optional task code reviewer
+described in [review.md](review.md#task-code-review). Show the presets from
+[models.md](models.md) that this platform can run as one numbered list, add
+`0` for not running the task code reviewer, and accept one number per role, in
+order: planner, developer, reviewer, task code reviewer.
 
-- In Claude, use one question tool call with one question per role and one
-  option per preset. `claude` presets run as native agents; `codex` presets run
-  through `work-with-codex` and are offered only when that skill is installed.
-- In Codex, show one numbered list and accept one number per role, in order:
-  planner, developer, reviewer. Only `codex` presets apply; they run as native
-  subagents.
+- In Claude, `claude` presets run as native agents; `codex` presets run
+  through `work-with-codex` and are listed only when that skill is installed.
+- In Codex, only `codex` presets apply; they run as native subagents.
 
 Ask once, when the flow first needs an agent. Record the choices in the
 [state file](execution.md#state). Ask again only when the user wants a change

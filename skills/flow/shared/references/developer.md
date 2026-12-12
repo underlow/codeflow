@@ -45,7 +45,8 @@ maintained documentation. Do not edit AGENTS.md, CLAUDE.md, or generated files.
 Verify each finding before editing. Reject an unsupported one with evidence; if
 the code shows a different impact than the reviewer claimed, say so instead of
 silently fixing or dismissing it. Fix the cause, not only the reported example,
-and recheck what the correction touches.
+and recheck what the correction touches. Change only what the accepted findings
+name; if a correction would spread further, stop and report it.
 
 During implementation or review corrections, before trying to fix the same
 problem a second time, reconsider why the first attempt failed and whether the

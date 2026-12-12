@@ -38,6 +38,7 @@ executors are new agents, native or Codex as described in
 | Small planning | `plan` | coordinator |
 | Planning | `review-plan` when uncertainty, size, or integration risk warrants it | reviewer |
 | Implementation | `implement` | developer |
+| | `review-task-code` after each task when the user chose a task code reviewer | reviewer |
 | Bug correction | `fix-bug` | developer |
 | Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed | reviewer |
 | Whole-change review, every profile, by a separate reviewer | `review-simplification` | reviewer |
@@ -103,7 +104,7 @@ Tasks follow [tasks.md](tasks.md). When the planner returns a question about
 a task that cannot be made small enough, ask the user whether to split it
 differently or keep it.
 
-If the plan adds up to more than two weeks, offer to split the work into
+If the plan has more than about eight tasks, offer to split the work into
 `project` stages or separate flows. Get plan reviews as listed in the table
 above. When the plan is final, commit the remaining contract documents and the
 plan together, then continue as described in
@@ -112,7 +113,9 @@ plan together, then continue as described in
 ## Implementation
 
 Give each task to its own developer with the committed contract and plan, the
-exact task, and the checkout. If the work requires changing the contract or
+exact task, and the checkout. When the user chose a task code reviewer, run
+it on each completed task before accepting the task, as described in
+[review.md](review.md#task-code-review). If the work requires changing the contract or
 plan, keep valid work, agree the changes with the user, and commit the revision
 before more implementation.
 
