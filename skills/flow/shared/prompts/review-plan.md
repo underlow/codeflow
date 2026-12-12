@@ -1,3 +1,5 @@
+Follow [reviewer.md](../references/reviewer.md).
+
 Review whether the plan can deliver the agreed behavior without a developer
 inventing a product or design decision. The contract is `problem.md` with
 `specification.md`, or, for a small plan, with the requirements and technical

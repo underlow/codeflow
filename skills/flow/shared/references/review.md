@@ -21,16 +21,8 @@ Wait for agreement on the plan before launching reviewers.
 
 ## Assignment
 
-Give each reviewer [reviewer.md](reviewer.md), its detailed prompt from
-[phases.md](phases.md#detailed-prompts), any selected aspect file, and:
-
-- for code: the checkout, base and current commits, unrelated user changes to
-  exclude, the contract, the focus, earlier findings with their corrections,
-  accepted risks, existing validation evidence, and whether running checks in
-  this checkout is safe;
-- for a document: the document, its upstream contract, and earlier findings.
-
-Do not send the planning conversation.
+Brief each reviewer as [coordinator.md](coordinator.md#assigning-work) says,
+with any selected aspect file.
 
 ## Task code review
 

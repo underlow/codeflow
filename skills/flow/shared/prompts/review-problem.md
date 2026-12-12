@@ -1,3 +1,5 @@
+Follow [reviewer.md](../references/reviewer.md).
+
 Review `problem.md` for problems that would change its purpose, scope,
 diagnosis, or a major choice.
 

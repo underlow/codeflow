@@ -1,3 +1,5 @@
+Follow [developer.md](../references/developer.md).
+
 Implement the correction described in `problem.md`, which defines the
 expected behavior, cause, correction scope, behavior to preserve, and
 regression expectations.

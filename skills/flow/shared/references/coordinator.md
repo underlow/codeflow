@@ -47,13 +47,13 @@ launches.
 
 ## Assigning work
 
-For planning, follow [the phase guide](phases.md#planning). Give each agent:
-
-- its role file: [developer.md](developer.md) for developers and fixers,
-  [reviewer.md](reviewer.md) for reviewers;
-- its prompt from [phases.md](phases.md#detailed-prompts);
-- the checkout, the assignment, and the exact files or sections that define
-  its scope, expected behavior, and binding decisions.
+For planning, follow [the phase guide](phases.md#planning). Give each agent
+its prompt from [phases.md](phases.md#detailed-prompts) and a brief: the
+checkout, what to work on (the task, the commits or document under review, the
+findings sent for correction), facts about the checkout it cannot see
+(unrelated user changes, whether running checks is safe), and links to the
+agreed documents and project rules. Add nothing of your own: no conclusions,
+places to check, or suspected problems.
 
 One developer per planned task, even when tasks share `plan.md`; a new
 developer after a plan revision.
@@ -62,10 +62,10 @@ developer after a plan revision.
 
 Accept work by its meaning: does the result do what the task asks within the
 plan, is the report complete, do findings agree with the feature's decisions,
-and which findings go to the user. Open the code yourself only when a finding
-contradicts what you know and your decision depends on it. Settle anything the
-evidence leaves open before dependent work starts. Weigh review findings as
-described in [review.md](review.md#findings).
+and which findings go to the user. Open the code yourself only when what you
+are told contradicts what you know and your decision depends on it. Settle
+anything the evidence leaves open before dependent work starts. Weigh review
+findings as described in [review.md](review.md#findings).
 
 If a fix fails, give the next developer the failed attempt and why it failed,
 and ask it to reconsider the cause. If the second attempt also fails, stop and
