@@ -1,3 +1,4 @@
 profile: feature
-phase: planning
+phase: implementation
 status: paused
+next: apply plan.md section 2

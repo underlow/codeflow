@@ -5,7 +5,8 @@ item 1.
 
 ## 1. Find out why the review misses most problems and design a solution
 
-Not solved; the approach is unknown. Input: the observations in problem.md §3.
+Done: the experiments in problem.md §3 led to the prompt in §2. Input: the
+observations in problem.md §3.
 
 Seen in the 12 experiment runs, per missed item:
 
