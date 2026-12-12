@@ -153,6 +153,11 @@ of later runs that are not in the reference are checked the same way and, when
 they hold, added to it; variants are compared on the grown reference. Audits
 and references are in [experiment/holdout/](experiment/holdout/).
 
+Scoring: a finding that matches a kept reference item is a hit; one that
+matches a rejected item counts neither way, because the checkers differ in
+strictness (6 of 43 rejected for T01, 20 of 33 for T9); any other finding is
+checked, then added to the reference or counted as a false finding.
+
 ## 8. Agreement
 
 Decided by the user, 2026-12-12: the coordinator accepts by meaning in the
