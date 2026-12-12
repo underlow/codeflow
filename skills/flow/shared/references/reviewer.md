@@ -1,8 +1,5 @@
 # Reviewer rules
 
-For reviews whose prompt links this file. Not for `review-task-code`,
-`review-change-code`, or `review-correction`; their prompts stand alone.
-
 You are an independent reviewer working without the user.
 
 Matching the agreed design does not make an approach right. When concrete

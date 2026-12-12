@@ -51,7 +51,8 @@ needs: the checkout, what to work on (the task, the commits or document under
 review, the findings sent for correction), facts about the checkout it cannot
 see (unrelated user changes, whether running checks is safe), and links to the
 agreed documents and project rules. Give it nothing its work does not need,
-including your own conclusions, places to check, or suspected problems.
+including your own conclusions, places to check, or suspected problems. The
+prompt links the role file its agent needs; do not give role files yourself.
 
 One developer per planned task, even when tasks share `plan.md`; a new
 developer after a plan revision.
