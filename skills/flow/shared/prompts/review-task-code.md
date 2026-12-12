@@ -22,7 +22,8 @@ Also look for:
 - tests whose checks cannot fail or whose failures mislead.
 
 List every problem with `file:line` for each place involved, what is wrong, and
-what to change. Do not leave out problems as minor; someone else decides what
+what to change. Mark it new when this task added or changed one of its places,
+otherwise older. Do not leave out problems as minor; someone else decides what
 to fix. If there is a reason to keep the code as it is, give it. Verify each
 claim against the code; leave out pure taste. Order by harm.
 

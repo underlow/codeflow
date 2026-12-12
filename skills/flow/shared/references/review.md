@@ -4,7 +4,9 @@ Inspect the diff before proposing the review plan to the user. For `feature`,
 assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
 `small` and `bugfix`, one reviewer may cover both when the scope is manageable. When no task code
-reviewer ran, also give the code-quality reviewer `review-task-code`.
+review ran on the change, a separate reviewer runs `review-change-code` once, in
+the first round; divide it by subsystem when the change is too large for one
+reviewer.
 
 Assign `aspects/test-quality` to the behavior reviewer for a few focused checks.
 Use a separate test reviewer when assessing coverage is substantial, for example
@@ -26,26 +28,27 @@ with any selected aspect file.
 
 ## Task code review
 
+The goal: what makes a task's code hard to read, verify, or change is found and
+fixed while the task is fresh, without spending the user's time on details and
+without loops.
+
 When the user chose a task code reviewer, a fresh reviewer runs
-`review-task-code` on each completed task before you accept it. Give it the
-checkout, the task's base and current commits, the task, and links to the
-agreed documents and project rules, without reviewer.md or your own
-conclusions, places to check, or suspected problems; the reviewer decides where
-to look. Send back a review that says it did not read files the task touched.
+`review-task-code` on each completed task, and on the bug fix in a `bugfix`,
+before you accept it. Weigh the findings it marks new under
+[Findings](#findings); fix one when the code becomes simpler to read or change.
 
-The reviewer reports everything; you weigh each finding on the merits of this
-code. Fix it when the code becomes simpler to read or change. Copies that would
-diverge, or that could only be merged with a mode flag or across different
-owners, are often better left alone. A general rule alone is no reason to fix
-or to keep a finding, including a file size limit or code that existed before
-the task. Bring the findings that need a judgment about direction to the user.
+The task's developer corrects the accepted findings with the task's own prompt;
+if it is no longer available, a fresh developer does. Give each finding an ID.
+A fresh reviewer then runs `review-correction`. One correction runs without the
+user; bring what its review leaves to the user.
 
-Send accepted findings to the same developer when it is still available,
-otherwise to a fresh one with the task and the findings. A fresh reviewer then
-runs `review-task-code` on the correction's commits: the files it touched in
-full, and whether anything became worse than before. It is not a check against
-the list of requested changes. If a second round still leaves problems, ask the
-user.
+## Findings on older code
+
+Findings that `review-task-code` or `review-change-code` marks older are not
+weighed. For each review, write one item with `Type: research` in
+`docs/backlog/` listing them with their places and naming the review. Record
+them even though the backlog skill does not otherwise record unrequested
+improvements.
 
 ## Simplification review
 
@@ -81,9 +84,9 @@ The same rules apply to findings on documents and on code.
    outcome, in your own words; you may attach the original finding. Prescribe
    a specific remedy only if you can explain why it is required.
 
-After a fix, a fresh reviewer checks the corrections and affected behavior
-using `review-change` with `aspects/behavior` and, when tests changed,
-`aspects/test-quality`. Consider another simplification review only if the
+After a fix of whole-change review findings, a fresh reviewer checks the
+corrections and affected behavior using `review-change` with `aspects/behavior`
+and, when tests changed, `aspects/test-quality`. Consider another simplification review only if the
 corrections materially changed the design.
 Broaden review when a fix changes shared behavior. When another broad round has
 uncertain value or the same findings keep returning, ask the user instead of
