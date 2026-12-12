@@ -332,3 +332,27 @@ Checks with `grep`:
 - no rule ties `fix` to task code review findings;
 - no prompt or rule text refers to this plan, the experiment, prompt variants,
   or the projects and tasks it used.
+
+## Outcome
+
+Delivered, 2026-12-12: the first changes of problem.md §5. Commits:
+
+- `ba11aba`: the task code review prompt replaced; acceptance by meaning.
+- 2.1, one brief rule for every agent: `899de77`, `c466b38`, `fe28455`.
+- 2.2, the review process: `549b312`, `c59cb0a`, `cd4b9ee`. Each code review
+  has its own coordinator guide (`references/task-code-review.md`,
+  `references/change-code-review.md`); new prompts `review-correction` and
+  `review-change-code`; older findings go to the backlog.
+
+Verification: a task code review of each task and a correction review of each
+correction, all findings resolved or recorded; the plan's grep checks pass; a
+fresh reviewer walked all three profiles with and without a task code reviewer
+and found no contradiction in the new rules and no step where the coordinator
+would not know to ask. No live flow has run on the new rules yet.
+
+Not reached: problem.md §4. The review still misses about 40% of the reference
+items; the research continues in `docs/backlog/2026-12-12-task-code-review-misses.md`.
+The user decided to skip the whole-change review of this change. Older
+findings: `docs/backlog/2026-12-12-flow-repeated-rules.md`,
+`docs/backlog/2026-12-12-flow-walkthrough-gaps.md`; the planning lesson:
+`docs/backlog/2026-12-12-flow-plan-task-as-result.md`.

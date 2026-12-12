@@ -1,7 +1,6 @@
 profile: feature
-phase: implementation
-status: active
-next: the verification after both tasks (2.1 and 2.2 done, reviewed)
+phase: delivery
+status: complete
 planner: claude opus low
 developer: claude opus medium
 reviewer: codex astra medium
