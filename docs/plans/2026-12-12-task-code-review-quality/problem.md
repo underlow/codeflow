@@ -59,36 +59,48 @@ The coordinator:
   rejections were later passed to reviewers as the user's decisions (libra);
 - skipped the fresh review of a correction (upmusic T01).
 
-Experiment on T03, T04, T05, Opus low, clean brief (checkout, commits, task,
+Experiment on T03, T04, T05, Opus, clean brief (checkout, commits, task,
 project rules), no `reviewer.md`, two runs each. Items of the audit found:
 
-| Task | Flow review | C: rewritten prompt | D: C plus a short general list |
-| --- | --- | --- | --- |
-| T03 (21) | 5 | 8, 8 | 13, 10 |
-| T04 (24) | 1 | 7, 7 | 10, 8 |
-| T05 (25) | 4 | 5, 10 | 9, 10 |
+| Task | Flow review | C, low | D, low | D, medium |
+| --- | --- | --- | --- | --- |
+| T03 (21) | 5 | 8, 8 | 13, 10 | 15, 14 |
+| T04 (24) | 1 | 7, 7 | 10, 8 | 14, 12 |
+| T05 (25) | 4 | 5, 10 | 9, 10 | 14, 12 |
 
-Runs took 4–9 tool calls and under a minute, the same as before, so the gain
-comes from the prompt, not depth. Draft C was `/tmp/rtc/exp/review-task-code-C.md`
-(not kept); D, which is C with the general list, is in plan.md.
+C is the rewritten prompt; D is C plus a short general list, in plan.md. Over
+all 140 items D finds 43% at low and 58% at medium. Low runs took 4–9 tool
+calls and under a minute, the same as the flow reviews, so the gain from C and D
+comes from the prompt. Medium runs took 17–39 tool calls, 2–3.5 minutes and
+86–134 thousand tokens each; the gain over low comes from more searching and
+reading.
 
-Still missed by every run:
+At low, every run missed:
 
-- files whose change looks like access levels only were not read (T04: whole
-  types made public for one constant); every report said so;
-- the hardest repeats: a third copy of the built-in schema block (T05), about
-  15 identical text edits in tests (T05);
-- project rules were not read; one run proposed restoring comments that the
-  linter forbids.
+- files whose change looks like access levels only (T04: whole types made
+  public for one constant); every report said it had not read them;
+- a third copy of the built-in schema block (T05);
+- project rules; one run proposed restoring comments that the linter forbids.
 
-Limits: I matched findings to the audit lists myself; the audit lists are
-unverified (one T05 item was disproved and is excluded); the prompt was written
-on the same tasks; findings outside the audit lists were not counted.
+At medium, both runs found the first two and the T05 runs read the linter
+rules. Still missed by every run, low and medium:
+
+- about 15 identical text edits in tests (T05);
+- one field classification repeated in five switches in one file (T05);
+- repeats that predate the task in touched files (T04: three identical undo
+  structs, two field-reference enums, two stop flags).
+
+Limits: I matched findings to the audit lists myself and counted some partial
+matches; the audit lists are unverified (T05 item 26, on visibility, was
+disproved and is excluded); the prompt was written on the same tasks; findings
+outside the audit lists were not counted.
 
 Sources: upmusic T03 `c1e03255..d815b0f3`, T04 `60681956..ddd1357c`, T05
 `8f720bcb..4976f8c4`; libra T9 `89620baa..d57d889b`, T10 `fb183cb3..c2ad0ce8`.
-Audit and experiment reports are in the codeflow session
-`1963989e-3435-4421-b4e2-a8f42edf45a1` under `subagents/`.
+The audit lists and prompts B and C are in [experiment/](experiment/); B is the
+current prompt plus a search by behavior and a coverage report. Reports: audits
+and medium runs in the codeflow session `1963989e-3435-4421-b4e2-a8f42edf45a1`,
+C and D low runs in `9ece2b6a-fb55-4538-9e2e-2078f0094598`, under `subagents/`.
 
 ## 4. Desired result
 
@@ -97,7 +109,8 @@ agent-written code, and the coordinator judges its result instead of redoing
 or narrowing it.
 
 Not reached. Variant D raises the share from about 10% to about 40% of the
-audit items; most problems are still missed, and how to find them is unknown.
+audit items at low effort and about 60% at medium; the rest is still missed,
+and how to find it is unknown.
 
 ## 5. Scope
 
