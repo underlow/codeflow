@@ -39,7 +39,7 @@ executors are new agents, native or Codex as described in
 | Planning | `review-plan` when uncertainty, size, or integration risk warrants it | reviewer |
 | Implementation | `implement` | developer |
 | | `review-task-code` after each task, and after the bug fix in a `bugfix`, when the user chose a task code reviewer | reviewer |
-| | `review-correction` after a correction of task code review findings | reviewer |
+| | `review-correction` after a correction of task code review or whole-change code review findings | reviewer |
 | Bug correction | `fix-bug` | developer |
 | Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed | reviewer |
 | Whole-change review, every profile, by a separate reviewer | `review-simplification` | reviewer |
@@ -117,7 +117,7 @@ plan together, then continue as described in
 Give each task to its own developer with the committed contract and plan, the
 exact task, and the checkout. When the user chose a task code reviewer, run
 it on each completed task before accepting the task, as described in
-[review.md](review.md#task-code-review). If the work requires changing the contract or
+[task-code-review.md](task-code-review.md). If the work requires changing the contract or
 plan, keep valid work, agree the changes with the user, and commit the revision
 before more implementation.
 

@@ -1,4 +1,4 @@
-Review a correction made after a review of one task's code. Check that the
+Review a correction made after a code review. Check that the
 findings are resolved, that nothing new is wrong, and that behavior is
 unchanged.
 

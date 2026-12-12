@@ -13,5 +13,7 @@ review agents. Start the planner without forking the conversation history.
 Start with [the coordinator instructions](references/coordinator.md) and
 [the phase guide](references/phases.md). Consult the relevant section of
 [workspace and resume rules](references/execution.md) when resolving a request,
-managing the checkout or state, resuming, or delivering. Read the
-[review guide](references/review.md) before assigning a reviewer.
+managing the checkout or state, resuming, or delivering. Before
+assigning a reviewer, read the guide for that review:
+[review.md](references/review.md) for the whole-change and document reviews,
+[task-code-review.md](references/task-code-review.md) for the task code review.

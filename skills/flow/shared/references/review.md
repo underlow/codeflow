@@ -4,9 +4,8 @@ Inspect the diff before proposing the review plan to the user. For `feature`,
 assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
 `small` and `bugfix`, one reviewer may cover both when the scope is manageable. When no task code
-review ran on the change, a separate reviewer runs `review-change-code` once, in
-the first round; divide it by subsystem when the change is too large for one
-reviewer.
+review ran on the change, also run the code review of the whole change as
+[change-code-review.md](change-code-review.md) says.
 
 Assign `aspects/test-quality` to the behavior reviewer for a few focused checks.
 Use a separate test reviewer when assessing coverage is substantial, for example
@@ -25,30 +24,6 @@ Wait for agreement on the plan before launching reviewers.
 
 Brief each reviewer as [coordinator.md](coordinator.md#assigning-work) says,
 with any selected aspect file.
-
-## Task code review
-
-The goal: what makes a task's code hard to read, verify, or change is found and
-fixed while the task is fresh, without spending the user's time on details and
-without loops.
-
-When the user chose a task code reviewer, a fresh reviewer runs
-`review-task-code` on each completed task, and on the bug fix in a `bugfix`,
-before you accept it. Weigh the findings it marks new under
-[Findings](#findings); fix one when the code becomes simpler to read or change.
-
-The task's developer corrects the accepted findings with the task's own prompt;
-if it is no longer available, a fresh developer does. Give each finding an ID.
-A fresh reviewer then runs `review-correction`. One correction runs without the
-user; bring what its review leaves to the user.
-
-## Findings on older code
-
-Findings that `review-task-code` or `review-change-code` marks older are not
-weighed. For each review, write one item with `Type: research` in
-`docs/backlog/` listing them with their places and naming the review. Record
-them even though the backlog skill does not otherwise record unrequested
-improvements.
 
 ## Simplification review
 
@@ -84,9 +59,9 @@ The same rules apply to findings on documents and on code.
    outcome, in your own words; you may attach the original finding. Prescribe
    a specific remedy only if you can explain why it is required.
 
-After a fix of whole-change review findings, a fresh reviewer checks the
-corrections and affected behavior using `review-change` with `aspects/behavior`
-and, when tests changed, `aspects/test-quality`. Consider another simplification review only if the
+After a fix, a fresh reviewer checks the corrections and affected behavior
+using `review-change` with `aspects/behavior` and, when tests changed,
+`aspects/test-quality`. Consider another simplification review only if the
 corrections materially changed the design.
 Broaden review when a fix changes shared behavior. When another broad round has
 uncertain value or the same findings keep returning, ask the user instead of

@@ -63,7 +63,7 @@ plan, is the report complete, do findings agree with the feature's decisions,
 and which findings go to the user. Open the code yourself only when what you
 are told contradicts what you know and your decision depends on it. Settle
 anything the evidence leaves open before dependent work starts. Weigh review
-findings as described in [review.md](review.md#findings).
+findings as the guide for that review says.
 
 If a fix fails, give the next developer the failed attempt and why it failed,
 and ask it to reconsider the cause. If the second attempt also fails, stop and
@@ -87,7 +87,7 @@ branches only there or when asked.
 
 Do not recommend or reason about models. Ask for four roles: planner,
 developer (also fixers), reviewer, and the optional task code reviewer
-described in [review.md](review.md#task-code-review). Show the presets from
+described in [task-code-review.md](task-code-review.md). Show the presets from
 [models.md](models.md) that this platform can run as one numbered list, add
 `0` for not running the task code reviewer, and accept one number per role, in
 order: planner, developer, reviewer, task code reviewer.
