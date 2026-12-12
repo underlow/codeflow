@@ -1,7 +1,7 @@
 profile: feature
-phase: planning
-status: paused
-next: discuss with the user the whole review process (task review, correction review, whole-change review) from findings.md before revising plan.md section 2
+phase: implementation
+status: active
+next: implement plan.md section 2 as one task; review the implementation's code
 planner: claude opus low
 developer: claude opus medium
 reviewer: codex astra medium

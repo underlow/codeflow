@@ -120,21 +120,42 @@ effort, against about 10% for the flow reviews.
 
 First changes, already supported by the experiment:
 
-- replace `review-task-code.md` with variant D;
+- replace `review-task-code.md` with the prompt in plan.md §2;
 - the task code reviewer no longer gets `reviewer.md`; the prompt states what
   it needs from it;
 - the coordinator accepts work by meaning in the whole flow: does the result do
   what the task asks within the plan, is the report complete, do findings agree
   with the feature's decisions, which go to the user. It opens code only when a
-  finding contradicts what it knows and the decision depends on it. A developer
-  may dispute a finding with evidence;
+  finding or a developer's report contradicts what it knows and the decision
+  depends on it. A developer may dispute a finding with evidence;
 - the coordinator returns a review that says it did not read touched files;
 - the coordinator's brief holds the checkout, commits, task, and links to
   agreed documents and project rules, not its own conclusions.
 
+The review process around it. The rules state the goal and a few principles;
+where they do not say what to do, the coordinator asks the user.
+
+- Goal: what makes a task's code hard to read, verify, or change is found and
+  fixed while the task is fresh, without spending the user's time on details
+  and without loops.
+- The task code review runs after each task, and after the bug fix in a
+  `bugfix`. It covers all code in the touched files and marks each finding new,
+  when the task added or changed one of its places, or older.
+- Older findings go to `docs/backlog/` without weighing, one item per review.
+- The task's developer corrects accepted new findings with the task's own
+  prompt; `fix` stays for corrections after the whole-change review.
+- A fresh reviewer checks the correction with its own prompt: the findings are
+  resolved, nothing new is wrong, behavior is unchanged.
+- One correction round runs without the user; what remains goes to the user.
+- When no task code review ran on the change, a separate reviewer with its own
+  prompt reviews the code of the whole change, once. The code-quality reviewer
+  no longer gets `review-task-code`.
+- The task, correction, and whole-change code reviewers get no `reviewer.md`.
+
 These do not solve the problem. Finding the rest stays in scope.
 
-Excluded: the other reviewers' prompts.
+Excluded: other changes to the existing whole-change, simplification, and
+document review prompts.
 
 ## 7. Open questions
 
@@ -166,5 +187,10 @@ checked, then added to the reference or counted as a false finding.
 
 Decided by the user, 2026-12-12: the coordinator accepts by meaning in the
 whole flow; the task code reviewer does not get `reviewer.md`; no high-effort
-runs; variant D is the base, not the solution; the held-out tasks and the way their
-reference is built (§7a). Document confirmed by the user, 2026-12-12.
+runs; variant D is the base, not the solution; the held-out tasks and the way
+their reference is built (§7a). Decided by the user, 2026-12-12, after walking
+the whole review process (findings.md): the review process in §5, written as a
+goal and principles, with the coordinator asking the user where they do not
+say what to do. Details decided along the way: a backlog item is a research
+item listing the older findings with their places and the review they came
+from. Document confirmed by the user, 2026-12-12.

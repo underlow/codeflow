@@ -23,17 +23,43 @@ Seen in the 12 experiment runs, per missed item:
 
 ## 2. Accepted changes
 
-From problem.md §5:
+From problem.md §5, first list. Commit `ba11aba` did these: `review-task-code.md`
+replaced, the task code reviewer without `reviewer.md`, acceptance by meaning,
+a review that did not read touched files sent back, a brief without the
+coordinator's conclusions. This plan adds only the words "or a developer's
+report" to `coordinator.md`.
 
-- replace `review-task-code.md` with the prompt below;
-- the task code reviewer no longer gets `reviewer.md`;
-- the coordinator accepts work by meaning in the whole flow and opens code only
-  when a finding contradicts what it knows and the decision depends on it;
-- the coordinator returns a review that says it did not read touched files;
-- the coordinator's brief holds the checkout, commits, task, and links to
-  agreed documents and project rules, not its own conclusions.
+From problem.md §5, "The review process around it". One task: the files below
+describe one process and cannot be checked separately.
 
-The prompt (variant F plus the item on several jobs and mode flags):
+### Writing the prompt and rule texts
+
+A prompt is read by an agent that has only the prompt and its brief. A rule in
+`references/` is read by a coordinator that has not seen this plan or its
+discussion. Therefore:
+
+- a rule states its goal and a few principles; it does not try to cover every
+  case. Where the rules do not say what to do, the coordinator asks the user,
+  as `coordinator.md` already says;
+- no references to this plan, problem.md, findings.md, the experiment, prompt
+  variants, the projects and tasks it used, or commits;
+- no new terms, labels, or abbreviations; use the words the flow files already
+  use. When a prompt needs a word with a special meaning, such as new and older
+  findings, define it in plain words where the prompt first uses it;
+- a prompt says what the agent does and what it reports; it does not explain
+  the flow, the coordinator's decisions, or why a rule exists;
+- no rule written to prevent one specific past miss;
+- every sentence states a task, a rule, or a fact; no filler; each text as
+  short as a reader without context can still follow;
+- each rule in `references/` lives in one file; other files link to it instead
+  of restating it. A prompt stands alone and may repeat what its agent needs;
+- after writing each text, read it as its reader would, an agent with only the
+  prompt and brief or a coordinator with only the flow files, and answer in the
+  report: "Without the context of this discussion, would I understand what I
+  must do?" A word that makes sense only from this discussion is a defect; fix
+  it before committing.
+
+### review-task-code.md
 
 ````markdown
 Review the code of one completed task for anything that will make it hard to
@@ -60,10 +86,162 @@ Also look for:
 - tests whose checks cannot fail or whose failures mislead.
 
 List every problem with `file:line` for each place involved, what is wrong, and
-what to change. Do not leave out problems as minor; someone else decides what
+what to change. Mark it new when this task added or changed one of its places,
+otherwise older. Do not leave out problems as minor; someone else decides what
 to fix. If there is a reason to keep the code as it is, give it. Verify each
 claim against the code; leave out pure taste. Order by harm.
 
 End with the files you read in full, what you searched for, and what you did
 not get to.
 ````
+
+### review-correction.md (new)
+
+````markdown
+Review a correction made after a review of one task's code. Check that the
+findings are resolved, that nothing new is wrong, and that behavior is
+unchanged.
+
+You are given the findings sent for correction, each with an ID, its places,
+and its required outcome; the commit before the correction; and the current
+commit. The correction is the commits between them. Read every file it touches
+in full. Do not change files, commit, or launch agents.
+
+For each function, type, or block of logic the correction added or changed,
+search the repository for code that does the same job, by behavior and not
+only by name.
+
+Report, with `file:line` for each place:
+
+1. Each finding's ID and whether it is resolved, partly resolved, or not
+   resolved, and what remains to change.
+2. Each place where behavior differs from the commit before the correction.
+3. Each new problem in code the correction added or changed that makes it
+   hard to read, verify, or change: what is wrong and what to change.
+
+Verify each claim against the code. End with the files you read in full and
+what you did not get to.
+````
+
+### review-change-code.md (new)
+
+````markdown
+Review the code of a complete change, or the part of it named in your
+assignment, for anything that will make it hard to read, verify, or change for
+the next person who maintains it. Bugs, behavior, and test coverage are out of
+scope.
+
+The change is the commits from its base to its current commit. Read every file
+in your part that the change touches, in full. Code in those files is in scope
+whether or not the change wrote it. Search the whole repository, not only your
+part. Do not change files, commit, or launch agents.
+
+For each function, type, test helper, or block of logic in those files, say
+what it does, then search the repository for code that does the same job, by
+behavior and not only by name, in production code and tests. Report code that
+repeats it, and code that does the same job differently from it.
+
+Also look for:
+
+- code that does nothing or exists only for tests;
+- a function or type doing several jobs, or switched between modes by a flag;
+- types, members, or files that are more visible than their users need or sit
+  in the wrong place;
+- one rule or fact held in several places;
+- names and values that do not say what they mean;
+- tests whose checks cannot fail or whose failures mislead.
+
+List every problem with `file:line` for each place involved, what is wrong, and
+what to change. Mark it new when the change added or changed one of its places,
+otherwise older. Do not leave out problems as minor; someone else decides what
+to fix. If there is a reason to keep the code as it is, give it. Verify each
+claim against the code; leave out pure taste. Order by harm.
+
+End with the files you read in full, what you searched for, and what you did
+not get to.
+````
+
+### Changes by file
+
+`references/review.md`:
+
+- "Independent review", first paragraph: replace "When no task code reviewer
+  ran, also give the code-quality reviewer `review-task-code`." with: "When no
+  task code review ran on the change, a separate reviewer runs
+  `review-change-code` once, in the first round; divide it by subsystem when
+  the change is too large for one reviewer."
+- "Assignment", new paragraph after the first: "Reviewers running
+  `review-task-code`, `review-correction`, or `review-change-code` get no
+  reviewer.md. Give them the checkout, the base and current commits, the task
+  or, for a whole change, the contract, links to the agreed documents and
+  project rules, and whether running checks is safe. For `review-correction`,
+  the base is the commit before the correction; also give the findings sent
+  for correction. Do not add your conclusions, places to check, or suspected
+  problems. Send back a review that does not say it read every file it had to
+  read."
+- "Task code review", replaced:
+
+  "The goal: what makes a task's code hard to read, verify, or change is found
+  and fixed while the task is fresh, without spending the user's time on
+  details and without loops.
+
+  When the user chose a task code reviewer, a fresh reviewer runs
+  `review-task-code` on each completed task, and on the bug fix in a `bugfix`,
+  before you accept it. Weigh the findings it marks new under
+  [Findings](#findings). Fix a finding when the code becomes simpler to read or
+  change. Copies that would diverge, or that could only be merged with a mode
+  flag or across different owners, are often better left alone. A general rule
+  alone, such as a file size limit, is no reason to fix or to keep a finding.
+
+  The task's developer corrects the accepted findings with the task's own
+  prompt; if it is no longer available, a fresh developer does. Give each
+  finding an ID. A fresh
+  reviewer then runs `review-correction`. One correction runs without the user;
+  bring what its review leaves to the user."
+- New section "Findings on older code", after "Task code review": "Findings
+  that `review-task-code` or `review-change-code` marks older are not weighed.
+  For each review, write one item with `Type: research` in `docs/backlog/`
+  listing them with their places and naming the review. Record them even
+  though the backlog skill does not otherwise record unrequested improvements."
+- "Findings", last paragraph: "After a fix" becomes "After a fix of
+  whole-change review findings".
+
+`references/coordinator.md`:
+
+- "Assigning work": after "[reviewer.md](reviewer.md) for reviewers", add
+  "except as [review.md](review.md#assignment) says".
+- "Accepting work and findings": "when a finding contradicts" becomes "when a
+  finding or a developer's report contradicts".
+
+`references/phases.md`, "Detailed prompts" table:
+
+- `review-task-code` row: "after each task, and after the bug fix in a
+  `bugfix`, when the user chose a task code reviewer".
+- New Implementation row: `review-correction` after a correction of task code
+  review findings, reviewer.
+- New Whole-change review row: `review-change-code` when no task code review
+  ran on the change, reviewer.
+- Row "Correct findings | `fix`": the first cell becomes "Correct whole-change
+  review findings".
+
+`references/execution.md`, "Plan directory" commit points: add "a backlog item
+for older review findings, with the task or review it came from".
+
+Unchanged: `developer.md`, `fix.md`, `fix-bug.md`, `implement.md`,
+`review-change.md`, `aspects/*`, `review-simplification.md`.
+
+### Verification
+
+A fresh reviewer with only the flow files walks `feature`, `small`, and
+`bugfix`, each with and without a task code reviewer chosen. For each step it
+names the governing sentence and reports a step two rules contradict, an agent
+missing an input, or a step no goal or principle settles where the coordinator
+would not know to ask the user.
+
+Checks with `grep`:
+
+- `review-task-code` is no longer given to the code-quality reviewer;
+- every prompt named in `review.md` has a row in the `phases.md` table;
+- no rule ties `fix` to task code review findings;
+- no prompt or rule text refers to this plan, the experiment, prompt variants,
+  or the projects and tasks it used.
