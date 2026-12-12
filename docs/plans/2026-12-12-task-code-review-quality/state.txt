@@ -1,7 +1,7 @@
 profile: feature
 phase: implementation
 status: active
-next: implement plan.md task 2.2 (2.1 done, reviewed); task code review after it; then the verification after both tasks
+next: the verification after both tasks (2.1 and 2.2 done, reviewed)
 planner: claude opus low
 developer: claude opus medium
 reviewer: codex astra medium
