@@ -24,7 +24,7 @@ Seen in the 12 experiment runs, per missed item:
 
 From problem.md §5:
 
-- replace `review-task-code.md` with variant D, below;
+- replace `review-task-code.md` with the prompt below;
 - the task code reviewer no longer gets `reviewer.md`;
 - the coordinator accepts work by meaning in the whole flow and opens code only
   when a finding contradicts what it knows and the decision depends on it;
@@ -32,50 +32,36 @@ From problem.md §5:
 - the coordinator's brief holds the checkout, commits, task, and links to
   agreed documents and project rules, not its own conclusions.
 
-Variant D:
+The prompt (variant F plus the item on several jobs and mode flags):
 
 ````markdown
-Review one completed task for code that will be hard to read, verify, or
-change. Judge it for the next person who maintains this code without knowing
-how it was written. Bugs, behavior, and test coverage are out of scope.
-
-## Scope
+Review the code of one completed task for anything that will make it hard to
+read, verify, or change for the next person who maintains it. Bugs, behavior,
+and test coverage are out of scope.
 
 The change is the commits from the task's base to its current commit. Read
-every file it touches in full at the current commit; code in those files is in
-scope whether or not this task wrote it. Do not change files, commit, or
-launch agents.
+every file it touches in full. Code in those files is in scope whether or not
+this task wrote it. Do not change files, commit, or launch agents.
 
-## Repeats
+For each function, type, test helper, or block of logic in those files, say
+what it does, then search the repository for code that does the same job, by
+behavior and not only by name, in production code and tests. Report code that
+repeats it, and code that does the same job differently from it.
 
-Repeats are the most common problem in this code and the easiest to miss,
-because the other copy usually lives in a file the change does not touch. For
-each new function, type, test helper, or block of logic, state what it does,
-then search the repository for code that does the same job: by behavior and
-shape, not only by name, in production code, other packages, and tests.
-Similar existing code is a candidate repeat, not a precedent.
+Also look for:
 
-## Everything else
-
-Look as carefully for anything else that makes this code harder to read,
-verify, or change, for example:
-
-- code that does nothing: unused parameters or state, branches and checks
-  that cannot fire;
+- code that does nothing or exists only for tests;
 - a function or type doing several jobs, or switched between modes by a flag;
-- one rule or fact decided or stored in several places;
-- code in the wrong layer, or visible more widely than its users need;
+- types, members, or files that are more visible than their users need or sit
+  in the wrong place;
+- one rule or fact held in several places;
 - names and values that do not say what they mean;
-- tests that are hard to read or change: repeated setup, copied production
-  logic.
+- tests whose checks cannot fail or whose failures mislead.
 
-## Report
-
-List every problem with `file:line` for each place involved, what is wrong,
-and a better shape. Do not omit problems as minor; someone else decides what
-to fix. If you see a reason to keep the code as it is, give it with the
-finding. Verify each claim against the code; leave out pure taste. Order by
-harm.
+List every problem with `file:line` for each place involved, what is wrong, and
+what to change. Do not leave out problems as minor; someone else decides what
+to fix. If there is a reason to keep the code as it is, give it. Verify each
+claim against the code; leave out pure taste. Order by harm.
 
 End with the files you read in full, what you searched for, and what you did
 not get to.
