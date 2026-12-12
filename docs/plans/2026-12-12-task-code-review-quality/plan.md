@@ -76,6 +76,12 @@ list; each prompt links the role file its agent needs. Independent of 2.2.
   conclusions, places to check, or suspected problems."
 - "Accepting work and findings": "when a finding contradicts what you know"
   becomes "when what you are told contradicts what you know".
+- "Writing for someone without your context", the paragraph "To an agent":
+  replaced with "To an agent: brief it as [Assigning work](#assigning-work)
+  says."
+
+`claude/SKILL.md` and `codex/SKILL.md`: the sentence "Give each agent the exact
+checkout, relevant contract, task, and file boundaries." removed.
 
 `references/review.md`, "Assignment": whole section replaced: "Brief each
 reviewer as [coordinator.md](coordinator.md#assigning-work) says, with any
@@ -91,7 +97,8 @@ Prompts, a first line linking the role file and nothing else changed:
 
 Checks with `grep`: `coordinator.md` and `review.md` no longer list role files
 to give; each of the eight prompts links its role file; `review-task-code`
-does not link `reviewer.md`.
+does not link `reviewer.md`; no text under `skills/flow` other than
+"Assigning work" says what to give an agent.
 
 ### Task 2.2: the review process
 
