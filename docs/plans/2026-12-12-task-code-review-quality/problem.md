@@ -138,11 +138,24 @@ Excluded: the other reviewers' prompts.
   ideas: the reviewer skips files it judges trivial; one reviewer cannot cover
   a large task; repeats inside tests and copies under other names need a
   different search; mechanical clone detection.
-- How to measure: which tasks to hold out from prompt design, who verifies
-  their reference findings, how many runs.
+- How many runs per variant are enough to tell variants apart.
+
+## 7a. Measurement
+
+T03, T04 and T05 are used to design the prompt. Variants are compared on held-out
+tasks the prompt is not tuned on: upmusic S13b4 T01 `a2ddc18b..131b1dcb` and
+T02 `fdb0e9c8..c1e03255`, libra R2d T9 `89620baa..d57d889b` and T10
+`fb183cb3..c2ad0ce8`.
+
+The reference list of each held-out task comes from two independent audits,
+merged and checked item by item against the code by a separate agent. Findings
+of later runs that are not in the reference are checked the same way and, when
+they hold, added to it; variants are compared on the grown reference. Audits
+and references are in [experiment/holdout/](experiment/holdout/).
 
 ## 8. Agreement
 
 Decided by the user, 2026-12-12: the coordinator accepts by meaning in the
 whole flow; the task code reviewer does not get `reviewer.md`; no high-effort
-runs; variant D is the base, not the solution. Document confirmed by the user, 2026-12-12.
+runs; variant D is the base, not the solution; the held-out tasks and the way their
+reference is built (§7a). Document confirmed by the user, 2026-12-12.
