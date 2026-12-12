@@ -1,0 +1,4 @@
+profile: undecided
+phase: analysis
+status: paused
+next: agree problem.md (desired result, scope, whether proofreading is in this flow), then choose the profile
