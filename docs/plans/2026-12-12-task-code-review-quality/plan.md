@@ -52,8 +52,10 @@ discussion. Therefore:
 - no rule written to prevent one specific past miss;
 - every sentence states a task, a rule, or a fact; no filler; each text as
   short as a reader without context can still follow;
-- each rule in `references/` lives in one file; other files link to it instead
-  of restating it. A prompt stands alone and may repeat what its agent needs;
+- a document for one use holds everything that use needs and does not send
+  the reader to documents of other uses. A rule shared by several uses may be
+  repeated in their documents; within one use each rule is written once. A
+  prompt stands alone and may repeat what its agent needs;
 - after writing each text, read it as its reader would, an agent with only the
   prompt and brief or a coordinator with only the flow files, and answer in the
   report: "Without the context of this discussion, would I understand what I
@@ -144,7 +146,7 @@ not get to.
 #### review-correction.md (new)
 
 ````markdown
-Review a correction made after a review of one task's code. Check that the
+Review a correction made after a code review. Check that the
 findings are resolved, that nothing new is wrong, and that behavior is
 unchanged.
 
@@ -207,49 +209,101 @@ End with the files you read in full, what you searched for, and what you did
 not get to.
 ````
 
+#### task-code-review.md (new, in `references/`)
+
+````markdown
+# Task code review
+
+The goal: what makes a task's code hard to read, verify, or change is found and
+fixed while the task is fresh, without spending the user's time on details and
+without loops.
+
+When the user chose a task code reviewer, a fresh reviewer runs
+`review-task-code` on each completed task, and on the bug fix in a `bugfix`,
+before you accept it. The reviewer marks each finding new, when the task added
+or changed one of its places, or older.
+
+Fix a new finding when the code becomes simpler to read or change. Bring the
+user the findings that need a decision about direction.
+
+The task's developer corrects the accepted findings with the task's own prompt;
+if it is no longer available, a fresh developer does. Give each finding an ID,
+its places, and the required outcome. A fresh reviewer then runs
+`review-correction`. One correction runs without the user; bring what its
+review leaves to the user.
+
+Do not weigh older findings. Write one item with `Type: research` in
+`docs/backlog/` listing them with their places and naming the task and the
+review. Record them even though the backlog skill does not otherwise record
+unrequested improvements.
+````
+
+#### change-code-review.md (new, in `references/`)
+
+````markdown
+# Code review of the whole change
+
+The goal: what makes the change's code hard to read, verify, or change is found
+and fixed before delivery, without spending the user's time on details and
+without loops.
+
+When no task code review ran on the change, a separate reviewer runs
+`review-change-code` once, in the first round of the whole-change review.
+Divide it by subsystem when the change is too large for one reviewer, and name
+each reviewer's part. The reviewer marks each finding new, when the change
+added or changed one of its places, or older.
+
+Fix a new finding when the code becomes simpler to read or change. Bring the
+user the findings that need a decision about direction.
+
+A fixer corrects the accepted findings with `fix`. Give each finding an ID, its
+places, and the required outcome. A fresh reviewer then runs
+`review-correction`. One correction runs without the user; bring what its
+review leaves to the user.
+
+Do not weigh older findings. Write one item with `Type: research` in
+`docs/backlog/` listing them with their places and naming the review. Record
+them even though the backlog skill does not otherwise record unrequested
+improvements.
+````
+
 #### Task 2.2 changes by file
 
 `references/review.md`:
 
 - "Independent review", first paragraph: replace "When no task code reviewer
   ran, also give the code-quality reviewer `review-task-code`." with: "When no
-  task code review ran on the change, a separate reviewer runs
-  `review-change-code` once, in the first round; divide it by subsystem when
-  the change is too large for one reviewer."
-- "Task code review", replaced:
+  task code review ran on the change, also run the code review of the whole
+  change as [change-code-review.md](change-code-review.md) says."
+- Section "Task code review" removed.
 
-  "The goal: what makes a task's code hard to read, verify, or change is found
-  and fixed while the task is fresh, without spending the user's time on
-  details and without loops.
+`claude/SKILL.md` and `codex/SKILL.md`: "Read the [review guide](...) before
+assigning a reviewer." becomes "Before assigning a reviewer, read the guide for
+that review: [review.md](references/review.md) for the whole-change and
+document reviews, [task-code-review.md](references/task-code-review.md) for the
+task code review."
 
-  When the user chose a task code reviewer, a fresh reviewer runs
-  `review-task-code` on each completed task, and on the bug fix in a `bugfix`,
-  before you accept it. Weigh the findings it marks new under
-  [Findings](#findings); fix one when the code becomes simpler to read or
-  change.
+`references/coordinator.md`:
 
-  The task's developer corrects the accepted findings with the task's own
-  prompt; if it is no longer available, a fresh developer does. Give each
-  finding an ID. A fresh reviewer then runs `review-correction`. One
-  correction runs without the user; bring what its review leaves to the user."
-- New section "Findings on older code", after "Task code review": "Findings
-  that `review-task-code` or `review-change-code` marks older are not weighed.
-  For each review, write one item with `Type: research` in `docs/backlog/`
-  listing them with their places and naming the review. Record them even
-  though the backlog skill does not otherwise record unrequested improvements."
-- "Findings", last paragraph: "After a fix" becomes "After a fix of
-  whole-change review findings".
+- "Accepting work and findings": "Weigh review findings as described in
+  [review.md](review.md#findings)." becomes "Weigh review findings as the guide
+  for that review says."
+- "Choosing a model": the link for the task code reviewer goes to
+  [task-code-review.md](task-code-review.md).
 
-`references/phases.md`, "Detailed prompts" table:
+`references/phases.md`:
 
-- `review-task-code` row: "after each task, and after the bug fix in a
-  `bugfix`, when the user chose a task code reviewer".
-- New Implementation row: `review-correction` after a correction of task code
-  review findings, reviewer.
-- New Whole-change review row: `review-change-code` when no task code review
-  ran on the change, reviewer.
-- Row "Correct findings | `fix`": the first cell becomes "Correct whole-change
-  review findings".
+- "Detailed prompts" table:
+  - `review-task-code` row: "after each task, and after the bug fix in a
+    `bugfix`, when the user chose a task code reviewer".
+  - New Implementation row: `review-correction` after a correction of task code
+    review or whole-change code review findings, reviewer.
+  - New Whole-change review row: `review-change-code` when no task code review
+    ran on the change, reviewer.
+  - Row "Correct findings | `fix`": the first cell becomes "Correct whole-change
+    review findings".
+- "Implementation": the link for the task code reviewer goes to
+  [task-code-review.md](task-code-review.md).
 
 `references/execution.md`, "Plan directory" commit points: add "a backlog item
 for older review findings, with the task or review it came from".
@@ -268,7 +322,9 @@ Checks with `grep`:
 
 - `review-task-code` is no longer given to the code-quality reviewer;
 - `review-correction` and `review-change-code` do not link `reviewer.md`;
-- every prompt named in `review.md` has a row in the `phases.md` table;
+- every prompt named in `review.md`, `task-code-review.md`, or
+  `change-code-review.md` has a row in the `phases.md` table;
+- `task-code-review.md` and `change-code-review.md` do not link `review.md`;
 - no rule ties `fix` to task code review findings;
 - no prompt or rule text refers to this plan, the experiment, prompt variants,
   or the projects and tasks it used.

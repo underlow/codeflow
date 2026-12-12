@@ -150,7 +150,11 @@ where they do not say what to do, the coordinator asks the user.
 - One correction round runs without the user; what remains goes to the user.
 - When no task code review ran on the change, a separate reviewer with its own
   prompt reviews the code of the whole change, once. The code-quality reviewer
-  no longer gets `review-task-code`.
+  no longer gets `review-task-code`. A fixer corrects its accepted new findings
+  with `fix`, and the correction is checked and limited as for a task.
+- Each of these two reviews has its own guide for the coordinator, read only
+  when that review runs; neither sends the coordinator to the whole-change
+  review guide.
 
 These do not solve the problem. Finding the rest stays in scope.
 
@@ -195,4 +199,8 @@ say what to do. Details decided along the way: a backlog item is a research
 item listing the older findings with their places and the review they came
 from. Decided by the user, 2026-12-12, after the plan review: the brief rule
 above, with each prompt linking its role file, which extends the scope to eight
-existing prompts. Document confirmed by the user, 2026-12-12.
+existing prompts. Decided by the user, 2026-12-12, after the task code review of task 2.2: each
+review has its own guide for the coordinator; the whole-change code review is
+corrected by a fixer with `fix` and checked with the correction review; a
+document for one use may repeat a rule shared with other uses. Document
+confirmed by the user, 2026-12-12.
