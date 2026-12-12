@@ -97,7 +97,7 @@ Ask the planner to return the proposed plan for discussion. If it needs a
 decision, resolve the question with the user as appropriate, update the
 upstream document, and have the planner continue from it. Follow the document
 agreement rules above. Have the planner write the confirmed plan and any task
-files. You own the state and commits. Use a separate reviewer when review is
+files. You own the state and commit the planning documents. Use a separate reviewer when review is
 due, assess the findings yourself, and return accepted corrections to the same
 planner. On resume, if that agent is unavailable, give a fresh planner the
 current documents and remaining corrections.
