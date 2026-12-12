@@ -1,7 +1,7 @@
 profile: feature
 phase: planning
 status: paused
-next: revise plan.md section 2 from findings.md, review the plan, then implement on top of ba11aba
+next: discuss with the user the whole review process (task review, correction review, whole-change review) from findings.md before revising plan.md section 2
 planner: claude opus low
 developer: claude opus medium
 reviewer: codex astra medium
