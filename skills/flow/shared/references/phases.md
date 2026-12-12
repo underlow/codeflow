@@ -46,7 +46,7 @@ executors are new agents, native or Codex as described in
 | Whole-change review | `review-change-code` when no task code review ran on the change | reviewer |
 | Correct whole-change review findings | `fix` | fixer |
 
-Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change`. Assign reviewers as described in [review.md](review.md).
+Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change`.
 
 ## Analysis
 
@@ -115,9 +115,8 @@ plan together, then continue as described in
 ## Implementation
 
 Give each task to its own developer with the committed contract and plan, the
-exact task, and the checkout. When the user chose a task code reviewer, run
-it on each completed task before accepting the task, as described in
-[task-code-review.md](task-code-review.md). If the work requires changing the contract or
+exact task, and the checkout. When the user chose a task code reviewer, follow
+[task-code-review.md](task-code-review.md) before accepting the task. If the work requires changing the contract or
 plan, keep valid work, agree the changes with the user, and commit the revision
 before more implementation.
 
