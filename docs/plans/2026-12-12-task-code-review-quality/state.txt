@@ -1,4 +1,8 @@
 profile: feature
-phase: implementation
+phase: planning
 status: paused
-next: apply plan.md section 2
+next: revise plan.md section 2 from findings.md, review the plan, then implement on top of ba11aba
+planner: claude opus low
+developer: claude opus medium
+reviewer: codex astra medium
+code-reviewer: codex astra medium
