@@ -26,8 +26,8 @@ Seen in the 12 experiment runs, per missed item:
 From problem.md §5, first list. Commit `ba11aba` did these: `review-task-code.md`
 replaced, the task code reviewer without `reviewer.md`, acceptance by meaning,
 a review that did not read touched files sent back, a brief without the
-coordinator's conclusions. This plan adds only the words "or a developer's
-report" to `coordinator.md`.
+coordinator's conclusions. This plan replaces the last two with the brief rule
+in `coordinator.md` below and widens the condition for opening the code.
 
 From problem.md §5, "The review process around it". One task: the files below
 describe one process and cannot be checked separately.
@@ -170,15 +170,9 @@ not get to.
   task code review ran on the change, a separate reviewer runs
   `review-change-code` once, in the first round; divide it by subsystem when
   the change is too large for one reviewer."
-- "Assignment", new paragraph after the first: "Reviewers running
-  `review-task-code`, `review-correction`, or `review-change-code` get no
-  reviewer.md. Give them the checkout, the base and current commits, the task
-  or, for a whole change, the contract, links to the agreed documents and
-  project rules, and whether running checks is safe. For `review-correction`,
-  the base is the commit before the correction; also give the findings sent
-  for correction. Do not add your conclusions, places to check, or suspected
-  problems. Send back a review that does not say it read every file it had to
-  read."
+- "Assignment", whole section replaced: "Brief each reviewer as
+  [coordinator.md](coordinator.md#assigning-work) says, with any selected
+  aspect file."
 - "Task code review", replaced:
 
   "The goal: what makes a task's code hard to read, verify, or change is found
@@ -188,16 +182,13 @@ not get to.
   When the user chose a task code reviewer, a fresh reviewer runs
   `review-task-code` on each completed task, and on the bug fix in a `bugfix`,
   before you accept it. Weigh the findings it marks new under
-  [Findings](#findings). Fix a finding when the code becomes simpler to read or
-  change. Copies that would diverge, or that could only be merged with a mode
-  flag or across different owners, are often better left alone. A general rule
-  alone, such as a file size limit, is no reason to fix or to keep a finding.
+  [Findings](#findings); fix one when the code becomes simpler to read or
+  change.
 
   The task's developer corrects the accepted findings with the task's own
   prompt; if it is no longer available, a fresh developer does. Give each
-  finding an ID. A fresh
-  reviewer then runs `review-correction`. One correction runs without the user;
-  bring what its review leaves to the user."
+  finding an ID. A fresh reviewer then runs `review-correction`. One
+  correction runs without the user; bring what its review leaves to the user."
 - New section "Findings on older code", after "Task code review": "Findings
   that `review-task-code` or `review-change-code` marks older are not weighed.
   For each review, write one item with `Type: research` in `docs/backlog/`
@@ -208,10 +199,15 @@ not get to.
 
 `references/coordinator.md`:
 
-- "Assigning work": after "[reviewer.md](reviewer.md) for reviewers", add
-  "except as [review.md](review.md#assignment) says".
-- "Accepting work and findings": "when a finding contradicts" becomes "when a
-  finding or a developer's report contradicts".
+- "Assigning work": the list of what each agent gets is replaced with: "Give
+  each agent its prompt from [phases.md](phases.md#detailed-prompts) and a
+  brief: the checkout, what to work on (the task, the commits or document
+  under review, the findings sent for correction), facts about the checkout it
+  cannot see (unrelated user changes, whether running checks is safe), and
+  links to the agreed documents and project rules. Add nothing of your own: no
+  conclusions, places to check, suspected problems, or history."
+- "Accepting work and findings": "when a finding contradicts what you know"
+  becomes "when what you are told contradicts what you know".
 
 `references/phases.md`, "Detailed prompts" table:
 
@@ -227,8 +223,15 @@ not get to.
 `references/execution.md`, "Plan directory" commit points: add "a backlog item
 for older review findings, with the task or review it came from".
 
-Unchanged: `developer.md`, `fix.md`, `fix-bug.md`, `implement.md`,
-`review-change.md`, `aspects/*`, `review-simplification.md`.
+Prompts, a first line linking the role file and nothing else changed:
+
+- `implement.md`, `fix.md`, `fix-bug.md`: "Follow
+  [developer.md](../references/developer.md)."
+- `review-change.md`, `review-plan.md`, `review-problem.md`,
+  `review-specification.md`, `review-simplification.md`: "Follow
+  [reviewer.md](../references/reviewer.md)."
+
+Unchanged: `developer.md`, `reviewer.md`, `aspects/*`.
 
 ### Verification
 
@@ -241,6 +244,10 @@ would not know to ask the user.
 Checks with `grep`:
 
 - `review-task-code` is no longer given to the code-quality reviewer;
+- `coordinator.md` and `review.md` no longer list role files to give;
+- each of the eight prompts above links its role file, and
+  `review-task-code`, `review-correction`, and `review-change-code` do not
+  link `reviewer.md`;
 - every prompt named in `review.md` has a row in the `phases.md` table;
 - no rule ties `fix` to task code review findings;
 - no prompt or rule text refers to this plan, the experiment, prompt variants,

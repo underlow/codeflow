@@ -128,9 +128,9 @@ First changes, already supported by the experiment:
   with the feature's decisions, which go to the user. It opens code only when a
   finding or a developer's report contradicts what it knows and the decision
   depends on it. A developer may dispute a finding with evidence;
-- the coordinator returns a review that says it did not read touched files;
-- the coordinator's brief holds the checkout, commits, task, and links to
-  agreed documents and project rules, not its own conclusions.
+- the coordinator's brief to every agent holds the checkout, what to work on,
+  and links to agreed documents and project rules, nothing of its own. A
+  prompt links to the role file its agent needs.
 
 The review process around it. The rules state the goal and a few principles;
 where they do not say what to do, the coordinator asks the user.
@@ -150,12 +150,11 @@ where they do not say what to do, the coordinator asks the user.
 - When no task code review ran on the change, a separate reviewer with its own
   prompt reviews the code of the whole change, once. The code-quality reviewer
   no longer gets `review-task-code`.
-- The task, correction, and whole-change code reviewers get no `reviewer.md`.
 
 These do not solve the problem. Finding the rest stays in scope.
 
 Excluded: other changes to the existing whole-change, simplification, and
-document review prompts.
+document review prompts, except a link to the role file.
 
 ## 7. Open questions
 
@@ -193,4 +192,6 @@ the whole review process (findings.md): the review process in §5, written as a
 goal and principles, with the coordinator asking the user where they do not
 say what to do. Details decided along the way: a backlog item is a research
 item listing the older findings with their places and the review they came
-from. Document confirmed by the user, 2026-12-12.
+from. Decided by the user, 2026-12-12, after the plan review: the brief rule
+above, with each prompt linking its role file, which extends the scope to eight
+existing prompts. Document confirmed by the user, 2026-12-12.
