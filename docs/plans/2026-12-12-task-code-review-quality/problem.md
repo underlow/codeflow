@@ -69,8 +69,8 @@ project rules), no `reviewer.md`, two runs each. Items of the audit found:
 | T05 (25) | 4 | 5, 10 | 9, 10 |
 
 Runs took 4–9 tool calls and under a minute, the same as before, so the gain
-comes from the prompt, not depth. Drafts: `/tmp/rtc/exp/review-task-code-C.md`
-and `-D.md` (D is C with the general list).
+comes from the prompt, not depth. Draft C was `/tmp/rtc/exp/review-task-code-C.md`
+(not kept); D, which is C with the general list, is in plan.md.
 
 Still missed by every run:
 
