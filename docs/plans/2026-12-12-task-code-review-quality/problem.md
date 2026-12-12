@@ -128,9 +128,10 @@ First changes, already supported by the experiment:
   with the feature's decisions, which go to the user. It opens code only when a
   finding or a developer's report contradicts what it knows and the decision
   depends on it. A developer may dispute a finding with evidence;
-- the coordinator's brief to every agent holds the checkout, what to work on,
-  and links to agreed documents and project rules, nothing of its own. A
-  prompt links to the role file its agent needs.
+- the coordinator gives every agent what its work needs: the checkout, what to
+  work on, and links to agreed documents and project rules; nothing its work
+  does not need, including the coordinator's own conclusions. A prompt links
+  to the role file its agent needs.
 
 The review process around it. The rules state the goal and a few principles;
 where they do not say what to do, the coordinator asks the user.

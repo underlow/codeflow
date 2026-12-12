@@ -68,12 +68,13 @@ list; each prompt links the role file its agent needs. Independent of 2.2.
 `references/coordinator.md`:
 
 - "Assigning work": the list of what each agent gets is replaced with: "Give
-  each agent its prompt from [phases.md](phases.md#detailed-prompts) and a
-  brief: the checkout, what to work on (the task, the commits or document
-  under review, the findings sent for correction), facts about the checkout it
-  cannot see (unrelated user changes, whether running checks is safe), and
-  links to the agreed documents and project rules. Add nothing of your own: no
-  conclusions, places to check, or suspected problems."
+  each agent its prompt from [phases.md](phases.md#detailed-prompts) and what
+  its work needs: the checkout, what to work on (the task, the commits or
+  document under review, the findings sent for correction), facts about the
+  checkout it cannot see (unrelated user changes, whether running checks is
+  safe), and links to the agreed documents and project rules. Give it nothing
+  its work does not need, including your own conclusions, places to check, or
+  suspected problems."
 - "Accepting work and findings": "when a finding contradicts what you know"
   becomes "when what you are told contradicts what you know".
 - "Writing for someone without your context", the paragraph "To an agent":
@@ -97,8 +98,7 @@ Prompts, a first line linking the role file and nothing else changed:
 
 Checks with `grep`: `coordinator.md` and `review.md` no longer list role files
 to give; each of the eight prompts links its role file; `review-task-code`
-does not link `reviewer.md`; no text under `skills/flow` other than
-"Assigning work" says what to give an agent.
+does not link `reviewer.md`.
 
 ### Task 2.2: the review process
 
@@ -261,8 +261,8 @@ Unchanged: `developer.md`, `reviewer.md`, `aspects/*`.
 A fresh reviewer with only the flow files walks `feature`, `small`, and
 `bugfix`, each with and without a task code reviewer chosen. For each step it
 names the governing sentence and reports a step two rules contradict, an agent
-missing an input, or a step no goal or principle settles where the coordinator
-would not know to ask the user.
+missing an input or given something its work does not need, or a step no goal
+or principle settles where the coordinator would not know to ask the user.
 
 Checks with `grep`:
 
