@@ -4,10 +4,7 @@ Inspect the diff before proposing the review plan to the user. For `feature`,
 assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
 `small` and `bugfix`, one reviewer may cover both when the scope is manageable. When no task code
-reviewer ran, also give the code-quality reviewer `review-task-code`. Tell the
-reviewer that this prompt then covers the whole change, not one task, and that
-its report format, including the closing list of files read, replaces the one
-in reviewer.md.
+reviewer ran, also give the code-quality reviewer `review-task-code`.
 
 Assign `aspects/test-quality` to the behavior reviewer for a few focused checks.
 Use a separate test reviewer when assessing coverage is substantial, for example
@@ -24,9 +21,8 @@ Wait for agreement on the plan before launching reviewers.
 
 ## Assignment
 
-Give each reviewer except the task code reviewer [reviewer.md](reviewer.md),
-its detailed prompt from [phases.md](phases.md#detailed-prompts), any selected
-aspect file, and:
+Give each reviewer [reviewer.md](reviewer.md), its detailed prompt from
+[phases.md](phases.md#detailed-prompts), any selected aspect file, and:
 
 - for code: the checkout, base and current commits, unrelated user changes to
   exclude, the contract, the focus, earlier findings with their corrections,
@@ -39,30 +35,21 @@ Do not send the planning conversation.
 ## Task code review
 
 When the user chose a task code reviewer, a fresh reviewer runs
-`review-task-code` on each completed task before you accept it. It does not
-get reviewer.md. Give it only the checkout, the task's base and current
-commits, the task, and links to the agreed documents and project rules. Do not
-add your own conclusions, places to check, suspected problems, or lists of what
-not to report; the reviewer decides where to look.
+`review-task-code` on each completed task before you accept it. Give it the
+checkout, the task's base and current commits, and the task, without your own
+list of places to check or suspected problems; the reviewer decides where to
+look.
 
-The report ends with the files the reviewer read in full and what it did not
-get to. If it did not read every file the task touched in full, send the review
-back or run a fresh reviewer before you weigh it.
-
-The reviewer reports everything; you decide what to fix. Weigh each finding by
-its meaning, as described in
-[coordinator.md](coordinator.md#accepting-work-and-findings); open the code
-only when a finding contradicts what you know and your decision depends on it.
-Fix it when the code becomes simpler to read or change. Copies that would
+The reviewer reports everything; you weigh each finding on the merits of this
+code. Fix it when the code becomes simpler to read or change. Copies that would
 diverge, or that could only be merged with a mode flag or across different
 owners, are often better left alone. A general rule alone is no reason to fix
 or to keep a finding, including a file size limit or code that existed before
 the task. Bring the findings that need a judgment about direction to the user.
 
 Send accepted findings to the same developer when it is still available,
-otherwise to a fresh one with the task and the findings. The developer changes
-only the accepted findings and may reject one with evidence. A fresh reviewer
-then runs `review-task-code` on the correction's commits: the files it touched in
+otherwise to a fresh one with the task and the findings. A fresh reviewer then
+runs `review-task-code` on the correction's commits: the files it touched in
 full, and whether anything became worse than before. It is not a check against
 the list of requested changes. If a second round still leaves problems, ask the
 user.

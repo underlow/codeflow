@@ -50,8 +50,7 @@ launches.
 For planning, follow [the phase guide](phases.md#planning). Give each agent:
 
 - its role file: [developer.md](developer.md) for developers and fixers,
-  [reviewer.md](reviewer.md) for reviewers except the task code reviewer, whose
-  prompt is complete without it;
+  [reviewer.md](reviewer.md) for reviewers;
 - its prompt from [phases.md](phases.md#detailed-prompts);
 - the checkout, the assignment, and the exact files or sections that define
   its scope, expected behavior, and binding decisions.
@@ -61,15 +60,10 @@ developer after a plan revision.
 
 ## Accepting work and findings
 
-Accept work by its meaning. Check that the result does what the task asks
-within the plan, that the agent's report is complete, and that its findings
-agree with the feature's agreed decisions; decide which findings go to the
-user. Do not reread the code to redo the agent's work. Open it yourself only
-when a finding or report contradicts what you know and your decision depends
-on it. Settle anything the evidence leaves open before dependent work starts.
-Weigh review findings as described in [review.md](review.md#findings). A
-developer may reject a finding with evidence; weigh that evidence the same
-way.
+Do not trust an agent's report. Check the work yourself against the task, its
+requirements, and its design; the report only tells you where to look. Settle
+anything the evidence leaves open before dependent work starts. Weigh review
+findings as described in [review.md](review.md#findings).
 
 If a fix fails, give the next developer the failed attempt and why it failed,
 and ask it to reconsider the cause. If the second attempt also fails, stop and
