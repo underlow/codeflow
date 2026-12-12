@@ -60,10 +60,12 @@ developer after a plan revision.
 
 ## Accepting work and findings
 
-Do not trust an agent's report. Check the work yourself against the task, its
-requirements, and its design; the report only tells you where to look. Settle
-anything the evidence leaves open before dependent work starts. Weigh review
-findings as described in [review.md](review.md#findings).
+Accept work by its meaning: does the result do what the task asks within the
+plan, is the report complete, do findings agree with the feature's decisions,
+and which findings go to the user. Open the code yourself only when a finding
+contradicts what you know and your decision depends on it. Settle anything the
+evidence leaves open before dependent work starts. Weigh review findings as
+described in [review.md](review.md#findings).
 
 If a fix fails, give the next developer the failed attempt and why it failed,
 and ask it to reconsider the cause. If the second attempt also fails, stop and

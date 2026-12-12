@@ -36,9 +36,10 @@ Do not send the planning conversation.
 
 When the user chose a task code reviewer, a fresh reviewer runs
 `review-task-code` on each completed task before you accept it. Give it the
-checkout, the task's base and current commits, and the task, without your own
-list of places to check or suspected problems; the reviewer decides where to
-look.
+checkout, the task's base and current commits, the task, and links to the
+agreed documents and project rules, without reviewer.md or your own
+conclusions, places to check, or suspected problems; the reviewer decides where
+to look. Send back a review that says it did not read files the task touched.
 
 The reviewer reports everything; you weigh each finding on the merits of this
 code. Fix it when the code becomes simpler to read or change. Copies that would
