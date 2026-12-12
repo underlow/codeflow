@@ -1,3 +1,5 @@
+Follow [developer.md](../references/developer.md).
+
 Correct the review findings or failed checks you were given. Take expected
 behavior from the assigned scope, the agreed requirements, and the acceptance
 examples. For ineffective tests, restore missing coverage or remove redundancy

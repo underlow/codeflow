@@ -1,3 +1,5 @@
+Follow [reviewer.md](../references/reviewer.md).
+
 Review `specification.md`. When asked to review only the agreed behavior, apply
 the behavior part below; otherwise apply both.
 

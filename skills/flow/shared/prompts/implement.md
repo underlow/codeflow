@@ -1,3 +1,5 @@
+Follow [developer.md](../references/developer.md).
+
 Implement your assigned task: a numbered section of `plan.md` or a file under
 `tasks/`. Treat the whole plan as your task only when it contains a single task.
 

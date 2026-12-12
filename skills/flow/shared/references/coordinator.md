@@ -38,32 +38,33 @@ To the user: start with what they do, what they see, and what goes wrong.
 Describe each option by what changes for them and what it costs. Say who found
 a problem and how it was checked only if that matters for the decision.
 
-To an agent: state the problem, the work, how to tell it is done, the decisions
-and constraints that apply (or the exact sections that record them), and which
-choices are left to the agent.
+To an agent: brief it as [Assigning work](#assigning-work) says.
 
 Give useful progress updates, but do not announce state writes or routine agent
 launches.
 
 ## Assigning work
 
-For planning, follow [the phase guide](phases.md#planning). Give each agent:
-
-- its role file: [developer.md](developer.md) for developers and fixers,
-  [reviewer.md](reviewer.md) for reviewers;
-- its prompt from [phases.md](phases.md#detailed-prompts);
-- the checkout, the assignment, and the exact files or sections that define
-  its scope, expected behavior, and binding decisions.
+For planning, follow [the phase guide](phases.md#planning). Give each agent
+its prompt from [phases.md](phases.md#detailed-prompts) and what its work
+needs: the checkout, what to work on (the task, the commits or document under
+review, the findings sent for correction), facts about the checkout it cannot
+see (unrelated user changes, whether running checks is safe), and links to the
+agreed documents and project rules. Give it nothing its work does not need,
+including your own conclusions, places to check, or suspected problems. The
+prompt links the role file its agent needs; do not give role files yourself.
 
 One developer per planned task, even when tasks share `plan.md`; a new
 developer after a plan revision.
 
 ## Accepting work and findings
 
-Do not trust an agent's report. Check the work yourself against the task, its
-requirements, and its design; the report only tells you where to look. Settle
+Accept work by its meaning: does the result do what the task asks within the
+plan, is the report complete, do findings agree with the feature's decisions,
+and which findings go to the user. Open the code yourself only when what you
+are told contradicts what you know and your decision depends on it. Settle
 anything the evidence leaves open before dependent work starts. Weigh review
-findings as described in [review.md](review.md#findings).
+findings as the guide for that review says.
 
 If a fix fails, give the next developer the failed attempt and why it failed,
 and ask it to reconsider the cause. If the second attempt also fails, stop and
@@ -87,7 +88,7 @@ branches only there or when asked.
 
 Do not recommend or reason about models. Ask for four roles: planner,
 developer (also fixers), reviewer, and the optional task code reviewer
-described in [review.md](review.md#task-code-review). Show the presets from
+described in [task-code-review.md](task-code-review.md). Show the presets from
 [models.md](models.md) that this platform can run as one numbered list, add
 `0` for not running the task code reviewer, and accept one number per role, in
 order: planner, developer, reviewer, task code reviewer.

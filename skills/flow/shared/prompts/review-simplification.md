@@ -1,3 +1,5 @@
+Follow [reviewer.md](../references/reviewer.md).
+
 Find complexity the original goal does not need. Your assignment says whether
 you review a specification before planning or the complete implementation.
 Look for only two things; leave tests, naming, style, and local code cleanup to

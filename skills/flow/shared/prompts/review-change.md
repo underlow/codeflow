@@ -1,3 +1,5 @@
+Follow [reviewer.md](../references/reviewer.md).
+
 Review the complete change for the focus described in the supplied aspect files;
 one reviewer may cover several aspects. Read surrounding callers and consumers,
 not only the diff.

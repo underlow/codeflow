@@ -1,0 +1,69 @@
+# Audit: upmusic T01 (a2ddc18b..131b1dcb), ground truth, run 2
+
+Paths are relative to `Packages/UpMusicData/` unless stated. S = `Sources/UpMusicData/`, T = `Tests/UpMusicDataTests/`. Line numbers are at 131b1dcb.
+
+1. S/ModelRead.swift:3-17 and :19-39. Category: duplicated code / one rule in two places. `ModelRead` and the new `ModelCommand` are the same wrapper (catch, let cancellation and refusals through, otherwise `errors.send`). They differ only in the pass-through list (ModelRead: `LyricsReadError`; ModelCommand: eight other types), and they are written in two styles (catch chain vs `switch`). Better: one wrapper with one refusal rule, used by both reads and commands. Harm: high.
+
+2. S/ModelRead.swift:30-38 (plus the new `internal import UpMusicDataStorage` at :1). Category: wrong owner / central knowledge. A generic wrapper lists every model's refusal type by name, and imports the storage package only to name `UserDataError`, `SmartRule.Problem` and `RestoreRefusal`. Each new refusal type has to be added here, or it is silently reported as a database failure. Better: refusals declare themselves (a marker protocol on the refusal enums), or the wrapper sends everything and refusals are thrown outside it. Harm: high.
+
+3. S/ModelRead.swift:32-33. Category: checks that cannot fail / dead cases. None of the wrapped calls throws `BackupRefusal` (`Backup.refuseDatabaseFile` runs outside `command.run`, Backup.swift:42), `RestoreRefusal` (only `RestoreCheck`/`RestoreStaging` throw it, and they are not wrapped), `UserDataError` (Ratings throws `.invalidRating` before the wrapper; storage throws it only in `PlaysStorage`, which is not wrapped), or `LibraryError`, `SchemaError`, `PlaylistError` or `SmartCollectionError` (storage never throws them; the models throw them around the wrapped calls). Better: keep only the types that a wrapped call can throw, or none (see 2). Harm: medium.
+
+4. Every touched command: Libraries.swift:33,44,57,73-77,87,98,106,116,124,133,153,159,169-172; Schemas.swift:53,57,67,72,81,84,93,97,107,111; PlaylistCommands.swift:16,17,29,36,39,49,51,53,56,68,73,82,87,92,99,108,121,127; PlaylistChanges.swift:12,14,65; SmartCollectionCommands.swift:132,142,149,156,161; Ratings.swift:44,47,55,58,71-75; FileWrites.swift:68; AppStateModel.swift:32; Backup.swift:51. Category: duplicated sequence / two strategies for one rule. About 50 hand-written `command.run { try await storage.X }` wrappers. Any new storage call that someone forgets to wrap goes unreported. SmartResults solves the same problem differently, with a storage decorator (SmartResults.swift:50-61). Better: one strategy. Either wrap the storage once at creation (the decorator SmartResults already uses), or keep per-call wrapping everywhere. Do not mix them. Harm: high.
+
+5. S/SmartResults.swift:27-33, 50-61. Category: state in two places / misleading names. The change builds two `SmartResultsHandling` values that differ only in their storage. The one named `handling` is the command one; the background one is named `background`, and the decorator is named `wrapped`. `SmartCommandStorage.read` wraps the whole read body (the reconciliation planning), not just the storage call. Better: one handling that takes the storage per path, or names that say command vs background. Wrap only the storage access. Harm: medium.
+
+6. S/Libraries.swift:50, :139; S/Ratings.swift:64; S/Schemas.swift:47. Category: inconsistency with siblings / reaching into another object's field. These build a new `ModelRead(errors: command.errors)` on every call. Every other model stores `ModelRead` once as a property (FilesRootSummaries.swift:14, LibrarySummaries.swift:15, MusicSearch.swift:16, PlaybackTracks.swift:18, Problems.swift:11, TrackInformation.swift:19, …). Schemas uses `errors`, while Libraries and Ratings use `command.errors`. Better: a stored `read: ModelRead` beside `command` (or one wrapper, see 1). Harm: medium.
+
+7. S/Schemas.swift:8, :11, :18, :22. Category: state in two places. Schemas now holds `errors` and also `command`, which holds the same `errors`. Better: keep one; `start` can use the wrapper's channel. Harm: low.
+
+8. S/Schemas.swift:53-54, 67-68, 81, 93, 107. Category: duplicated sequence (pre-existing, every site rewritten). "Read all schemas through the wrapper, pick `first { $0.id == schemaID }`, `compiledDefinition()`" is written five times. Better: a private `schema(_ id:)` helper that does the wrapped read. Harm: medium.
+
+9. S/Schemas.swift:58-59, 73-74, 85-86, 98-99, 112-113; :96 and :110. Category: duplicated sequence (pre-existing). `changes.send(.schemas(.schemaChanged(x)))` followed by `queue.wake(receiversOf:)` appears five times, and `schemaChanged(id) + fieldsChanged(id)` twice. Better: a private `announce(_ id:, rows:)`. Harm: low.
+
+10. S/Schemas.swift:53/67 vs :83/:96/:110. Category: misleading name (pre-existing). In the same file, `rows` means schema records in copy/rename and message rows in delete/addField/editField. Better: `stored`/`schemas` for the records. Harm: low.
+
+11. S/PlaylistCommands.swift:28-30, 38-40, 72-74, 91-93 vs S/PlaylistChanges.swift:63-69. Category: reimplementing an existing helper. rename, delete, remove and move each repeat "`CollectionsSaving.rows`, then `command.run { storage.write }`, then `saving.finish` else `throw PlaylistError.gone`". That is exactly what the private `save(_:_:)` in PlaylistChanges.swift does. The change made each copy two statements longer. Better: make `save` visible within the type and call it (add at :55-57 needs the result value and can stay). Harm: medium.
+
+12. S/PlaylistChanges.swift:63-69 vs S/SmartCollectionCommands.swift:140-146. Category: duplicated code (pre-existing, both edited the same way). The two `save` functions are identical apart from the thrown `gone` error. Better: one helper on `CollectionsSaving` that takes the gone error. Harm: medium.
+
+13. S/PlaylistCommands.swift:97-105 vs S/SmartCollectionCommands.swift:130-138. Category: duplicated code (pre-existing, both edited the same way). Both `insert`s do `NewCollection`, a wrapped `insertCollection`, `saving.finish` with the `.added` message, and `throw libraryNotFound`. They differ only in kind, rule and entries. Better: a shared insert on `CollectionsSaving` / a shared collections helper. Harm: medium.
+
+14. S/PlaylistCommands.swift:16 and S/PlaylistChanges.swift:12 vs S/SmartCollectionCommands.swift:155-158. Category: reimplementing an existing helper (pre-existing). `guard command.run({ storage.collections(library:) }) != nil else { throw LibraryError.libraryNotFound }` is written twice. SmartCollectionCommands already has `collections(of:missing:)` for this. Better: share the helper. Harm: low.
+
+15. S/PlaylistCommands.swift:107-110 vs S/SmartCollectionCommands.swift:148-153. Category: duplicated shape (pre-existing). `playlist(_:)` and `smart(_:)` both do "wrapped `collection(id:)` read, kind check, else gone". Better: one `collection(_ id:, kind:, gone:)`. Harm: low.
+
+16. S/Libraries.swift:98, :116, :153. Category: duplicated sequence (pre-existing, rewritten). `command.run({ storage.folderRoot(id: folderID) })` followed by `folderNotFound` appears three times. Better: a private `folder(_ id:)` that throws `folderNotFound`. Harm: low.
+
+17. S/Ratings.swift:40-50 vs :53-61. Category: duplicated code (partly pre-existing; the change added the same two-line mode read to both). setRating and setLove are the same flow: mode read, file-queue branch, `rows`, wrapped save, `finish`. Better: one private `write(kind:fileValue:tracks:save:)`. Harm: medium.
+
+18. S/Ratings.swift:46, :57, :70. Category: duplicated expression (pre-existing). `MessageQueue.rows(for: UserDataChanged())` is written three times. Better: one static rows value or helper. Harm: low.
+
+19. S/ModelRead.swift:22-28. Category: duplicated overloads / inconsistency. There are sync and async `run` overloads with the same body. One requires `Value: Sendable` and the other does not. The sync overload exists only for `Backup.copy` (Backup.swift:51). Better: one `failure(_:)` path (already shared), and the same constraints on both, or have Backup call `failure` directly. Harm: low.
+
+20. S/ModelRead.swift:19. Category: wrong file / naming. `ModelCommand` lives in `ModelRead.swift`, so the file name hides the second type. Better: `ModelCommand.swift`, or a merged wrapper (see 1). Harm: low.
+
+21. S/DataLayerAssembly.swift:33, 86-92; S/DataLayerWritingModels.swift:5, 55. Category: inconsistency. `errors:` sits in a different parameter position in each model initializer: Libraries/Collections/Ratings/Backup/AppState put it second, Schemas third, SmartResults third after `queue`, and FileWrites passes it inside `FileWritesInputs`. Better: one position for the session channel. Harm: low (partly pre-existing).
+
+22. S/Libraries.swift:169-172. Category: formatting/readability. After the call was wrapped in a closure, the `messages:` continuation stayed at the old column (63 spaces), so it no longer lines up with the call. Better: re-indent, or put the call on one line. Harm: low.
+
+23. S/PlaylistCommands.swift:53, :46-50. Category: dense nesting. `try Self.checkLimit(count: try await command.run { … }, adding:)` and the `if`-expression with a wrapped read plus `.map { $0 + 1 } ?? 0` pack a wrapped storage read into an argument. Better: bind the read to a local first, as the other sites do. Harm: low.
+
+24. T/CommandFailureTests.swift:8-50. Category: tests in the wrong suite / inconsistent placement. The per-model command-failure tests for Libraries, Schemas and Collections sit in a new cross-model suite. The ones for Ratings, Backup, SmartResults, AppState and FileWrites from the same task went into each model's own suite (RatingsTests, BackupTests, SmartResultsTests, AppStateModelTests, FileWritesTests). Better: put each in its model's suite (LibrariesMessageTests, SchemasTests, CollectionsPlaylistTests). Harm: medium.
+
+25. T/CommandFailureTests.swift:19. Category: misleading name. `refusalIsThrownAndNotSent` is a Libraries-only test (`addFolder`, `equalRoot`) with a model-neutral name, in a cross-model suite. Better: `librariesRefusalIsThrownAndNotSent`, placed in the Libraries suite. Harm: low.
+
+26. T/CommandFailureTests.swift:39-50. Category: copy-pasted setup. `setup` and `undo` are two identical `PlaylistModelSetup()` + `prepare { renameFailure }` + `expectCommandFailure` blocks that differ only in the command. Better: a parameterized test over the two commands, or a small local helper. Harm: low.
+
+27. T/RatingsTests.swift:184-195. Category: reimplementing an existing test helper / copy-paste. Three identical blocks of "`#expect(throws: LibraryDatabaseError)`, then message equals, then `reportedErrors == [.database]`". This is `expectCommandFailure` (T/ErrorStreamTestSupport.swift:24-32), added in the same change and used elsewhere. Better: three `expectCommandFailure(Rejected(), in: fixture.errors) { … }` calls. Harm: medium.
+
+28. T/AppStateModelTests.swift:39-43. Category: near-duplicate of the new helper. It hand-rolls the expect/message/stream sequence because the expected text is only known by `contains`. Better: let `expectCommandFailure` return the thrown error (or take a message predicate) and reuse it. Harm: low.
+
+29. T/ErrorStreamTestSupport.swift:15-17 vs ~20 inline copies (T/FileWritesFakes.swift:231, LoopSetup.swift:19, ModelReadTests.swift:7, LoudnessTests.swift:20, LibrarySummariesTests.swift:217, FilesRootSummariesTests.swift:92, ListenSendingFakes.swift:248, FileWritesMoveTests.swift:81, LyricsModelSupport.swift:144, LibraryCollections*Tests.swift:18/25, …) and the new T/CommandFailureTests.swift:53. Category: duplication / magic value. The new `testDatabaseErrors()` helper sits beside the same `URL(fileURLWithPath: "/test.sqlite")` literal used inline everywhere, including in the new test at CommandFailureTests:53. Better: use the helper (or a shared test URL constant) in the new code at least. Harm: low.
+
+30. T/ErrorStreamTestSupport.swift:19-22 vs T/LoudnessTests.swift:60-63, T/PlaysFakes.swift:180-181, T/DatabaseErrorsTests.swift:117-118. Category: duplicated helper / name clash. "Send a marker, then `errorsBefore` it" already exists in three places. The new free function `reportedErrors` has the same name as `LoudnessFixture.reportedErrors()` and the `reportedErrors` stream property in PlaysFakes, with different meanings. Its marker is an anonymous `CocoaError(.fileReadUnknown)`, while the siblings use named `Marker`/`EndOfErrors` types. Better: one shared helper with a named marker type, and the existing sites moved onto it, or at least a distinct name. Harm: low.
+
+31. T/CollectionsFakes.swift:26, :91-94. Category: inconsistent fake design / misleading placement. A write failure (`renameFailure`) is stored in `CollectionsReads` (the read answers), is set through `prepare`, and only `setName` honors it. The fake already has a write-outcome switch (`FakeWriteOutcome` + `answerWrites`, :21-23, :61). Other fakes inject storage failures with `failWrites(true)`/`fail(true)`/`queueFails`. Better: a `.failed(any Error)` case in `FakeWriteOutcome`, applied in `record`. Harm: medium.
+
+32. T/RatingsTests.swift:272-274 vs S/DataLayerWritingModels.swift:55-57. Category: duplicated wiring. The test copies the assembly's `Ratings` ↔ `FileWrites` closure wiring verbatim, so if the wiring changes, the test checks a stale copy. Better: a small factory used by both the assembly and the test (or `RatingsFixture` taking `queueFileValues`). Harm: low.
+
+33. T/ModeSwitchStorageTests.swift:14 (new) and :17, :25, :114, :121, :131, :210, :215 (pre-existing). Category: magic values. The user-data mode is asserted as raw `1`/`2`/`3` integers. Better: compare against `UserDataMode` raw values / named constants. Harm: low.

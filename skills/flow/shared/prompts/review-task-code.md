@@ -1,27 +1,31 @@
-Review the code for bad code only. Bugs, behavior, coverage, and plan
-conformance belong to other reviewers.
+Review the code of one completed task for anything that will make it hard to
+read, verify, or change for the next person who maintains it. Bugs, behavior,
+and test coverage are out of scope.
 
-Read in full every file the change touches, not only the diff, and code
-elsewhere that does similar work. Code that existed before the change is in
-scope in those files; being older or ported is no excuse. Before proposing a
-new helper, search for one that already exists.
+The change is the commits from the task's base to its current commit. Read
+every file it touches in full. Code in those files is in scope whether or not
+this task wrote it. Do not change files, commit, or launch agents.
 
-Look for anything that makes the code harder to read, verify, or change.
-Agent-written code often has: new code that repeats an existing helper or API,
-or tests copying production logic; a sequence repeated where the copies would
-have to change together; state, parameters, branches, or checks that do
-nothing; flags or special values that switch a function between modes; state
-kept in two places, dependencies held only to pass on, or logic in the wrong
-layer; visibility widened only for tests; machinery built for a single case;
-functions doing several jobs; magic values and misleading names; code reshaped
-only to fit a size limit.
+For each function, type, test helper, or block of logic in those files, say
+what it does, then search the repository for code that does the same job, by
+behavior and not only by name, in production code and tests. Report code that
+repeats it, and code that does the same job differently from it.
 
-## Report
+Also look for:
 
-Report every instance, with `file:line` for each occurrence of a repeat, what
-is wrong, and a concrete better shape. Do not drop findings as minor or
-acceptable; the coordinator decides what to fix. When you see a reason to keep
-the code as it is, such as copies that would diverge or a merge that needs a
-mode flag, give it with the finding. Rank by harm. Verify each claim against
-the code; leave out pure taste. This format and rule replace the general ones
-in reviewer.md.
+- code that does nothing or exists only for tests;
+- a function or type doing several jobs, or switched between modes by a flag;
+- types, members, or files that are more visible than their users need or sit
+  in the wrong place;
+- one rule or fact held in several places;
+- names and values that do not say what they mean;
+- tests whose checks cannot fail or whose failures mislead.
+
+List every problem with `file:line` for each place involved, what is wrong, and
+what to change. Mark it new when this task added or changed one of its places,
+otherwise older. Do not leave out problems as minor; someone else decides what
+to fix. If there is a reason to keep the code as it is, give it. Verify each
+claim against the code; leave out pure taste. Order by harm.
+
+End with the files you read in full, what you searched for, and what you did
+not get to.

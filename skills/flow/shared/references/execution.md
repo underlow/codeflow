@@ -50,7 +50,8 @@ Besides the backlog item move, commit only at these points, always with explicit
 paths: the first contract document with the initial state; the remaining
 contract documents and the plan together once planning is finished; each
 developer's completed task; agreed contract or plan revisions before dependent
-work continues; the outcome with the final state; and archiving a finished
+work continues; a backlog item for older review findings, with the task or
+review it came from; the outcome with the final state; and archiving a finished
 plan.
 
 ## State
