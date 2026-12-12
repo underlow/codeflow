@@ -3,7 +3,7 @@ Type: research | Status: open
 
 ## Observed signal
 In the flow change on branch `flow/task-code-review-quality`, the plan's task
-"one brief rule for every agent" (`docs/plans/2026-12-12-task-code-review-quality/plan.md`,
+"one brief rule for every agent" (`docs/plans/completed/2026-12-12-task-code-review-quality/plan.md`,
 task 2.1) listed the files and sections to edit. Its checks confirmed those
 edits. The same rule, what to give an agent, was also written in three places
 the task did not name: `shared/references/coordinator.md` "To an agent" and
