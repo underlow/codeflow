@@ -83,6 +83,19 @@ line spread. The coordinator's explanation:
 > трогать не надо. Я файл не передал, но вставил в задание напоминание о
 > нём. По смыслу это то самое, что правило запрещает.
 
+In correction briefs the coordinator added its own required outcome to review
+findings, and the code got worse (upmusic P30 S13b4, audited 2026-12-13):
+
+- T08 F2: the reviewer offered "inline everywhere, or one shared way"; the
+  brief required "build it once per call site group". Two correction rounds
+  followed; the result holds an optional source set before the `switch` for
+  every request, and is less clear than the original one-line helper.
+- T11 D3: the brief required "one property name, no alias property"; the fix
+  added `let root = temporary.root` to 21 tests.
+- T10 F8: the reviewer offered "one path, or make the reason visible in
+  names"; the brief picked one path, and an ordering test then passed only by
+  chance. The coordinator later wrote "my F8 instruction was wrong".
+
 User's proposed direction, not yet agreed: replace that sentence with
 something like "the prompt holds everything the agent needs; add something
 yourself only if it became important after development started".
