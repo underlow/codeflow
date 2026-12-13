@@ -15,8 +15,8 @@ user the findings that need a decision about direction.
 
 A fixer corrects the accepted findings with `fix`. Give each finding an ID, its
 places, and the required outcome. A fresh reviewer then runs
-`review-correction`. One correction runs without the user; bring what its
-review leaves to the user.
+`review-correction`. The fixer repairs what it reports, without another
+review; bring the user what the repair could not settle.
 
 Do not weigh older findings. Write one item with `Type: research` in
 `docs/backlog/` listing them with their places and naming the review. Record
