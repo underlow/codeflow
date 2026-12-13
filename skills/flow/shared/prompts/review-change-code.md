@@ -27,10 +27,13 @@ Also look for:
 - tests whose checks cannot fail or whose failures mislead.
 
 List every problem with `file:line` for each place involved, what is wrong, and
-what to change. Mark it new when the change added or changed one of its places,
-otherwise older. Do not leave out problems as minor; someone else decides what
-to fix. If there is a reason to keep the code as it is, give it. Verify each
-claim against the code; leave out pure taste. Order by harm.
+what to change, concretely enough that whoever fixes it does not have to
+choose; if you cannot tell, say so. Mark it new when the change added or changed
+one of its places, otherwise older. Do not leave out problems as minor; someone
+else decides what to fix. If there is a reason to keep the code as it is, give
+it. If the change you propose would leave the code harder to read, verify, or
+change than it is now, say so. Verify each claim against the code. Order by
+harm.
 
 End with the files you read in full, what you searched for, and what you did
 not get to.
