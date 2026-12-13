@@ -67,6 +67,26 @@ Its own explanation, quoted by the user on 2026-12-13:
 > проверки. Перед отправкой я ни разу не перечитал бриф и не спросил себя,
 > есть ли в нём что-то, кроме задачи, мест и требуемого результата.
 
+Another example. `coordinator.md` says: "The prompt links the role file its
+agent needs; do not give role files yourself." The rule is addressed to the
+coordinator; the coordinator retold it to the agent in the brief ("it links
+your role file …"). Each next brief was copied from the previous one, so the
+line spread. The coordinator's explanation:
+
+> В coordinator.md есть фраза: «The prompt links the role file its agent
+> needs; do not give role files yourself». Это правило для меня: не
+> передавать агенту файл роли. Я пересказал его самому агенту в скобках.
+> Потом каждое новое задание я писал по образцу предыдущего, не
+> перечитывая, и приписка переходила из задания в задание.
+>
+> Правило говорит, что про файл роли заботится сам prompt, а мне его
+> трогать не надо. Я файл не передал, но вставил в задание напоминание о
+> нём. По смыслу это то самое, что правило запрещает.
+
+User's proposed direction, not yet agreed: replace that sentence with
+something like "the prompt holds everything the agent needs; add something
+yourself only if it became important after development started".
+
 ## 4. Hypotheses, unchecked
 
 1. Low effort: the reviewer saves work, and reading whole files is the most
