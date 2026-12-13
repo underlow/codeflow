@@ -8,8 +8,10 @@ this task wrote it. Do not change files, commit, or launch agents.
 
 For each function, type, test helper, or block of logic in those files, say
 what it does, then search the repository for code that does the same job, by
-behavior and not only by name, in production code and tests. Report code that
-repeats it, and code that does the same job differently from it.
+behavior and not only by name, in production code and tests. Report repeated
+logic: several steps or branches written again elsewhere, or the same job done
+differently. A repeated single expression or call is not a finding; it is read
+at a glance and found by search.
 
 Also look for:
 
@@ -17,7 +19,8 @@ Also look for:
 - a function or type doing several jobs, or switched between modes by a flag;
 - types, members, or files that are more visible than their users need or sit
   in the wrong place;
-- one rule or fact held in several places;
+- a user-visible text or a value the specification sets, written in several
+  places;
 - names and values that do not say what they mean;
 - tests whose checks cannot fail or whose failures mislead.
 
