@@ -1,5 +1,8 @@
 Follow [reviewer.md](../references/reviewer.md).
 
+First look for evidence that the recommended direction does not solve the
+original problem. If you find none, say so.
+
 Review `problem.md` for problems that would change its purpose, scope,
 diagnosis, or a major choice.
 

@@ -1,5 +1,8 @@
 Follow [reviewer.md](../references/reviewer.md).
 
+First look for evidence that the specification does not solve the original
+problem. If you find none, say so.
+
 Review `specification.md`. When asked to review only the agreed behavior, apply
 the behavior part below; otherwise apply both.
 
@@ -27,9 +30,9 @@ examples from an earlier review, recheck only those the changes affect.
 ## Design
 
 Review whether the design can satisfy the requirements and gives a developer
-enough direction without inventing consequential architecture. First assess
-whether the approach itself fits the original problem; consider materially
-different approaches and explain any concrete reason to reconsider the choice.
+enough direction without inventing consequential architecture. Consider
+materially different approaches and explain any concrete reason to reconsider
+the choice.
 
 Trace important requirements and acceptance examples through the components:
 entry points, changes from the current system, state ownership and lifetime,
