@@ -32,7 +32,8 @@ For every problem give:
   what allows it; if you cannot tell, say so;
 - what to change, concretely enough that whoever fixes it does not have to
   choose; the change removes what you named above;
-- new when this task added or changed one of its places, otherwise older.
+- new when this task created that cause or wrote code that follows it,
+  otherwise older.
 
 Do not leave out problems as minor; someone else decides what to fix. If there
 is a reason to keep the code as it is, give it. If the change you propose would

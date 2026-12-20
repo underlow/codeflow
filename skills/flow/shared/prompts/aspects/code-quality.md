@@ -1,6 +1,4 @@
-Judge the engineering quality of the implementation as a whole. Read the change
-alongside its callers and nearby implementations. Consider how someone working
-in this area would understand, verify and modify it.
+Read the change alongside its callers and nearby implementations.
 
 - Clarity: do names and control flow explain the operation and its intent?
 - Responsibilities and coupling: does each component own a coherent job? Must
@@ -17,7 +15,6 @@ in this area would understand, verify and modify it.
 Unneeded layers, abstractions, and duplicated rules or state belong to the
 simplification review; leave them out.
 
-Give a brief overall assessment and report the most consequential findings,
-including issues outside this checklist. Ground each in actual code and explain
-what becomes hard to understand, verify or change. Skip style preferences and
-per-item status reports.
+Report every finding, including issues outside this checklist. Ground each in
+actual code and explain what becomes hard to understand, verify or change. Skip
+style preferences and per-item status reports.

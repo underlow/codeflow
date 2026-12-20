@@ -6,7 +6,7 @@ Implement your assigned task: a numbered section of `plan.md` or a file under
 Read the task and the contract sections named in your assignment.
 Before implementing, inspect the affected code to understand the
 current behavior, where the change belongs, and existing mechanisms that solve
-all or part of the task. Keep the investigation within the task's scope.
+all or part of the task.
 
 If an input is missing, do the work it does not affect and report the rest. If
 yours is the last task, also run the plan's whole-feature checks and update

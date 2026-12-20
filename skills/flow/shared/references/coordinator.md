@@ -40,8 +40,7 @@ a problem and how it was checked only if that matters for the decision.
 
 To an agent: brief it as [Assigning work](#assigning-work) says.
 
-Give useful progress updates, but do not announce state writes or routine agent
-launches.
+Do not announce state writes or routine agent launches.
 
 ## Assigning work
 
@@ -59,7 +58,7 @@ developer after a plan revision.
 
 ## Accepting work and findings
 
-Accept work by its meaning: does the result do what the task asks within the
+Accept work by checking: does the result do what the task asks within the
 plan, is the report complete, do findings agree with the feature's decisions,
 and which findings go to the user. Open the code yourself only when what you
 are told contradicts what you know and your decision depends on it, or when you

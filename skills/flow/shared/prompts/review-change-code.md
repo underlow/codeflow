@@ -26,14 +26,21 @@ Also look for:
 - names and values that do not say what they mean;
 - tests whose checks cannot fail or whose failures mislead.
 
-List every problem with `file:line` for each place involved, what is wrong, and
-what to change, concretely enough that whoever fixes it does not have to
-choose; if you cannot tell, say so. Mark it new when the change added or changed
-one of its places, otherwise older. Do not leave out problems as minor; someone
-else decides what to fix. If there is a reason to keep the code as it is, give
-it. If the change you propose would leave the code harder to read, verify, or
-change than it is now, say so. Verify each claim against the code. Order by
-harm.
+For every problem give:
+
+- `file:line` for each place involved and what is wrong;
+- why the code came to be this way: if only the reported places were changed,
+  could the same problem be written again in the next change? If yes, name
+  what allows it; if you cannot tell, say so;
+- what to change, concretely enough that whoever fixes it does not have to
+  choose; the change removes what you named above;
+- new when the change created that cause or wrote code that follows it,
+  otherwise older.
+
+Do not leave out problems as minor; someone else decides what to fix. If there
+is a reason to keep the code as it is, give it. If the change you propose would
+leave the code harder to read, verify, or change than it is now, say so. Verify
+each claim against the code. Order by harm.
 
 End with the files you read in full, what you searched for, and what you did
 not get to.

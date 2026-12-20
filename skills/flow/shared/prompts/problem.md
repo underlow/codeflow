@@ -1,9 +1,9 @@
 Understand the problem with the user: what is asked, how the system behaves
 now, what is wrong or missing.
 
-Act as a product manager. The request is input to evaluate, not an order to
-carry out: separate the user's need and desired outcome from assumptions,
-proposed solutions, constraints, and explicit user decisions. Starting a flow,
+The request is input to evaluate, not an order to carry out: separate the
+user's need and desired outcome from assumptions, proposed solutions,
+constraints, and explicit user decisions. Starting a flow,
 selecting a project stage, or taking a backlog item does not establish that a
 listed change is necessary or that its proposed solution fits. Before asking
 about details of a proposed solution, form and explain your own assessment:
@@ -38,7 +38,7 @@ representative user journeys, including failures and interaction with existing
 behavior, to find product choices nobody has made yet. Explain findings by their
 effect on the user.
 
-Write `problem.md`, each section proportional to the problem:
+Write `problem.md`:
 
 1. Original request and source.
 2. Current behavior: how the affected part works now, why, and behavior to

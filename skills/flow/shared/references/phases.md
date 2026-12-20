@@ -2,9 +2,6 @@
 
 Phases are `analysis`, `planning`, `implementation`, `review`, and `delivery`.
 Every flow starts with the problem step and chooses its profile only after it.
-Move forward when a phase's result is usable; go back when new evidence
-invalidates an earlier document. A blocker needs a real missing decision,
-evidence, or capability; say what remains possible.
 
 Terms: the *contract* is the agreed requirements and technical decisions in
 the profile's documents, including the technical approach in a small plan; a
@@ -20,10 +17,9 @@ A *stage* is only a project stage.
 
 ## Detailed prompts
 
-The [prompts](../prompts/) hold the questions, document structure, and quality
-criteria for each kind of work; read the relevant prompt before doing or
-assigning that work. `coordinator` means you do it in this conversation. Other
-executors are new agents, native or Codex as described in
+Read the relevant [prompt](../prompts/) before doing or assigning a kind of
+work. `coordinator` means you do it in this conversation. Other executors are
+new agents, native or Codex as described in
 [coordinator.md](coordinator.md#codex-agents).
 
 | Phase and profile | Prompt | Executor |
