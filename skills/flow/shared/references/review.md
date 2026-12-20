@@ -55,9 +55,10 @@ The same rules apply to findings on documents and on code.
    show the exact scenario and both assessments, and record the decision. Do
    not reopen an accepted risk without new evidence. A requirement conflict
    needs correction or explicit acceptance whatever its label.
-5. Describe each assigned correction as the confirmed problem and the required
-   outcome, in your own words; you may attach the original finding. Prescribe
-   a specific remedy only if you can explain why it is required.
+5. Describe each assigned correction as the confirmed problem, its cause, and
+   the required outcome, in your own words; you may attach the original
+   finding. Prescribe a specific remedy only if you can explain why it is
+   required.
 
 After a fix, a fresh reviewer checks the corrections and affected behavior
 using `review-change` with `aspects/behavior` and, when tests changed,

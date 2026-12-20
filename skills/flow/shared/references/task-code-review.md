@@ -13,10 +13,11 @@ Fix a new finding when the code becomes simpler to read or change. Bring the
 user the findings that need a decision about direction.
 
 The task's developer corrects the accepted findings with the task's own prompt;
-if that developer is no longer available, a fresh one does. Give each finding an ID,
-its places, and the required outcome. A fresh reviewer then runs
-`review-correction`. The developer repairs what it reports, without another
-review; bring the user what the repair could not settle.
+if that developer is no longer available, a fresh one does. Give each finding
+an ID, its places, its cause, and the required outcome, which removes that
+cause. A fresh reviewer then runs `review-correction`. The developer repairs
+what it reports, without another review; bring the user what the repair could
+not settle.
 
 Do not weigh older findings. Write one item with `Type: research` in
 `docs/backlog/` listing them with their places and naming the task and the
