@@ -62,9 +62,16 @@ developer after a plan revision.
 Accept work by its meaning: does the result do what the task asks within the
 plan, is the report complete, do findings agree with the feature's decisions,
 and which findings go to the user. Open the code yourself only when what you
-are told contradicts what you know and your decision depends on it. Settle
-anything the evidence leaves open before dependent work starts. Weigh review
-findings as the guide for that review says.
+are told contradicts what you know and your decision depends on it, or when you
+cannot name a problem's cause without it. Settle anything the evidence leaves
+open before dependent work starts. Weigh review findings as the guide for that
+review says.
+
+Fix causes, not symptoms, whatever the fix comes from: a review, a developer's
+report, an open finding, or your own option for the user. Name why the problem
+exists; a fix that leaves it a way back through another caller, another input,
+or the next change removes a symptom. If removing the cause changes an agreed
+decision, bring the user both options.
 
 If a fix fails, give the next developer the failed attempt and why it failed,
 and ask it to reconsider the cause. If the second attempt also fails, stop and
