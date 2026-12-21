@@ -17,7 +17,11 @@ places, its cause, and the required outcome, which removes that cause. A fresh
 reviewer then runs `review-correction`. The fixer repairs what it reports,
 without another review; bring the user what the repair could not settle.
 
-Do not weigh older findings. Write one item with `Type: research` in
-`docs/backlog/` listing them with their places and naming the review. Record
-them even though the backlog skill does not otherwise record unrequested
-improvements.
+Fix an older finding together with the accepted ones when its fix is small
+and settled: a few lines in or next to code the change already rewrites, a
+proposed change that leaves nothing to choose, and a cause within those lines,
+so the fix removes it. Write the rest in one item with `Type: research` in
+`docs/backlog/`: findings that need their own analysis or a solution still to
+be found, that reach beyond the code the change rewrites, or whose cause is
+wider. List them with their places and name the review. Record them even though
+the backlog skill does not otherwise record unrequested improvements.
