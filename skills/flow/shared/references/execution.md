@@ -129,9 +129,17 @@ up without a separate request:
 ## Resume
 
 Check that the worktree exists, its branch contains the plan's commits, and the
-plan files are present. Read state, contract, plan, findings, current diff, and
-relevant commits, and determine what actually finished; the state file may be
-stale. Rerun any check whose result is not retained. If an agent may still be
+plan files are present. Read the state and findings, and determine from Git
+what actually finished; the state file may be stale. Then read what the next
+step needs:
+
+- analysis and planning: the documents agreed so far;
+- implementation: `plan.md` and the task you are about to assign, or
+  `problem.md` for a `bugfix`;
+- review and delivery: the contract and the plan.
+
+Open other tasks or contract sections only when a question or finding depends
+on them. Rerun any check whose result is not retained. If an agent may still be
 running, account for it first. Ask only what cannot be inferred.
 
 Use the recorded model choices, or choose as described in

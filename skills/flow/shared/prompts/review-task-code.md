@@ -35,10 +35,12 @@ For every problem give:
 - new when this task created that cause or wrote code that follows it,
   otherwise older.
 
+For an older problem that takes more than a few lines to fix, give only its
+places, what is wrong, and the cause.
+
 Do not leave out problems as minor; someone else decides what to fix. If there
 is a reason to keep the code as it is, give it. If the change you propose would
 leave the code harder to read, verify, or change than it is now, say so. Verify
 each claim against the code. Order by harm.
 
-End with the files you read in full, what you searched for, and what you did
-not get to.
+End with the changed files you did not read in full.

@@ -8,12 +8,12 @@ in full. Do not change files, commit, or launch agents.
 
 Report, with `file:line` for each place:
 
-1. Each finding's ID and whether its required outcome is reached, and if not,
-   what remains.
+1. The IDs of the findings whose required outcome is reached; for each of the
+   others, what remains.
 2. Everything the correction broke compared with the commit before it:
    behavior that differs, tests that check less or can pass by chance, and
    rules of the project the code followed before. A change a finding's required
    outcome asks for is not a break.
 
 Other problems of the code are out of scope. Verify each claim against the
-code. End with the files you read in full and what you did not get to.
+code. End with the files it touches that you did not read in full.

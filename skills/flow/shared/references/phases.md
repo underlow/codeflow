@@ -17,10 +17,10 @@ A *stage* is only a project stage.
 
 ## Detailed prompts
 
-Read the relevant [prompt](../prompts/) before doing or assigning a kind of
-work. `coordinator` means you do it in this conversation. Other executors are
-new agents, native or Codex as described in
-[coordinator.md](coordinator.md#codex-agents).
+The table shows who does each kind of work. Read the [prompt](../prompts/) for
+the work you do yourself. For the rest, start a new agent, native or Codex as
+described in [coordinator.md](coordinator.md#codex-agents), and give it the
+path to its prompt.
 
 | Phase and profile | Prompt | Executor |
 | --- | --- | --- |

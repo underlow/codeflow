@@ -49,8 +49,8 @@ Do not announce state writes or routine agent launches.
 ## Assigning work
 
 For planning, follow [the phase guide](phases.md#planning). Give each agent
-its prompt from [phases.md](phases.md#detailed-prompts) and what its work
-needs: the checkout, what to work on (the task, the commits or document under
+the path to its prompt from [phases.md](phases.md#detailed-prompts) and what its
+work needs: the checkout, what to work on (the task, the commits or document under
 review, the findings sent for correction), facts about the checkout it cannot
 see (unrelated user changes, whether running checks is safe), and links to the
 agreed documents and project rules. Give it nothing its work does not need,
