@@ -16,7 +16,7 @@ Before presenting, read the behavior as the user would and replace
 implementation material with the observable condition and outcome. Then ask:
 could someone build materially different behavior that still satisfies this
 text? Settle each such difference with a rule or an explicit allowed variation.
-Do not invent numeric quality targets; a mechanism is not proof of an outcome.
+Do not invent numeric quality targets.
 
 When uncertainty or risk warrants it, have the agreed behavior reviewed with
 the behavior part of [review-specification.md](review-specification.md) before
@@ -50,9 +50,8 @@ lifetime, and external integrations, and every change listed in
 Settle a mechanism only when alternatives affect requirements, ownership,
 lifecycle, a shared boundary, or compatibility. Leave private helpers,
 signatures, call order, formulas, tasks, and test fixtures to later work unless
-a shared contract requires them; do not require one helper or storage shape just
-to make two paths agree. Resolve risks in decisions and shared contracts instead
-of listing them.
+a shared contract requires them. Resolve risks in decisions and shared contracts
+instead of listing them.
 
 Before presenting, privately map every consequential requirement and acceptance
 example to a component and mechanism, and resolve any gap; do not put the map in

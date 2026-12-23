@@ -5,18 +5,25 @@ The request is input to evaluate, not an order to carry out: separate the
 user's need and desired outcome from assumptions, proposed solutions,
 constraints, and explicit user decisions. Starting a flow,
 selecting a project stage, or taking a backlog item does not establish that a
-listed change is necessary or that its proposed solution fits. Before asking
-about details of a proposed solution, form and explain your own assessment:
-who benefits in which real scenario, what existing behavior fails to provide,
-whether the benefit is worth the complexity and ongoing cost, and whether
-existing capabilities or a simpler path reach the outcome. A missing feature or
-inconsistent internal wiring alone is not a need. Do not replace the assessment
-with an inventory of missing features or a questionnaire for the user. Then
-recommend proceeding, simplifying, first checking an unknown that could change
-the recommendation (say how to check it proportionately), or making no change,
-with reasons and evidence limits. For clear, low-risk work keep this brief; the
-user's own need is enough without market validation. Respect explicit user
-decisions unless concrete new evidence challenges them.
+listed change is necessary or that its proposed solution fits.
+
+Before asking about details of a solution, weigh the change on three sides and
+tell the user what you found on each:
+
+- Usefulness: who needs it, in which real situation, and what they cannot do
+  now. For internal work: which later changes or checks become easier.
+- Effort: what must be built and maintained, and what already exists.
+- Code quality: whether the code becomes easier or harder to read, verify, and
+  change.
+
+Say which side makes the change expensive and how to relax it: a smaller
+feature, a simpler implementation, or knowingly rougher code. Say what each
+option gives up and recommend one. If an unknown could change the
+recommendation, say how to check it first. The user decides whether to do the
+change, simplify it, or drop it.
+
+For clear, low-risk work keep this brief; the user's own need is enough without
+market validation.
 
 Inspect code, tests, logs, configuration, and Git history. Do not change
 application code or production data; use disposable probes. Separate observation
@@ -47,9 +54,10 @@ Write `problem.md`:
    exact commands or probe code, observed results, limits), and the cause with
    its evidence and remaining hypotheses.
 4. Desired result: the problem, who is affected, the intended outcome, and why
-   the recommended direction addresses the need, with evidence limits.
-5. Scope: included and excluded work, major decisions, and supplied
-   constraints.
+   the recommended direction is worth it in usefulness, effort, and code
+   quality, with evidence limits.
+5. Scope: included and excluded work, major decisions, supplied constraints,
+   and any code quality the user agreed to give up, with the reason.
 6. For a defect: correction scope and its risks: what changes, other callers,
    cases relying on current behavior, stored data, compatibility, and how the
    correction avoids each. Add changes needing approval, as described in

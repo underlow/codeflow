@@ -15,5 +15,7 @@ use when that use determines the result. Across components, check registration,
 wiring, compatible values and errors, ownership, and state lifetime.
 
 Report missing, incorrect, or unintended behavior with a concrete trigger and
-consequence. Do not demand a safeguard without a reachable failure or report an
-unrelated change only because it is outside the plan.
+consequence. Do not demand a safeguard without a reachable failure. Report every
+behavior change the contract does not ask for, even if it looks harmless: the
+user has not agreed to it. A change outside the plan that leaves behavior the
+same is not a finding here.
