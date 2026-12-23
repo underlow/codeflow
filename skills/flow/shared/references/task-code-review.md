@@ -11,8 +11,8 @@ tasks, bring it to the user as that wider problem with what fixing it costs; do
 not fix only the reported places. Bring the user the findings that need a
 decision about direction.
 
-The task's developer corrects the accepted findings with the task's own prompt;
-if that developer is no longer available, a fresh one does. Give each finding
+A fresh developer, not the one who did the task, corrects the accepted findings
+with the task's own prompt. Give each finding
 an ID, its places, its cause, and the required outcome, which removes that
 cause. A fresh reviewer then runs `review-correction`. The developer repairs
 what it reports, without another review; bring the user what the repair could
