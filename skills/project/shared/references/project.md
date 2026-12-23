@@ -95,7 +95,6 @@ on other branches reach it when they are merged.
    concluded an API is unnecessary, flag the dependent stages for
    reconsideration.
 6. Commit actual changes in a focused commit, without unrelated user edits.
-   Make no empty commit.
 
 Then offer to resume an unfinished flow here, or to start the next eligible
 stage; if several are independent, let the user choose. Explain missing

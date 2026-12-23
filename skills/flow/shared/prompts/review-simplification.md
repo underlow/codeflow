@@ -36,5 +36,4 @@ would disappear. This is a question for the user, not a correction.
 ## Report
 
 Largest reductions first. Briefly assess the overall approach even when there
-are no findings; no findings is a valid result. Do not chase fewer lines at the
-expense of clarity.
+are no findings. Do not chase fewer lines at the expense of clarity.

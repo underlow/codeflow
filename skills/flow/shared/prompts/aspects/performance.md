@@ -4,8 +4,7 @@ usage, and repository evidence, including normal repeated use and data accumulat
 
 Report changes that cause meaningful delay or resource use within those conditions.
 Do not increase data volume, concurrency, or session duration beyond expected use to
-make a finding significant. The absence of an explicit limit does not imply a
-requirement to handle arbitrary scale.
+make a finding significant.
 
 Exact workload numbers and benchmarks are not required when the practical impact
 under normal use is clear from the code.

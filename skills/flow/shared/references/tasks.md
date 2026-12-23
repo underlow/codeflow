@@ -8,9 +8,8 @@ small, the user decides whether to split it differently or keep it. A piece
 without a verifiable result of its own is not independent; merge it into the
 task that gives it one.
 
-Draw task boundaries by results and dependencies, not by files. One plan file
-does not make one task. Tasks may be numbered sections of `plan.md` or files
-under `tasks/`.
+Draw task boundaries by results and dependencies, not by files. Tasks may be
+numbered sections of `plan.md` or files under `tasks/`.
 
 ## Write for a developer who missed the planning
 
@@ -43,8 +42,7 @@ A task normally names:
    [tests.md](tests.md). Other checks are run once and reported.
 
 Merge or omit unneeded sections, add missing ones, and vary order and detail.
-Do not write filler to satisfy the template or omit important context because
-it has no section. Keep shared detail in one place.
+Keep shared detail in one place.
 
 ## Rules several tasks share
 

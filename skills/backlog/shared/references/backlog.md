@@ -14,8 +14,7 @@ taken into a flow move to its plan directory.
 List open items only on explicit invocation without arguments or when the user
 asks what to do next, never on your own at session start: show their title and
 status lines and offer up to three with their impact or reason to resume. Read
-a full item only when it is relevant. Do not create empty files or
-directories.
+a full item only when it is relevant.
 
 An item records what someone believed when it was written and is usually
 unverified: the bug may not exist, the cause may be wrong, the code may have

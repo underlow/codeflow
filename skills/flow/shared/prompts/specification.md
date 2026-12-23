@@ -38,10 +38,9 @@ Inspect the repository to find the actual entry points, components, state
 owners, and integration boundaries the change reaches. For each consequential
 behavior, name the responsible component, the state or shared contract behind
 it, and the flow that produces it through success, failure, cancellation,
-recovery, and later actions. Restating a requirement without mechanism or
-ownership is not design. Verify uncertain dependency behavior with disposable
-probes outside the application source, and do not present inferred behavior as
-observed.
+recovery, and later actions. Verify uncertain dependency behavior with
+disposable probes outside the application source, and do not present inferred
+behavior as observed.
 
 Explicitly discuss the effect on component contracts, state ownership and
 lifetime, and external integrations, and every change listed in

@@ -19,7 +19,7 @@ issue outside your focus too, including any change listed in
 
 You may run a focused test or probe when it settles a material doubt and is safe
 in an isolated or disposable environment. Do not change project files, commit,
-touch production data, or launch agents. Missing evidence is not a passing check.
+touch production data, or launch agents.
 
 ## Final response
 

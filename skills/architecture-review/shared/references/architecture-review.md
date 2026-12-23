@@ -53,9 +53,7 @@ The report should contain:
 Use diagrams to explain the candidate, not to decorate the page. A two-column
 before/after view is useful when responsibilities or calls move. Use simple
 boxes and arrows or an inline SVG where that communicates better than prose.
-Make the report scannable and legible on a laptop and a narrow screen. Avoid a
-fixed number of candidates; a few well-supported ones are better than a catalog
-of hypothetical cleanups.
+Make the report scannable and legible on a laptop and a narrow screen.
 
 Check that the file exists, opens as HTML, and contains all report sections and
 readable diagrams. Open it for the user with the local platform command when
