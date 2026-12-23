@@ -24,5 +24,5 @@ approval": what changes, why, and the consequence. Write
 the approval beside it.
 
 A developer who needs such a change without approval explains the decision
-needed to the coordinator before making it. A reviewer reports every such change
-in the diff that is not approved as a finding.
+needed to the coordinator before making it. The behavior reviewer reports every
+such change in the diff that is not approved as a finding.

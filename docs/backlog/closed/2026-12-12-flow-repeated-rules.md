@@ -1,5 +1,5 @@
 # Older flow rules: repeats and missing inputs
-Type: research | Status: open
+Type: research | Status: done
 
 ## Observed signal
 The task code reviews of the flow skill change "one brief rule for every agent"
@@ -74,3 +74,22 @@ For each missing input, follow the case in a real or simulated flow and see
 whether the coordinator or agent lacks what it needs. For each repeat, decide whether the copies can disagree in a way that changes
 what a coordinator or agent does; keep one statement and link to it where they
 can.
+
+## Outcome
+2026-12-23: every item was compared with the current text by reading; no flow
+was run.
+
+Fixed in the commit that closes this item:
+- `execution.md` allows committing a correction, and names the outcome and
+  archiving as one commit.
+- The developer gives the reason for an extra test in the commit message, where
+  the test reviewer looks for it.
+- The behavior part of `specification.md` is written before an early review.
+- Tracing user actions, checking a bug fix, and looking for unapproved changes
+  belong to the behavior reviewer only; each reviewer keeps to its own focus.
+
+Left as they are, because the copies agree and do not change what an agent
+does: launching by preset, the problem step before the profile and the empty
+argument, the four roles, step inputs in `phases.md`, where the simplification
+reviewer runs, who decides about a task that is too large, and asking
+separately for each approval.

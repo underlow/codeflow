@@ -1,6 +1,7 @@
 Agree the behavior and then the design of a feature with the user and record
 both in `specification.md`. Scope comes from the agreed `problem.md`; do not
-restate it. Write the document after both parts are agreed.
+restate it. Write the document after both parts are agreed; if the behavior is
+reviewed before design, write that part first.
 
 ## Behavior
 

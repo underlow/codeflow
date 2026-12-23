@@ -49,10 +49,10 @@ lives in the conversation and Git history.
 Besides the backlog item move, commit only at these points, always with explicit
 paths: the first contract document with the initial state; the remaining
 contract documents and the plan together once planning is finished; each
-developer's completed task; agreed contract or plan revisions before dependent
-work continues; a backlog item for older review findings, with the task or
-review it came from; the outcome with the final state; and archiving a finished
-plan.
+developer's completed task or correction; agreed contract or plan revisions
+before dependent work continues; a backlog item for older review findings, with
+the task or review it came from; the outcome and final state together with
+archiving the plan; and archiving a plan found finished earlier.
 
 ## State
 

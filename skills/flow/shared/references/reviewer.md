@@ -13,9 +13,11 @@ plus uncommitted changes, excluding unrelated user changes named in your
 assignment. Say which changes you could not attribute.
 
 Review the whole scope, not just the latest diff or the first problem you find.
-When a defect sits in shared logic, check its other uses. Report a credible
-issue outside your focus too, including any change listed in
-[approval.md](approval.md) that the contract does not record as approved.
+When a defect sits in shared logic, check its other uses.
+
+Review only your focus; other reviewers cover the rest. If you come across a
+serious problem outside it, mention it in one line, but do not go looking for
+one.
 
 You may run a focused test or probe when it settles a material doubt and is safe
 in an isolated or disposable environment. Do not change project files, commit,
