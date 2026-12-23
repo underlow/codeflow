@@ -36,7 +36,8 @@ For every problem give:
   otherwise older.
 
 For an older problem that takes more than a few lines to fix, give only its
-places, what is wrong, and the cause.
+places, what is wrong, and the cause; leave it out if `docs/backlog/` already
+records it.
 
 Do not leave out problems as minor; someone else decides what to fix. If there
 is a reason to keep the code as it is, give it. If the change you propose would

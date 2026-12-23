@@ -37,5 +37,5 @@ inflate a finding from a theoretical worst case or a preferred design, but state
 a credible risk of data loss, a security breach, or other irreversible harm
 plainly.
 
-If there are no findings, say so. Add only a brief note on what you checked and
-what you could not check. Reuse a given finding ID when the same problem persists.
+If there are no findings, say so. Add what you could not check. Reuse a given
+finding ID when the same problem persists.
