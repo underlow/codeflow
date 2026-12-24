@@ -50,9 +50,10 @@ Besides the backlog item move, commit only at these points, always with explicit
 paths: the first contract document with the initial state; the remaining
 contract documents and the plan together once planning is finished; each
 developer's completed task or correction; agreed contract or plan revisions
-before dependent work continues; a backlog item for older review findings, with
-the task or review it came from; the outcome and final state together with
-archiving the plan; and archiving a plan found finished earlier.
+before dependent work continues; a backlog item for older review findings or for
+entries left in `findings.md`, with the task or review it came from; the
+outcome and final state together with archiving the plan; and archiving a plan
+found finished earlier.
 
 ## State
 
@@ -83,7 +84,8 @@ Model choices never go into the contract or plan.
 
 `findings.md` holds unresolved findings, their evidence, and user-accepted
 dispositions only when they must survive a session. Keep one current file and
-remove findings once resolved.
+remove findings once resolved; what remains at the end is closed as described
+in [Finish a flow](#finish-a-flow).
 
 ## Finish a flow
 
@@ -96,8 +98,22 @@ To cancel a flow, record why in the same place and write `status: cancelled`.
 If the flow took a backlog item, move the item back to its original path on the
 recorded branch, add what the flow learned, and commit only that file there.
 
+Before archiving, whether the flow is completed or cancelled, go through
+`findings.md` if there is one. Bring the user every entry that still waits for
+their decision. Then write under each entry how it ended:
+
+- corrected, with the commit;
+- rejected, with the reason;
+- accepted by the user as it is, and recorded in the outcome as a limit with
+  its full consequence;
+- moved to `docs/backlog/`, with a link to the item, when it is still to be
+  fixed or checked.
+
+Keep the file and archive it with the plan.
+
 Then archive the plan as below, before merge, committing the outcome, state,
-and the stage update for a project flow together with the move.
+closed findings, and the stage update for a project flow together with the
+move.
 
 ### Archive a finished plan
 
