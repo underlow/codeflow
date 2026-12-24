@@ -19,28 +19,29 @@ A *stage* is only a project stage.
 
 The table shows who does each kind of work. Read the [prompt](../prompts/) for
 the work you do yourself. For the rest, start a new agent, native or Codex as
-described in [coordinator.md](coordinator.md#codex-agents), and give it the
-path to its prompt.
+described in [coordinator.md](coordinator.md#codex-agents), and give it what the
+last column lists and what [every agent gets](coordinator.md#assigning-work).
+*Contract* there means the paths to its documents.
 
-| Phase and profile | Prompt | Executor |
-| --- | --- | --- |
-| Every flow | `problem` | coordinator |
-| | `review-problem` when uncertainty or risk warrants it | reviewer |
-| Feature analysis | `specification` | coordinator |
-| | `review-specification`: its behavior part before design when uncertainty or risk warrants it, the whole document always | reviewer |
-| | `review-simplification` on the specification, by a separate reviewer | reviewer |
-| Feature planning | `plan` | planner |
-| | `discuss-plan` when walking the user through the planner's plan | coordinator |
-| Small planning | `plan` | coordinator |
-| Planning | `review-plan` when uncertainty, size, or integration risk warrants it | reviewer |
-| Implementation | `implement` | developer |
-| | `review-task-code` after each task, and after the bug fix in a `bugfix`, when the user chose a task code reviewer | reviewer |
-| | `review-correction` after a correction of task code review or whole-change code review findings | reviewer |
-| Bug correction | `fix-bug` | developer |
-| Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed | reviewer |
-| Whole-change review, every profile, by a separate reviewer | `review-simplification` | reviewer |
-| Whole-change review | `review-change-code` when no task code review ran on the change | reviewer |
-| Correct whole-change review findings | `fix` | fixer |
+| Phase and profile | Prompt | Executor | What to give |
+| --- | --- | --- | --- |
+| Every flow | `problem` | coordinator | |
+| | `review-problem` when uncertainty or risk warrants it | reviewer | path to `problem.md` |
+| Feature analysis | `specification` | coordinator | |
+| | `review-specification`: its behavior part before design when uncertainty or risk warrants it, the whole document always | reviewer | paths to `problem.md` and `specification.md`; whether to review only the behavior; acceptance examples from an earlier review |
+| | `review-simplification` on the specification, by a separate reviewer | reviewer | paths to `problem.md` and `specification.md` |
+| Feature planning | `plan` | planner | see [Planning](#planning) |
+| | `discuss-plan` when walking the user through the planner's plan | coordinator | |
+| Small planning | `plan` | coordinator | |
+| Planning | `review-plan` when uncertainty, size, or integration risk warrants it | reviewer | contract; path to `plan.md` and any task files |
+| Implementation | `implement` | developer | the task; contract; path to `plan.md`; for a correction, also the findings |
+| | `review-task-code` after each task, and after the bug fix in a `bugfix`, when the user chose a task code reviewer | reviewer | the task's base and current commits |
+| | `review-correction` after a correction of task code review or whole-change code review findings | reviewer | the findings sent for correction, each with an ID, places, and required outcome; the commit before the correction and the current one |
+| Bug correction | `fix-bug` | developer | path to `problem.md`; for a correction, also the findings |
+| Whole-change review | `review-change` with selected `aspects/*`, always including `aspects/test-quality` when tests changed | reviewer | base and current commits; paths to the aspect files; contract; path to `plan.md` if there is one; when checking corrections, the earlier findings |
+| Whole-change review, every profile, by a separate reviewer | `review-simplification` | reviewer | base and current commits; contract; path to `problem.md` |
+| Whole-change review | `review-change-code` when no task code review ran on the change | reviewer | base and current commits; its part if the change is divided |
+| Correct whole-change review findings | `fix` | fixer | the findings; contract; path to `plan.md` if there is one |
 
 Each prompt is `prompts/<name>.md`. An aspect adds a focus to `review-change`.
 
@@ -66,8 +67,8 @@ These rules apply to every document you agree with the user, including a plan.
 - Show the proposal in the conversation and wait for explicit confirmation of the
   current version before writing the file. Silence or approval of an earlier
   draft is not confirmation.
-- Before revising a document after review, decide which findings warrant a
-  change and why, following [the findings guidance](review.md#findings).
+- After a review of the document, decide which findings warrant a change and
+  why, following [the findings guidance](review.md#findings).
   Correct the underlying rule and recheck what the change affects. Changed
   decisions go back to the user; local repairs need no new approval. Tell the
   user which findings you rejected and why.
@@ -108,8 +109,7 @@ plan together, then continue as described in
 
 ## Implementation
 
-Give each task to its own developer with the committed contract and plan, the
-exact task, and the checkout. When the user chose a task code reviewer, follow
+Give each task to its own developer. When the user chose a task code reviewer, follow
 [task-code-review.md](task-code-review.md) before accepting the task. If the work requires changing the contract or
 plan, keep valid work, agree the changes with the user, and commit the revision
 before more implementation.

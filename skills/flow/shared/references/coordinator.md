@@ -48,15 +48,15 @@ Do not announce state writes or routine agent launches.
 
 ## Assigning work
 
-For planning, follow [the phase guide](phases.md#planning). Give each agent
-the path to its prompt from [phases.md](phases.md#detailed-prompts) and what its
-work needs: the checkout, what to work on (the task, the commits or document under
-review, the findings sent for correction), facts about the checkout it cannot
-see (unrelated user changes, whether running checks is safe), and the paths to
-the agreed documents and project rules with what each contains. Give it nothing
-its work does not need, including your own conclusions, places to check, or
-suspected problems. The prompt links the role file its agent needs; do not give
-role files yourself.
+For planning, follow [the phase guide](phases.md#planning). Give every agent:
+
+- the path to its prompt;
+- the checkout and the path to the project rules;
+- facts about the checkout it cannot see: unrelated user changes, whether
+  running checks is safe;
+- what [the table of prompts](phases.md#detailed-prompts) lists for its prompt.
+
+Do not add your own conclusions, places to check, or suspected problems.
 
 One developer per planned task, even when tasks share `plan.md`; a new
 developer after a plan revision.
