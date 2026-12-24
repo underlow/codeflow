@@ -1,7 +1,6 @@
 # Independent review
 
-Inspect the diff before proposing the review plan to the user. For `feature`,
-assign independent reviewers for behavior and integration
+For `feature`, assign independent reviewers for behavior and integration
 (`aspects/behavior`) and for code quality (`aspects/code-quality`). For
 `small` and `bugfix`, one reviewer may cover both when the scope is manageable. When no task code
 review ran on the change, also run the code review of the whole change as
@@ -18,7 +17,8 @@ Add specialists for concrete risks such as security and permissions, irreversibl
 data changes, concurrency, or performance at the expected scale. Explain which
 risks need separate review and which the main reviewers can cover.
 
-Wait for agreement on the plan before launching reviewers.
+Propose the review plan to the user and wait for agreement before launching
+reviewers.
 
 ## Assignment
 

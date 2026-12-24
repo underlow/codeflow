@@ -12,9 +12,22 @@ agents, or Codex through `work-with-codex` when the chosen model preset is
 `codex`.
 
 Start with [the coordinator instructions](references/coordinator.md) and
-[the phase guide](references/phases.md). Consult the relevant section of
-[workspace and resume rules](references/execution.md) when resolving a request,
-managing the checkout or state, resuming, or delivering. Before
-assigning a reviewer, read the guide for that review:
-[review.md](references/review.md) for the whole-change and document reviews,
-[task-code-review.md](references/task-code-review.md) for the task code review.
+[the phase guide](references/phases.md).
+
+Other files:
+
+- [execution.md](references/execution.md): finding or creating a plan, its
+  directory and state file, resuming, finishing, archiving, and cleanup.
+- [review.md](references/review.md): choosing reviewers for the whole change,
+  the simplification review, and handling review findings.
+- [task-code-review.md](references/task-code-review.md): code review of one task.
+- [change-code-review.md](references/change-code-review.md): code review of the
+  whole change when its tasks had none.
+- [project-stage.md](references/project-stage.md): running a project stage as a
+  flow.
+- [approval.md](references/approval.md): changes that need the user's explicit
+  approval.
+- [tasks.md](references/tasks.md): how to split a plan into tasks and write them.
+- [tests.md](references/tests.md): which automated tests to keep.
+- [models.md](references/models.md): model presets for agents.
+- [prompts/](prompts/): a prompt for each kind of work.

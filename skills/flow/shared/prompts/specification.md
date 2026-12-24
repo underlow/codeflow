@@ -35,11 +35,9 @@ or evidence from existing code or data, not a hypothetical future use. For a new
 or changed module boundary, check that it hides real complexity from callers
 rather than adding a pass-through layer.
 
-Inspect the repository to find the actual entry points, components, state
-owners, and integration boundaries the change reaches. For each consequential
-behavior, name the responsible component, the state or shared contract behind
-it, and the flow that produces it through success, failure, cancellation,
-recovery, and later actions. Verify uncertain dependency behavior with
+For each consequential behavior, name the responsible component, the state or
+shared contract behind it, and the flow that produces it through success,
+failure, cancellation, recovery, and later actions. Verify uncertain dependency behavior with
 disposable probes outside the application source, and do not present inferred
 behavior as observed.
 

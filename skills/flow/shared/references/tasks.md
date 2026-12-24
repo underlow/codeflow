@@ -49,14 +49,13 @@ Keep shared detail in one place.
 When several tasks must enforce the same rule, reuse the mechanism that already
 enforces it. If they need a new one, assign it to the first task that uses it
 in a working scenario; the other tasks state what behavior they rely on and
-mark the dependency. Read adjacent tasks that change the same behavior and
-check what result one hands to the next.
+mark the dependency.
 
 ## The plan as a whole
 
 Every required result is assigned; every task has its inputs before it starts;
 tasks that agree on shared data or behavior describe the same thing; the tasks
-together deliver the feature through its real entry points. Read the tasks
-together and compare the responsibilities each component ends up with against
-the agreed design. Whole-feature checks and documentation updates come after
-the implementation they need; checks spanning several tasks go in `plan.md`.
+together deliver the feature through its real entry points. Compare the
+responsibilities each component ends up with against the agreed design.
+Whole-feature checks and documentation updates come after the implementation
+they need; checks spanning several tasks go in `plan.md`.

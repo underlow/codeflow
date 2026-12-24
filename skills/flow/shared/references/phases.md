@@ -56,9 +56,7 @@ itself.
 
 These rules apply to every document you agree with the user, including a plan.
 
-- Inspect the repository before proposing behavior or technical decisions. Ask
-  the user only what evidence cannot answer, and do not ask again what they
-  already answered.
+- Do not ask the user again what they already answered.
 - Look for a simpler version before presenting a draft: wording that promises
   more than the user asked for, or a part of the approach that accounts for
   most of its complexity. If a simpler version still serves the goal, offer it

@@ -3,8 +3,8 @@ without changing behavior or weakening what the tests check.
 
 You are given the findings sent for correction, each with an ID, its places,
 and its required outcome; the commit before the correction; and the current
-commit. The correction is the commits between them. Read every file it touches
-in full. Do not change files, commit, or launch agents.
+commit. The correction is the commits between them. Do not change files, commit,
+or launch agents.
 
 Report:
 
@@ -16,4 +16,4 @@ Report:
    finding's required outcome asks for is not a break.
 
 Other problems of the code are out of scope. Verify each claim against the
-code. End with the files it touches that you did not read in full.
+code.

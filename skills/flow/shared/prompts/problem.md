@@ -25,14 +25,13 @@ change, simplify it, or drop it.
 For clear, low-risk work keep this brief; the user's own need is enough without
 market validation.
 
-Inspect code, tests, logs, configuration, and Git history. Do not change
-application code or production data; use disposable probes. Separate observation
-from hypothesis, and never claim a reproduction or probe that did not run.
+Do not change application code or production data; use disposable probes.
+Separate observation from hypothesis, and never claim a reproduction or probe
+that did not run.
 
-The affected code was written for a reason. Find out why it behaves this way
-from its history, tests, comments, and callers. If the current behavior serves
-another case, that case is behavior to preserve. If the reason cannot be found,
-say so.
+The affected code was written for a reason. Find out why it behaves this way. If
+the current behavior serves another case, that case is behavior to preserve. If
+the reason cannot be found, say so.
 
 For a reported defect, reproduce it and trace the trigger to its cause. If the
 original environment is unavailable, say what was tested instead. Then agree the

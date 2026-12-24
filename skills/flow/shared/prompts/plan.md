@@ -17,9 +17,6 @@ Do not reopen settled decisions. If the documents contradict each other or miss
 a decision the plan needs, return the specific question to the coordinator.
 Return a task that cannot be made small enough as a question as well.
 
-Inspect affected code, patterns, dependencies, project instructions, and usable
-checks; decide routine details from existing patterns.
-
 `plan.md` holds:
 
 1. What the work will deliver, in plain language, and the technical approach.

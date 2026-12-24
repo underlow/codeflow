@@ -130,17 +130,19 @@ up without a separate request:
 
 Check that the worktree exists, its branch contains the plan's commits, and the
 plan files are present. Read the state and findings, and determine from Git
-what actually finished; the state file may be stale. Then read what the next
-step needs:
+what actually finished; the state file may be stale.
 
-- analysis and planning: the documents agreed so far;
-- implementation: `plan.md` and the task you are about to assign, or
-  `problem.md` for a `bugfix`;
-- review and delivery: the contract and the plan.
+The other plan files:
 
-Open other tasks or contract sections only when a question or finding depends
-on them. Rerun any check whose result is not retained. If an agent may still be
-running, account for it first. Ask only what cannot be inferred.
+- `problem.md`: the problem, desired result, and scope; for a `bugfix`, also the
+  cause and what to correct.
+- `specification.md`: requirements, acceptance examples, and design of a
+  `feature`.
+- `plan.md` and `tasks/`: tasks, their order, and checks of the whole feature;
+  for `small`, also the requirements and technical approach.
+
+Rerun any check whose result is not retained. If an agent may still be running,
+account for it first. Ask only what cannot be inferred.
 
 Use the recorded model choices, or choose as described in
 [coordinator.md](coordinator.md#choosing-a-model) if they are absent or

@@ -1,5 +1,3 @@
-Read the change alongside its callers and nearby implementations.
-
 - Clarity: do names and control flow explain the operation and its intent?
 - Responsibilities and coupling: does each component own a coherent job? Must
   callers know its internals to use it correctly?
